@@ -1,0 +1,35 @@
+{
+  "objective": "dimensionless forward locomotion with fall, posture, effort and saturation penalties",
+  "runs": [
+    {
+      "morphology": "solo12",
+      "morphology_model": "solo12-generated-mjcf-v1",
+      "controller": "cpg-rbfn",
+      "checkpoint": "neuromechanics/results/training_solo12_mjcf_v1/solo12/cpg-rbfn.json",
+      "initial_score": -0.1904475429858571,
+      "trained_score": 4.870399666487202,
+      "initial_distance_x_m": -0.030021207346731596,
+      "trained_distance_x_m": 1.5974445336326857
+    },
+    {
+      "morphology": "solo12",
+      "morphology_model": "solo12-generated-mjcf-v1",
+      "controller": "ctrnn-cpg",
+      "checkpoint": "neuromechanics/results/training_solo12_mjcf_v1/solo12/ctrnn-cpg.json",
+      "initial_score": -0.03835777453994672,
+      "trained_score": 0.7884209220484509,
+      "initial_distance_x_m": -0.0028613935409363173,
+      "trained_distance_x_m": 0.31577262429966924
+    },
+    {
+      "morphology": "solo12",
+      "morphology_model": "solo12-generated-mjcf-v1",
+      "controller": "ctrnn",
+      "checkpoint": "neuromechanics/results/training_solo12_mjcf_v1/solo12/ctrnn.json",
+      "initial_score": -0.1244352365196526,
+      "trained_score": 0.7863697287587804,
+      "initial_distance_x_m": -0.034506049704241086,
+      "trained_distance_x_m": 0.26992004439152056
+    }
+  ]
+}

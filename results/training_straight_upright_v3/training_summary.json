@@ -1,0 +1,96 @@
+{
+  "objective_version": "forward-upright-straight-v3",
+  "objective": "forward progress / leg length - RMS lateral path deviation / leg length - 0.5*heading_error_rms - 8*fall - 0.25*(roll_rms+pitch_rms) - 0.025*dimensionless_actuator_torque_rms - 0.5*actuator_force_saturation_fraction",
+  "runs": [
+    {
+      "morphology": "hexapod",
+      "morphology_model": "morf-like-hexapod-v1",
+      "controller": "cpg-rbfn",
+      "checkpoint": "neuromechanics/results/training_straight_upright_v3/hexapod/cpg-rbfn.json",
+      "initial_score": 1.5327966111500393,
+      "trained_score": 3.0735662678418723,
+      "initial_distance_x_m": 0.43312322537790826,
+      "trained_distance_x_m": 0.8290020467489224
+    },
+    {
+      "morphology": "hexapod",
+      "morphology_model": "morf-like-hexapod-v1",
+      "controller": "ctrnn-cpg",
+      "checkpoint": "neuromechanics/results/training_straight_upright_v3/hexapod/ctrnn-cpg.json",
+      "initial_score": -0.020241510785238243,
+      "trained_score": 0.16841661170599337,
+      "initial_distance_x_m": 0.0011923703621575439,
+      "trained_distance_x_m": 0.047159447260174236
+    },
+    {
+      "morphology": "hexapod",
+      "morphology_model": "morf-like-hexapod-v1",
+      "controller": "ctrnn",
+      "checkpoint": "neuromechanics/results/training_straight_upright_v3/hexapod/ctrnn.json",
+      "initial_score": -0.01308152034813483,
+      "trained_score": 0.07323105353228165,
+      "initial_distance_x_m": -0.0014679664284916762,
+      "trained_distance_x_m": 0.024127753202893447
+    },
+    {
+      "morphology": "quadruped",
+      "morphology_model": "custom-quadruped-v1",
+      "controller": "cpg-rbfn",
+      "checkpoint": "neuromechanics/results/training_straight_upright_v3/quadruped/cpg-rbfn.json",
+      "initial_score": -8.71223425264758,
+      "trained_score": 1.2874040542924423,
+      "initial_distance_x_m": 0.1444732289887339,
+      "trained_distance_x_m": 0.8748310559940187
+    },
+    {
+      "morphology": "quadruped",
+      "morphology_model": "custom-quadruped-v1",
+      "controller": "ctrnn-cpg",
+      "checkpoint": "neuromechanics/results/training_straight_upright_v3/quadruped/ctrnn-cpg.json",
+      "initial_score": -0.14456796680365266,
+      "trained_score": 0.7367955656502551,
+      "initial_distance_x_m": 0.021512353303943483,
+      "trained_distance_x_m": 0.35196501239132727
+    },
+    {
+      "morphology": "quadruped",
+      "morphology_model": "custom-quadruped-v1",
+      "controller": "ctrnn",
+      "checkpoint": "neuromechanics/results/training_straight_upright_v3/quadruped/ctrnn.json",
+      "initial_score": -0.3616798934631679,
+      "trained_score": 0.8959782661327619,
+      "initial_distance_x_m": -0.05893567098810217,
+      "trained_distance_x_m": 0.3824171838200754
+    },
+    {
+      "morphology": "biped",
+      "morphology_model": "generated-biped-v1",
+      "controller": "cpg-rbfn",
+      "checkpoint": "neuromechanics/results/training_straight_upright_v3/biped/cpg-rbfn.json",
+      "initial_score": -10.441533303009951,
+      "trained_score": -7.15904609553171,
+      "initial_distance_x_m": -0.4439989812917476,
+      "trained_distance_x_m": 0.8454386657905392
+    },
+    {
+      "morphology": "biped",
+      "morphology_model": "generated-biped-v1",
+      "controller": "ctrnn-cpg",
+      "checkpoint": "neuromechanics/results/training_straight_upright_v3/biped/ctrnn-cpg.json",
+      "initial_score": -7.864167740614634,
+      "trained_score": -7.125495786429927,
+      "initial_distance_x_m": 0.7063524571161257,
+      "trained_distance_x_m": 0.7095124300274823
+    },
+    {
+      "morphology": "biped",
+      "morphology_model": "generated-biped-v1",
+      "controller": "ctrnn",
+      "checkpoint": "neuromechanics/results/training_straight_upright_v3/biped/ctrnn.json",
+      "initial_score": -7.91028594560492,
+      "trained_score": 0.7997757081637971,
+      "initial_distance_x_m": 0.6230883328158431,
+      "trained_distance_x_m": 0.4475076662458156
+    }
+  ]
+}

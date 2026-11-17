@@ -1,0 +1,141 @@
+{
+  "objective_version": "speed-track-discrete-v3",
+  "training_terrains": [
+    "randomized"
+  ],
+  "training_terrain_seeds": [
+    11,
+    23,
+    37
+  ],
+  "target_speed_m_s": 0.2,
+  "objective": "negative mean squared 0.5s-window forward speed error normalized by 0.05 m/s - RMS lateral path deviation / leg length - 20*max(0, RMS lateral path deviation / leg length - 0.25) - 0.5*heading_error_rms - 100*fall - 100*posture_failure_fraction - 5*normalized_minimum_height_deficit - 0.25*(roll_rms+pitch_rms) - 0.025*dimensionless_actuator_torque_rms - 0.5*actuator_force_saturation_fraction",
+  "runs": [
+    {
+      "run_name": "cpg-rbfn_8iter",
+      "budget": "shared",
+      "iterations": 8,
+      "morphology": "hexapod",
+      "morphology_model": "morf-like-hexapod-v1",
+      "controller": "cpg-rbfn",
+      "checkpoint": "neuromechanics/results/speed_track_discrete_stability_v3/hexapod/cpg-rbfn_8iter.json",
+      "initial_score": -9.44197116395886,
+      "trained_score": -1.1816633844410782,
+      "initial_mean_forward_speed_m_s": 0.054080138266099066,
+      "trained_mean_forward_speed_m_s": 0.1616706415574001,
+      "training_fall_fraction": 0.0
+    },
+    {
+      "run_name": "ctrnn-cpg_8iter",
+      "budget": "shared",
+      "iterations": 8,
+      "morphology": "hexapod",
+      "morphology_model": "morf-like-hexapod-v1",
+      "controller": "ctrnn-cpg",
+      "checkpoint": "neuromechanics/results/speed_track_discrete_stability_v3/hexapod/ctrnn-cpg_8iter.json",
+      "initial_score": -15.929931522716965,
+      "trained_score": -9.737197754113746,
+      "initial_mean_forward_speed_m_s": 0.0005974594547989381,
+      "trained_mean_forward_speed_m_s": 0.049203260205117956,
+      "training_fall_fraction": 0.0
+    },
+    {
+      "run_name": "ctrnn_8iter",
+      "budget": "shared",
+      "iterations": 8,
+      "morphology": "hexapod",
+      "morphology_model": "morf-like-hexapod-v1",
+      "controller": "ctrnn",
+      "checkpoint": "neuromechanics/results/speed_track_discrete_stability_v3/hexapod/ctrnn_8iter.json",
+      "initial_score": -16.12426397810918,
+      "trained_score": -14.152040580432834,
+      "initial_mean_forward_speed_m_s": -0.0007144739651963192,
+      "trained_mean_forward_speed_m_s": 0.013748119539731464,
+      "training_fall_fraction": 0.0
+    },
+    {
+      "run_name": "cpg-rbfn_8iter",
+      "budget": "shared",
+      "iterations": 8,
+      "morphology": "quadruped",
+      "morphology_model": "custom-quadruped-v1",
+      "controller": "cpg-rbfn",
+      "checkpoint": "neuromechanics/results/speed_track_discrete_stability_v3/quadruped/cpg-rbfn_8iter.json",
+      "initial_score": -186.16943887619163,
+      "trained_score": -17.043382385824533,
+      "initial_mean_forward_speed_m_s": 0.06957293095111437,
+      "trained_mean_forward_speed_m_s": 0.07018530992375953,
+      "training_fall_fraction": 0.0
+    },
+    {
+      "run_name": "ctrnn-cpg_8iter",
+      "budget": "shared",
+      "iterations": 8,
+      "morphology": "quadruped",
+      "morphology_model": "custom-quadruped-v1",
+      "controller": "ctrnn-cpg",
+      "checkpoint": "neuromechanics/results/speed_track_discrete_stability_v3/quadruped/ctrnn-cpg_8iter.json",
+      "initial_score": -15.043825852928295,
+      "trained_score": -2.280965403783783,
+      "initial_mean_forward_speed_m_s": 0.010759571511100114,
+      "trained_mean_forward_speed_m_s": 0.16596725045217955,
+      "training_fall_fraction": 0.0
+    },
+    {
+      "run_name": "ctrnn_8iter",
+      "budget": "shared",
+      "iterations": 8,
+      "morphology": "quadruped",
+      "morphology_model": "custom-quadruped-v1",
+      "controller": "ctrnn",
+      "checkpoint": "neuromechanics/results/speed_track_discrete_stability_v3/quadruped/ctrnn_8iter.json",
+      "initial_score": -21.00255472559968,
+      "trained_score": -12.987168908516168,
+      "initial_mean_forward_speed_m_s": -0.029260567714330343,
+      "trained_mean_forward_speed_m_s": 0.026757243946397075,
+      "training_fall_fraction": 0.0
+    },
+    {
+      "run_name": "cpg-rbfn_8iter",
+      "budget": "shared",
+      "iterations": 8,
+      "morphology": "biped",
+      "morphology_model": "generated-biped-v1",
+      "controller": "cpg-rbfn",
+      "checkpoint": "neuromechanics/results/speed_track_discrete_stability_v3/biped/cpg-rbfn_8iter.json",
+      "initial_score": -177.66618637251202,
+      "trained_score": -128.05175855691968,
+      "initial_mean_forward_speed_m_s": -0.179923474304336,
+      "trained_mean_forward_speed_m_s": 0.4854200936762032,
+      "training_fall_fraction": 1.0
+    },
+    {
+      "run_name": "ctrnn-cpg_8iter",
+      "budget": "shared",
+      "iterations": 8,
+      "morphology": "biped",
+      "morphology_model": "generated-biped-v1",
+      "controller": "ctrnn-cpg",
+      "checkpoint": "neuromechanics/results/speed_track_discrete_stability_v3/biped/ctrnn-cpg_8iter.json",
+      "initial_score": -160.72828447914145,
+      "trained_score": -131.2264019359125,
+      "initial_mean_forward_speed_m_s": 0.3347917662980862,
+      "trained_mean_forward_speed_m_s": 0.32333028701451877,
+      "training_fall_fraction": 1.0
+    },
+    {
+      "run_name": "ctrnn_8iter",
+      "budget": "shared",
+      "iterations": 8,
+      "morphology": "biped",
+      "morphology_model": "generated-biped-v1",
+      "controller": "ctrnn",
+      "checkpoint": "neuromechanics/results/speed_track_discrete_stability_v3/biped/ctrnn_8iter.json",
+      "initial_score": -165.45964888849826,
+      "trained_score": -8.52501366277996,
+      "initial_mean_forward_speed_m_s": 0.30706863819114893,
+      "trained_mean_forward_speed_m_s": 0.08959904896496525,
+      "training_fall_fraction": 0.0
+    }
+  ]
+}

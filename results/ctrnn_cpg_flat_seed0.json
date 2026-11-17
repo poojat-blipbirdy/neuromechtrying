@@ -1,0 +1,43 @@
+{
+  "duration_s": 6.0,
+  "distance_x_m": -0.023544239315856294,
+  "displacement_xy_m": 0.030386752326897744,
+  "mean_forward_speed_m_s": -0.003924039885976049,
+  "dimensionless_distance_per_leg_length": 0.11687212433422209,
+  "dimensionless_mean_forward_speed": -0.002457040049251733,
+  "froude_number_forward": 6.0370458036269604e-06,
+  "dimensionless_duration": 36.855226119340145,
+  "mean_absolute_forward_speed_m_s": 0.00800170925291071,
+  "minimum_base_height_m": 0.21399495835353394,
+  "fell": false,
+  "contact_fraction_per_foot": [
+    0.88,
+    0.7996666666666666,
+    0.587,
+    0.8686666666666667,
+    0.985,
+    0.964
+  ],
+  "mean_number_of_contacts": 5.084333333333333,
+  "terrain_interaction_fraction": 0.0,
+  "actuator_command_saturation_fraction": 0.0,
+  "actuator_force_saturation_fraction": 0.0,
+  "dimensionless_actuator_torque_rms": 0.030782971540686804,
+  "mean_normal_foot_force_fraction_body_weight": 0.9998061635559304,
+  "roll_rms_rad": 0.005219822719333551,
+  "pitch_rms_rad": 0.006812954469330618,
+  "terrain": "flat",
+  "physics_timestep_s": 0.001,
+  "controller_timestep_s": 0.002,
+  "characteristic_leg_length_m": 0.26,
+  "body_mass_kg": 3.76,
+  "controller": "ctrnn-cpg",
+  "seed": 0,
+  "policy": null,
+  "actuator_model": {
+    "type": "MuJoCo position actuator",
+    "kp_Nm_per_rad": 24.0,
+    "kv_Nm_s_per_rad": 1.5,
+    "force_limit_Nm": 6.0
+  }
+}

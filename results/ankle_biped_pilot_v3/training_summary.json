@@ -1,0 +1,71 @@
+{
+  "objective_version": "supported-walking-v3",
+  "training_terrains": [
+    "randomized",
+    "randomized_steps"
+  ],
+  "training_terrain_seeds": [
+    11,
+    23,
+    37
+  ],
+  "morphology_seed": null,
+  "experimental_flat_foot_biped": false,
+  "experimental_ankle_biped": true,
+  "supported_walking_objective": true,
+  "biped_balance": false,
+  "reference_cpg_timing": false,
+  "target_speed_m_s": null,
+  "minimum_forward_speed_leg_lengths_s": 0.4,
+  "biped_pitch_reflex": {
+    "applied_to": "both hip-flexion targets for all biped controllers",
+    "proportional_gain": 1.0,
+    "derivative_gain": 0.1
+  },
+  "ankle_balance_feedback": {
+    "protocol": "contact-gated-trunk-angle-rate-v2",
+    "roll_gains": [
+      0.35,
+      0.08
+    ],
+    "pitch_gains": [
+      0.65,
+      0.12
+    ]
+  },
+  "ankle_actuator_model": {
+    "kp_Nm_per_rad": 18.0,
+    "kv_Nm_s_per_rad": 0.8,
+    "force_limit_Nm": 3.0
+  },
+  "quadruped_postural_reflex": {
+    "applied_to": "front/rear hip-flexion and left/right abduction targets",
+    "pitch_gains": [
+      1.0,
+      0.1
+    ],
+    "roll_gains": [
+      -1.0,
+      -0.1
+    ]
+  },
+  "objective": "per-morphology target 0.4 leg lengths/s; speed window, posture, diagonal coordination and per-foot step rewards; penalties for missing gait, foot clearance, progress, raised-terrain foot contact or body support",
+  "supported_walking_details": "speed, gait events and raised-foot contact require upright samples without non-foot ground contact; additional penalty for the fraction of body contact",
+  "runs": [
+    {
+      "run_name": "ctrnn-cpg_24iter",
+      "budget": "shared",
+      "iterations": 24,
+      "morphology": "biped",
+      "morphology_model": "experimental-flat-foot-articulated-ankle-biped-v2",
+      "controller": "ctrnn-cpg",
+      "checkpoint": "neuromechanics/results/ankle_biped_pilot_v3/biped/ctrnn-cpg_24iter.json",
+      "initial_score": -763.4327854539714,
+      "trained_score": -411.3519257636838,
+      "initial_mean_forward_speed_m_s": -0.02397629370179886,
+      "trained_mean_forward_speed_m_s": 0.17025331416921496,
+      "training_fall_fraction": 0.0,
+      "training_constraint_pass_fraction": 0.0
+    }
+  ]
+}

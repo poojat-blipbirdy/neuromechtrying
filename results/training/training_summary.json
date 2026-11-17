@@ -1,0 +1,86 @@
+{
+  "objective": "dimensionless forward locomotion with fall, posture, effort and saturation penalties",
+  "runs": [
+    {
+      "morphology": "hexapod",
+      "controller": "cpg-rbfn",
+      "checkpoint": "neuromechanics/results/training/hexapod/cpg-rbfn.json",
+      "initial_score": 1.6598131013404605,
+      "trained_score": 3.294478949747209,
+      "initial_distance_x_m": 0.43312322537790826,
+      "trained_distance_x_m": 0.8599538192684906
+    },
+    {
+      "morphology": "hexapod",
+      "controller": "ctrnn-cpg",
+      "checkpoint": "neuromechanics/results/training/hexapod/ctrnn-cpg.json",
+      "initial_score": -0.00023433052248897498,
+      "trained_score": 0.21200000447189973,
+      "initial_distance_x_m": 0.0011923703621575439,
+      "trained_distance_x_m": 0.0567168584246478
+    },
+    {
+      "morphology": "hexapod",
+      "controller": "ctrnn",
+      "checkpoint": "neuromechanics/results/training/hexapod/ctrnn.json",
+      "initial_score": -0.0064799592022630375,
+      "trained_score": 0.11166992376311388,
+      "initial_distance_x_m": -0.0014679664284916762,
+      "trained_distance_x_m": 0.02995205042040747
+    },
+    {
+      "morphology": "solo12",
+      "controller": "cpg-rbfn",
+      "checkpoint": "neuromechanics/results/training/solo12/cpg-rbfn.json",
+      "initial_score": 0.1971321996891861,
+      "trained_score": 2.881759406877129,
+      "initial_distance_x_m": 0.09159577749206917,
+      "trained_distance_x_m": 0.9607100960542657
+    },
+    {
+      "morphology": "solo12",
+      "controller": "ctrnn-cpg",
+      "checkpoint": "neuromechanics/results/training/solo12/ctrnn-cpg.json",
+      "initial_score": -0.09883761858066777,
+      "trained_score": 0.208078824978448,
+      "initial_distance_x_m": -0.02200942669035117,
+      "trained_distance_x_m": 0.08818375012971386
+    },
+    {
+      "morphology": "solo12",
+      "controller": "ctrnn",
+      "checkpoint": "neuromechanics/results/training/solo12/ctrnn.json",
+      "initial_score": -0.16389641132167843,
+      "trained_score": 0.6036869007265979,
+      "initial_distance_x_m": -0.04617193651654418,
+      "trained_distance_x_m": 0.2527323371571351
+    },
+    {
+      "morphology": "biped",
+      "controller": "cpg-rbfn",
+      "checkpoint": "neuromechanics/results/training/biped/cpg-rbfn.json",
+      "initial_score": -1.4154055956762177,
+      "trained_score": 1.390359543671466,
+      "initial_distance_x_m": -0.4439989812917476,
+      "trained_distance_x_m": 0.9403231201106677
+    },
+    {
+      "morphology": "biped",
+      "controller": "ctrnn-cpg",
+      "checkpoint": "neuromechanics/results/training/biped/ctrnn-cpg.json",
+      "initial_score": 0.9823977562612732,
+      "trained_score": 1.2348678116723437,
+      "initial_distance_x_m": 0.7063524571161257,
+      "trained_distance_x_m": 0.8384662699344236
+    },
+    {
+      "morphology": "biped",
+      "controller": "ctrnn",
+      "checkpoint": "neuromechanics/results/training/biped/ctrnn.json",
+      "initial_score": 0.8620042853563517,
+      "trained_score": 1.2487544358877036,
+      "initial_distance_x_m": 0.6230883328158431,
+      "trained_distance_x_m": 0.6739151630454463
+    }
+  ]
+}

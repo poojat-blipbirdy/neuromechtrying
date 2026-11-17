@@ -1,0 +1,34 @@
+{
+  "duration_s": 6.0,
+  "distance_x_m": 0.1163831874500447,
+  "displacement_xy_m": 0.12119620669804379,
+  "mean_forward_speed_m_s": 0.019397197908340783,
+  "mean_absolute_forward_speed_m_s": 0.04893858568191458,
+  "minimum_base_height_m": 0.21350291846412897,
+  "fell": false,
+  "contact_fraction_per_foot": [
+    0.6,
+    0.43333333333333335,
+    0.6133333333333333,
+    0.4266666666666667,
+    0.5933333333333334,
+    0.46
+  ],
+  "mean_number_of_contacts": 3.1266666666666665,
+  "actuator_command_saturation_fraction": 0.0,
+  "actuator_force_saturation_fraction": 0.0,
+  "roll_rms_rad": 0.0021971329835203056,
+  "pitch_rms_rad": 0.004824304978075265,
+  "terrain": "flat",
+  "physics_timestep_s": 0.001,
+  "controller_timestep_s": 0.02,
+  "controller": "cpg-rbfn",
+  "seed": 0,
+  "policy": "/home/poojat/protloco/CPG-RBFN-framework/data/RL_job_base.json",
+  "actuator_model": {
+    "type": "MuJoCo position actuator",
+    "kp_Nm_per_rad": 24.0,
+    "kv_Nm_s_per_rad": 1.5,
+    "force_limit_Nm": 6.0
+  }
+}

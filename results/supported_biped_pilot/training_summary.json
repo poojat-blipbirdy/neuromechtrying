@@ -1,0 +1,82 @@
+{
+  "objective_version": "supported-walking-v3",
+  "training_terrains": [
+    "randomized",
+    "randomized_steps"
+  ],
+  "training_terrain_seeds": [
+    11,
+    23
+  ],
+  "morphology_seed": null,
+  "experimental_flat_foot_biped": true,
+  "supported_walking_objective": true,
+  "reference_cpg_timing": true,
+  "target_speed_m_s": null,
+  "minimum_forward_speed_leg_lengths_s": 0.4,
+  "biped_pitch_reflex": {
+    "applied_to": "both hip-flexion targets for all biped controllers",
+    "proportional_gain": 1.0,
+    "derivative_gain": 0.1
+  },
+  "quadruped_postural_reflex": {
+    "applied_to": "front/rear hip-flexion and left/right abduction targets",
+    "pitch_gains": [
+      1.0,
+      0.1
+    ],
+    "roll_gains": [
+      -1.0,
+      -0.1
+    ]
+  },
+  "objective": "per-morphology target 0.4 leg lengths/s; speed window, posture, diagonal coordination and per-foot step rewards; penalties for missing gait, foot clearance, progress, raised-terrain foot contact or body support",
+  "supported_walking_details": "speed, gait events and raised-foot contact require upright samples without non-foot ground contact; additional penalty for the fraction of body contact",
+  "runs": [
+    {
+      "run_name": "cpg-rbfn_4iter",
+      "budget": "shared",
+      "iterations": 4,
+      "morphology": "biped",
+      "morphology_model": "experimental-flat-foot-standing-biped-v1",
+      "controller": "cpg-rbfn",
+      "checkpoint": "neuromechanics/results/supported_biped_pilot/biped/cpg-rbfn_4iter.json",
+      "initial_score": -710.6162908796866,
+      "trained_score": -425.6997768124451,
+      "initial_mean_forward_speed_m_s": -0.13317320648956424,
+      "trained_mean_forward_speed_m_s": -0.02514403992661207,
+      "training_fall_fraction": 0.0,
+      "training_constraint_pass_fraction": 0.0
+    },
+    {
+      "run_name": "ctrnn-cpg_4iter",
+      "budget": "shared",
+      "iterations": 4,
+      "morphology": "biped",
+      "morphology_model": "experimental-flat-foot-standing-biped-v1",
+      "controller": "ctrnn-cpg",
+      "checkpoint": "neuromechanics/results/supported_biped_pilot/biped/ctrnn-cpg_4iter.json",
+      "initial_score": -690.7478294803043,
+      "trained_score": -419.65675267765204,
+      "initial_mean_forward_speed_m_s": -0.15016893023616065,
+      "trained_mean_forward_speed_m_s": 0.10516910170603823,
+      "training_fall_fraction": 0.0,
+      "training_constraint_pass_fraction": 0.0
+    },
+    {
+      "run_name": "ctrnn_4iter",
+      "budget": "shared",
+      "iterations": 4,
+      "morphology": "biped",
+      "morphology_model": "experimental-flat-foot-standing-biped-v1",
+      "controller": "ctrnn",
+      "checkpoint": "neuromechanics/results/supported_biped_pilot/biped/ctrnn_4iter.json",
+      "initial_score": -430.2632978465732,
+      "trained_score": -411.475844376958,
+      "initial_mean_forward_speed_m_s": -0.009398690783596031,
+      "trained_mean_forward_speed_m_s": 0.03198498467754406,
+      "training_fall_fraction": 0.0,
+      "training_constraint_pass_fraction": 0.0
+    }
+  ]
+}

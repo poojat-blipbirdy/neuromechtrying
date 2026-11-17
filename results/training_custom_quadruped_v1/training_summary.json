@@ -1,0 +1,35 @@
+{
+  "objective": "dimensionless forward locomotion with fall, posture, effort and saturation penalties",
+  "runs": [
+    {
+      "morphology": "quadruped",
+      "morphology_model": "custom-quadruped-v1",
+      "controller": "cpg-rbfn",
+      "checkpoint": "neuromechanics/results/training_custom_quadruped_v1/quadruped/cpg-rbfn.json",
+      "initial_score": -8.124318792033117,
+      "trained_score": 3.444342655471013,
+      "initial_distance_x_m": 0.1444732289887339,
+      "trained_distance_x_m": 1.1885064048745335
+    },
+    {
+      "morphology": "quadruped",
+      "morphology_model": "custom-quadruped-v1",
+      "controller": "ctrnn-cpg",
+      "checkpoint": "neuromechanics/results/training_custom_quadruped_v1/quadruped/ctrnn-cpg.json",
+      "initial_score": 0.026377030274216527,
+      "trained_score": 0.9251619100165074,
+      "initial_distance_x_m": 0.021512353303943483,
+      "trained_distance_x_m": 0.3986142757076543
+    },
+    {
+      "morphology": "quadruped",
+      "morphology_model": "custom-quadruped-v1",
+      "controller": "ctrnn",
+      "checkpoint": "neuromechanics/results/training_custom_quadruped_v1/quadruped/ctrnn.json",
+      "initial_score": -0.20534044276920382,
+      "trained_score": 1.0008860678508484,
+      "initial_distance_x_m": -0.05893567098810217,
+      "trained_distance_x_m": 0.3987974520361301
+    }
+  ]
+}

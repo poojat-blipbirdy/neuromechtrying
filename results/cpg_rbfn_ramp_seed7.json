@@ -1,0 +1,43 @@
+{
+  "duration_s": 6.0,
+  "distance_x_m": -0.10100296736927983,
+  "displacement_xy_m": 0.2062438836214853,
+  "mean_forward_speed_m_s": -0.01683382789487997,
+  "dimensionless_distance_per_leg_length": 0.7932457062364818,
+  "dimensionless_mean_forward_speed": -0.010540511952427065,
+  "froude_number_forward": 0.00011110239221925784,
+  "dimensionless_duration": 36.855226119340145,
+  "mean_absolute_forward_speed_m_s": 0.15918590612427966,
+  "minimum_base_height_m": 0.22009089187338302,
+  "fell": false,
+  "contact_fraction_per_foot": [
+    0.5943333333333334,
+    0.159,
+    0.11766666666666667,
+    0.21433333333333332,
+    0.085,
+    0.7746666666666666
+  ],
+  "mean_number_of_contacts": 1.945,
+  "terrain_interaction_fraction": 0.8023333333333333,
+  "actuator_command_saturation_fraction": 0.0,
+  "actuator_force_saturation_fraction": 0.01524074074074074,
+  "dimensionless_actuator_torque_rms": 0.16232497101147814,
+  "mean_normal_foot_force_fraction_body_weight": 1.1093544470970738,
+  "roll_rms_rad": 0.04659877145059311,
+  "pitch_rms_rad": 0.06669066673587713,
+  "terrain": "ramp",
+  "physics_timestep_s": 0.001,
+  "controller_timestep_s": 0.002,
+  "characteristic_leg_length_m": 0.26,
+  "body_mass_kg": 3.76,
+  "controller": "cpg-rbfn",
+  "seed": 7,
+  "policy": "/home/poojat/protloco/CPG-RBFN-framework/data/RL_job_base.json",
+  "actuator_model": {
+    "type": "MuJoCo position actuator",
+    "kp_Nm_per_rad": 24.0,
+    "kv_Nm_s_per_rad": 1.5,
+    "force_limit_Nm": 6.0
+  }
+}

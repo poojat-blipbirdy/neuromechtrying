@@ -1,0 +1,894 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\title{A Dimensionless Neuromechanics Model for Comparative Locomotor Control}
+\author{Research working document}
+\date{\today}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\RMS}{\operatorname{RMS}}
+\newcommand{\sigm}{\operatorname{sigmoid}}
+\newcommand{\tanhh}{\operatorname{tanh}}
+\newcommand{\dd}{\mathrm{d}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This document states the current MuJoCo neuromechanics model, the three
+implemented controller variants, the speed-tracking objective, a
+randomized discretized-terrain protocol, and explicit limits on biological
+interpretation. It distinguishes mechanical state, neural activity, trainable
+parameters, actuator targets, realized actuator forces, and contact forces.
+The continuous-time CTRNN equations are integrated numerically; the current
+CPG--RBFN oscillator is a discrete-time map. Position-servo actuation is an
+engineering model and is not muscle excitation or muscle force.
+\end{abstract}
+
+\tableofcontents
+
+\section{Question and experimental scope}
+
+The current morphology set is
+\[
+\mathcal{M}=\{\mathrm{hexapod},\mathrm{quadruped},\mathrm{biped}\}.
+\]
+The controller set is
+\[
+\mathcal{C}=\{\mathrm{CPG\mbox{-}RBFN},
+\mathrm{CTRNN+CPG},\mathrm{CTRNN}\}.
+\]
+The immediate comparison comprises nine morphology--controller pairs.
+Policies are trained separately for each morphology; this is not a test of
+one policy transferring across morphologies.
+
+The proposed terrain experiment trains on a finite set of randomly generated,
+discretized terrains, then evaluates on disjoint held-out rough terrains.
+For paired comparisons, all controllers for one morphology should encounter
+the same training and test terrain seeds. Terrain seeds, terrain-generation
+parameters, initial conditions, controller timestep, and physics timestep
+must be recorded.
+
+\section{Mechanical system and simulation}
+
+For morphology \(M\), let \(q\) denote generalized coordinates (including
+floating-base position and orientation) and let \(v\) denote generalized
+velocity. The mechanical state is
+\[
+x=(q,v).
+\]
+In a smooth-contact idealization, the equations of motion are
+\begin{equation}
+  M_M(q)\dot v+C_M(q,v)v+g_M(q)
+  = S_M^\top\tau_{\mathrm{act}}+J_c(q)^\top\lambda,
+  \qquad \dot q=N(q)v.
+  \label{eq:mechanics}
+\end{equation}
+Here \(M_M\) is the generalized mass matrix, \(C_Mv\) collects velocity
+dependent terms, \(g_M\) is gravity loading, \(S_M\) maps actuated joint
+torques into generalized coordinates, and \(J_c^\top\lambda\) is the
+generalized contact force. For a unilateral normal contact with gap
+\(\phi\), the ideal complementarity conditions are
+\begin{equation}
+  \phi(q;T)\geq 0,\qquad \lambda_n\geq 0,\qquad
+  \lambda_n\phi(q;T)=0.
+  \label{eq:contact}
+\end{equation}
+MuJoCo numerically resolves contact and advances the state; equation
+\eqref{eq:mechanics} is not a replacement for that solver.
+
+Let \(T_\xi\) denote a terrain instance generated with seed \(\xi\).
+The closed loop is
+\begin{align}
+  s_p(t)&=H_M(x(t),T_\xi), \label{eq:sensory}\\
+  \dot z(t)&=f_{\theta,M}(z(t),s_p(t)), \label{eq:neural}\\
+  u(t)&=\mathcal{A}_M(z(t)), \label{eq:actuation}\\
+  x_{k+1}&=F_{\Delta t,M,T_\xi}(x_k,u_k). \label{eq:simulation}
+\end{align}
+Here \(z\) is neural activity, \(\theta\) is a vector of parameters changed
+by the outer training procedure, \(u\) is a canonical motor command, and
+\(F_{\Delta t,M,T_\xi}\) is the MuJoCo integration step. The current CTRNN
+variants use explicit Euler at the controller interval. The current
+CPG--RBFN uses a discrete oscillator recurrence.
+
+\section{Dimensionless variables}
+
+Let \(L_M\) be a morphology-specific characteristic leg length, \(m_M\) the
+total body mass, and \(g\) gravitational acceleration. Define the scales
+\begin{equation}
+  t_0=\sqrt{\frac{L_M}{g}},\qquad
+  v_0=\sqrt{gL_M},\qquad
+  F_0=m_Mg,\qquad
+  \tau_0=m_MgL_M,\qquad
+  I_0=m_ML_M^2.
+  \label{eq:scales}
+\end{equation}
+Dimensionless variables include
+\begin{equation}
+  \hat t=\frac{t}{t_0},\quad
+  \hat v=\frac{v}{v_0},\quad
+  \hat F=\frac{F}{F_0},\quad
+  \hat\tau=\frac{\tau}{\tau_0},\quad
+  \hat h=\frac{h}{L_M},\quad
+  \hat I=\frac{I}{I_0},\quad
+  \hat\tau_n=\frac{\tau_n}{t_0},\quad
+  \hat\omega=\omega t_0.
+  \label{eq:dimensionless}
+\end{equation}
+Using dimensionless variables permits comparisons without asserting that
+the normalized behavior is invariant.
+
+\section{Sensory observation and normalization}
+
+The implemented observation has 57 channels: 18 canonical joint positions,
+18 joint velocities, body roll and pitch, three world-frame root-velocity
+components, three body-frame angular-velocity components, six foot-contact indicators, six
+per-foot normal-force measurements, and one terrain-ahead value. The
+implemented scaling is
+\begin{equation}
+\begin{split}
+  s_p={}&\left[
+  \frac{q_{\mathrm{joint}}}{\pi},\
+  \dot q_{\mathrm{joint}}\sqrt{\frac{L_M}{g}},\
+  \frac{(\mathrm{roll},\mathrm{pitch})}{\pi},\
+  \frac{v_{\mathrm{world}}}{\sqrt{gL_M}},\
+  \omega_{\mathrm{body}}\sqrt{\frac{L_M}{g}},\
+  c_{\mathrm{foot}},\
+  \frac{F_{\mathrm{foot}}}{m_Mg/n_{\mathrm{legs}}},\
+  \clip\!\left(\frac{h_{\mathrm{ahead}}}{L_M},-1,1\right)
+  \right].
+\end{split}
+\label{eq:observation}
+\end{equation}
+The canonical adapter maps morphology-specific legs into at most six
+channels; unused leg channels are zero. The observation is an engineering
+choice, not a claim about a universal animal sensory representation.
+Terrain-ahead input is currently queried from the generated geometry, not
+provided by a simulated biological sensor. For randomized terrain the
+implementation searches a neighborhood ahead and returns the maximum height
+found; it does not sample a biological visual field.
+
+\section{Motor command and actuator}
+
+All controllers emit canonical joint-position targets
+\(\tilde q\in\R^{6\times 3}\) in radians. A morphology adapter maps these to
+physical joint references \(q_{\mathrm{ref}}\), applies signs, offsets, and
+joint limits, and sends them to MuJoCo position actuators. The idealized
+joint-servo relation is
+\begin{equation}
+  \tau_{\mathrm{act}}=
+  \clip\!\left(
+  K_p(q_{\mathrm{ref}}-q)-K_v\dot q,\,
+  -\tau_{\max},\tau_{\max}
+   \right).
+  \label{eq:servo}
+\end{equation}
+The commanded reference \(q_{\mathrm{ref}}\), realized actuator force
+\(\tau_{\mathrm{act}}\), and generalized force \(S_M^\top\tau_{\mathrm{act}}\)
+are distinct quantities. This position-servo model is not a muscle model.
+For the biped only, a fixed posture reflex is added to both hip-flexion
+targets before morphology mapping:
+\begin{equation}
+  \tilde q_{i,\mathrm{HFE}}
+  \leftarrow \tilde q_{i,\mathrm{HFE}}
+  + 1.0\,\theta_{\mathrm{pitch}}
+  + 0.1\,\omega_{\mathrm{body},y},
+  \qquad i\in\{\mathrm{right},\mathrm{left}\}.
+  \label{eq:biped-reflex}
+\end{equation}
+This same untrained vestibular-style feedback is applied to all three biped
+controllers; it is a stabilizing engineering assumption, not a calibrated
+biological reflex. For the quadruped, define
+\begin{equation}
+  p=1.0\,\theta_{\mathrm{pitch}}+0.1\,\omega_{\mathrm{body},y},
+  \qquad
+  r=-1.0\,\theta_{\mathrm{roll}}-0.1\,\omega_{\mathrm{body},x}.
+\end{equation}
+The command adds \(p\) to both forelimb HFE targets and subtracts it from
+both hindlimb HFE targets; it adds \(r\) to left HAA targets and subtracts it
+from right HAA targets. This second fixed reflex is shared by the three
+quadruped controllers and is likewise an uncalibrated engineering assumption.
+Here \(\omega_{\mathrm{body},x}\) and \(\omega_{\mathrm{body},y}\) are
+components of the free joint's body-frame angular velocity, not in general
+the Euler roll and pitch derivatives. The derivative gains have units of
+seconds. Hexapod control is unchanged.
+
+\section{Controller I: discrete CPG--RBFN}
+
+\subsection{Oscillator}
+
+The implemented oscillator is a discrete map:
+\begin{equation}
+  a_{k+1}=
+  \tanhh\!\left[
+  \alpha
+  \begin{pmatrix}
+    \cos\varphi & \sin\varphi\\
+    -\sin\varphi & \cos\varphi
+  \end{pmatrix}a_k
+  \right],
+  \quad \alpha=1.01,\quad\varphi=0.015\pi.
+  \label{eq:rbfn-osc}
+\end{equation}
+It is updated once per controller call and does not use \(\Delta t\).
+Ignoring the effect of the nonlinear map on phase, its nominal period is
+\(2\pi/\varphi\) updates. At \(\Delta t=0.002\) s, that is approximately
+\(0.267\) s. Changing \(\Delta t\) without changing \(\varphi\) changes its
+physical frequency.
+
+\subsection{Radial basis readout}
+
+For 20 centers \(c_j\in\R^2\) and width parameter \(\beta=0.04\), define
+\begin{equation}
+  \rho_j(a)=
+  \exp\!\left(-\frac{\lVert a-c_j\rVert^2}{\beta}\right),
+  \qquad j=1,\ldots,20.
+  \label{eq:rbf}
+\end{equation}
+Each joint class \(r\in\{1,2,3\}\) has a learned weight vector
+\(w_r\in\R^{20}\). The target for canonical leg \(i\) is
+\begin{equation}
+  \tilde q_{i,r}(k)=w_r^\top\rho(a_{k-\delta_i}),
+  \qquad
+  \delta_i=
+  \begin{cases}
+  0,&i\text{ is even},\\
+  P/2,&i\text{ is odd},
+  \end{cases}
+  \label{eq:rbfn-output}
+\end{equation}
+where \(P\) is the oscillator period in samples. The 60 weights
+\((w_1,w_2,w_3)\) are trained. The current controller ignores sensory
+observations: \(\partial\tilde q/\partial s_p=0\) in its implementation.
+It starts from the saved base/walking policy and fine-tunes its RBFN weights.
+It is not the paper's full behavioral-module system.
+
+\section{Controller II: CTRNN driven by an explicit CPG}
+
+Let \(z\in\R^6\) be recurrent neural activity and let a common oscillator
+phase evolve as
+\begin{equation}
+  \theta_{k+1}=(\theta_k+\omega\Delta t)\bmod 2\pi,\qquad
+  p_i(\theta)=\sin(\theta+\psi_i),
+  \quad
+  \psi=(0,\pi,\pi,0,0,\pi).
+  \label{eq:coupled-phase}
+\end{equation}
+The continuous-time recurrent dynamics are
+\begin{equation}
+  \dot z=
+  \frac{-z+\tanhh\!\left(Wz+\kappa p(\theta)+g_sW_ss_p\right)}
+  {\tau_n}.
+  \label{eq:coupled-ctrnn}
+\end{equation}
+The implementation uses the explicit-Euler update
+\begin{equation}
+  z_{k+1}=z_k+\Delta t\,
+  \frac{-z_k+\tanhh\!\left(Wz_k+\kappa p(\theta_{k+1})+g_sW_ss_{p,k}\right)}
+  {\tau_n}.
+  \label{eq:coupled-euler}
+\end{equation}
+The code advances phase before computing the phase drive for each Euler step;
+the continuous equation is the corresponding idealization.
+The readout is
+\begin{equation}
+  \tilde q_{i,r}=b_r+g_r\tanhh(z_i).
+  \label{eq:ctrnn-readout}
+\end{equation}
+Trainable parameters include recurrent weights, readout gains and biases,
+the neural time constant, CPG coupling, CPG frequency, and a scalar sensory
+gain. The sensory matrix \(W_s\) is fixed in the current implementation.
+The phase input can be weak, its effects can be attenuated by the neural
+and readout dynamics, or a particular parameter setting can yield little
+joint motion. Including an oscillator therefore does not guarantee that its
+output produces an effective gait.
+
+\subsection{Hexapod CTRNN--CPG hybrid}
+
+For the outward-knee hexapod, the same six-state CTRNN is combined with the
+working terrain-aware trajectory generator. Let \(c\in\R^2\) be its discrete
+CPG state, and let \(\theta_c=\operatorname{atan2}(-c_2,c_1)\). Two tripods
+alternate:
+\[
+  G_1=(0,2,4),\quad G_2=(1,3,5),\qquad
+  \psi=(0,\pi,0,\pi,0,\pi).
+\]
+The phase drive is \(p_i=\sin(\theta_c+\psi_i)\).
+Each tripod receives the same phase, with a 50\% stance duty cycle, so one
+tripod is scheduled for swing while the other is in stance. The CTRNN phase
+drives and swing readout are shared within each tripod.
+The CPG/RBF trajectory and inverse kinematics produce nominal joint targets
+\(q_i^{\mathrm{gait}}\); terrain height and foot contact affect this trajectory
+through the existing clearance mechanism. During stance, measured foot
+positions are stored as world-space anchors and the inverse-kinematics target
+holds those positions fixed. The neural residual is disabled during stance
+and smoothly gated during swing:
+\begin{equation}
+  \tilde q_{i,r}
+  =q_{i,r}^{\mathrm{gait}}
+   +0.25\,w_i(\theta_c)\,
+     \frac{1}{|G(i)|}\sum_{j\in G(i)}
+     \tanh\!\left(b_r+g_r\tanh(z_j)\right)\ {\rm rad},
+\end{equation}
+where \(G(i)\) is leg \(i\)'s tripod, and \(w_i=0\) in stance and follows a
+half-sine envelope during swing.
+The CTRNN receives selected normalized joint positions, trunk orientation,
+foot contact, support load, and terrain input. It can therefore adjust nominal
+limb placement during swing in response to its phase and sensory inputs,
+while the CPG keeps a useful rhythmic gait. Its trainable parameter vector remains
+46-dimensional; the nominal trajectory and sensory-weight matrix are fixed.
+The learned frequency also sets the trajectory generator's cadence so the two
+rhythms remain coupled.
+
+This is an engineering architecture motivated by CPG/descending-control and
+sensory-feedback organization, not a biologically accurate hexapod model.
+The position-servo actuator, simulator terrain query, neural time constants,
+sensory map, and controller parameters are not calibrated to an animal.
+
+\subsection{Quadruped CTRNN--CPG hybrid}
+
+The experimental walking quadruped combines the same sensory CTRNN with its
+diagonal CPG/RBFN gait. Physical leg order is front-left, front-right,
+rear-left, rear-right, with diagonal groups \((0,3)\) and \((1,2)\) in
+opposite phases. Each pair shares its neural swing residual, which is zero
+during stance. The CPG uses a 70\% stance duty cycle, including periods of
+four-foot support. Its frequency is synchronized with the CTRNN.
+While a foot is in contact during stance, the fore-aft target blends 20\%
+of its measured world-space anchor position with 80\% of the nominal
+trajectory; the latter supplies propulsive drive. This is not a rigid
+no-slip constraint. The generic postural reflex is disabled for this hybrid,
+and residual physical sliding remains in simulation.
+
+\section{Controller III: CTRNN without a separate CPG}
+
+The autonomous/sensory CTRNN is
+\begin{equation}
+  \dot z=
+  \frac{-z+\tanhh(Wz+W_ss_p)}{\tau_n},
+  \qquad
+  z_{k+1}=z_k+
+  \frac{\Delta t}{\tau_n}
+  \left[-z_k+\tanhh(Wz_k+W_ss_{p,k})\right].
+  \label{eq:ctrnn}
+\end{equation}
+The generic controller uses the readout in equation \eqref{eq:ctrnn-readout}.
+The initialized recurrent matrix contains two three-unit cyclic structures, but is trained.
+The system can exhibit a limit cycle, a stable fixed point, or other
+transient behavior depending on parameters and inputs. It has no separate
+phase variable that guarantees rhythmicity. A fixed point satisfies
+\begin{equation}
+  z^\star=\tanhh(Wz^\star+W_ss_p);
+  \label{eq:fixed-point}
+\end{equation}
+such a solution can maintain posture with nearly constant joint targets and
+produce little locomotion.
+
+\subsection{Hexapod autonomous CTRNN foot readout}
+
+For the hexapod, define \(d_i=(z_i-z_{i+3})/2\), for \(i=0,1,2\), and
+let \(\sigma_i=+1\) for legs \(0,2,4\) and \(-1\) for legs \(1,3,5\).
+The learned readout gains \(g_r\) and biases \(b_r\) produce
+\[
+  x_i=\operatorname{clip}\bigl(b_0+g_0\sigma_i d_0
+       +g_2\sigma_i(d_1-d_2),-0.04,0.04\bigr),
+\]
+\[
+  h_i=\operatorname{clip}\bigl(b_1+g_1\sigma_i(d_1-d_2)
+       +b_2|d_0|,0,0.05\bigr).
+\]
+The foot inverse kinematics uses \(x_i\) and \(h_i\), with a contact bump and
+terrain-height feedback. The default sensory weights are scaled by \(0.03\).
+No separate CPG, phase variable, or RBFN supplies these signals. The
+recurrence itself may oscillate, but training or sensory feedback can change
+that behavior. The default readout does not lock stance feet, and measured
+contact slip remains.
+
+\subsection{Quadruped autonomous CTRNN foot readout}
+
+The experimental walking quadruped uses the same autonomous recurrent
+dynamics and neural differences \(d_i\), with no separate CPG or RBFN.
+For each diagonal group it computes a coordinate from the current neural
+activity, \(\phi=\operatorname{atan2}(-(d_1-d_2)/0.72,d_0/0.42)\),
+with a \(\pi\) offset for the opposing pair. This coordinate is not an
+independently advanced phase clock. A nonlinear readout shapes a 70\% stance
+interval and a swing interval from \(\phi\); its amplitude is limited by
+\(\min(1,\sqrt{(d_0/0.42)^2+((d_1-d_2)/0.72)^2})\), so the rhythmic
+component vanishes as the neural activity decays. Learned gains and biases
+adjust stride, lift and phase offset before quadruped inverse kinematics.
+Stance feet are not anchored, and simulated contact slip remains.
+
+\section{Target-speed objective}
+
+\subsection{Physical and dimensionless speed}
+
+For episode duration \(T\), define mean physical forward speed
+\begin{equation}
+  \bar v_x=\frac{x(T)-x(0)}{T}.
+  \label{eq:mean-speed}
+\end{equation}
+The corresponding dimensionless speed is
+\(\bar{\hat v}_x=\bar v_x/\sqrt{gL_M}\).
+To reward maintaining, rather than briefly attaining, the target speed,
+partition the episode into \(K\) non-overlapping windows of duration
+\(\Delta T_w\), and calculate each window's physical forward speed
+\(v_{x,j}\). A speed-tracking score is
+\begin{equation}
+  J_{\mathrm{speed}}=
+  -\frac{1}{K}\sum_{j=1}^{K}
+  \clip\!\left(
+  \frac{v_{x,j}-v^\star}{\sigma_v},-5,5
+  \right)^2.
+  \label{eq:speed-objective}
+\end{equation}
+The selected engineering target is shared physical speed
+\(v^\star=0.20\,\mathrm{m\,s^{-1}}\), tolerance
+\(\sigma_v=0.05\,\mathrm{m\,s^{-1}}\), and window duration
+\(\Delta T_w=0.5\,\mathrm{s}\). The implementation averages the squared
+clipped errors across windows and training terrain instances. This target is
+not an empirically established speed for any animal. It should not be called
+biologically realistic: the three simulation morphologies are generic
+custom models and are not calibrated to the listed ladybug, hornbug, cat,
+dog, horse, hyena, human, ostrich, or sandpiper species. Species-specific
+claims require species-specific geometry, measured kinematics, and validated
+actuators.
+Because the target is specified in physical rather than dimensionless units,
+its dimensionless value is morphology-dependent:
+\[
+  \hat v^\star_M=\frac{0.20\,\mathrm{m\,s^{-1}}}{\sqrt{gL_M}}.
+\]
+Thus, this protocol seeks the same absolute speed, not dynamically similar
+locomotion across morphologies.
+
+\subsection{Implemented episode objective}
+
+One possible combined objective is
+\begin{equation}
+\begin{split}
+  J={}&J_{\mathrm{speed}}
+  -\lambda_{\mathrm{fall}}\,\mathbf{1}_{\mathrm{fall}}
+  -\lambda_{\mathrm{posture}}\,J_{\mathrm{posture}}\\
+  &-\lambda_{\mathrm{effort}}\RMS(\hat\tau_{\mathrm{act}})
+  -\lambda_{\mathrm{sat}} f_{\mathrm{sat}}
+  -\lambda_{\mathrm{contact}}J_{\mathrm{contact}}.
+\end{split}
+\label{eq:full-objective}
+\end{equation}
+The current implementation uses
+\begin{align}
+  J_{\mathrm{speed}}&=
+  -\frac{1}{K}\sum_{j=1}^K
+  \clip\!\left(\frac{v_{x,j}-0.20}{0.05},-5,5\right)^2,\\
+  \ell_y&=\frac{\RMS(y-y_0)}{L_M},\\
+  J&=J_{\mathrm{speed}}-\ell_y
+  -20\max(0,\ell_y-0.25)
+  -0.5\,\RMS(\Delta\mathrm{heading})\\
+  &\quad-100\,\mathbf{1}_{\mathrm{fell}}
+  -100 f_{\mathrm{posture\ failure}}
+  -5\,\clip\!\left(\frac{0.10-\min_t h_{\mathrm{base}}(t)}{L_M},0,\infty\right)\\
+  -0.25\bigl(\RMS(\mathrm{roll})+\RMS(\mathrm{pitch})\bigr)
+  -0.025\,\RMS(\hat\tau_{\mathrm{act}})
+  -0.5 f_{\mathrm{sat}}.
+  \label{eq:implemented-objective}
+\end{align}
+For \(S\) fixed training terrain instances, the candidate score is the
+arithmetic mean \(S^{-1}\sum_{s=1}^S J_s\).
+The weights are not biological constants. To avoid rewarding a stationary
+controller, the speed tracking term assigns poor score when \(v_x\) is near
+zero and \(v^\star>0\). There is no explicit step-count or gait-periodicity
+reward in the implemented objective. To avoid rewarding a
+single burst, evaluate all windows, and report speed traces and their
+variability. Gait periodicity, contact alternation, upright time, and
+recovery after perturbation should be reported as outcomes, not silently
+assumed from a high scalar score.
+
+\section{Fall and posture outcomes}
+
+The existing operational fall rule is
+\begin{equation}
+  \mathbf{1}_{\mathrm{fell}}=
+  \mathbf{1}\left[
+  \min_t h_{\mathrm{base}}(t)<0.10\,\mathrm{m}
+  \ \lor\
+  \frac{1}{N}\sum_t
+  \mathbf{1}\left(
+  h_{\mathrm{base},t}<0.10\,\mathrm{m}\ \lor\
+  |\mathrm{roll}_t|>60^\circ\lor|\mathrm{pitch}_t|>60^\circ
+  \right)>0.05
+  \right].
+  \label{eq:current-fall}
+\end{equation}
+This is an engineering rule, not a universal biological definition. It does
+not require torso-ground contact, sustained loss of support, or failure to
+recover. Report its components separately: minimum base height, fraction
+outside tilt bounds, non-foot body--terrain contacts, support contacts, and
+recovery. Episode-level flags should not be displayed as if they were
+instantaneous frame labels.
+
+\section{Randomized discretized terrain}
+
+Represent a terrain as a grid of cells with dimensions \(\Delta x,\Delta y\)
+and heights \(h_{ij}\). A simple dimensionless randomized terrain family is
+\begin{equation}
+  h_{ij}=\delta_h\ell_{ij},\qquad
+  \ell_{ij}\in\{0,1,\ldots,K_h\},
+  \label{eq:terrain}
+\end{equation}
+where discrete levels are generated from a seeded random walk. Neighboring
+cells obey
+\begin{equation}
+  \frac{|h_{i+1,j}-h_{ij}|}{\Delta x}\leq s_{\max},
+  \qquad
+  \frac{|h_{i,j+1}-h_{ij}|}{\Delta y}\leq s_{\max}.
+  \label{eq:slope}
+\end{equation}
+In the current generator,
+\(\Delta x=\Delta y=0.5L_M\), \(\delta_h=0.06L_M\), and neighboring integer
+levels differ by at most one. The completed pilot trains on terrain
+``randomized'' with levels 0--3 and seeds \(11,23,37\). The current v5
+evaluation uses the same terrain family on disjoint seeds \(404,505,606\);
+seeds \(101,202,303\) were used during reflex development. A flat starting apron is left
+before the generated tile field. This is a grid of discrete box tiles, not a
+smooth ramp with a few placed objects.
+Store the seed and dimensionless parameters
+\begin{equation}
+  \hat\Delta x=\frac{\Delta x}{L_M},\quad
+  \hat\Delta y=\frac{\Delta y}{L_M},\quad
+  \hat h_{\mathrm{rms}}=\frac{\RMS(h)}{L_M},\quad s_{\max}.
+\end{equation}
+Training and test seed sets must be disjoint. A stronger generalization test
+holds out terrain-parameter ranges as well as random seeds. Terrain difficulty
+should be checked for passability and contact stability for all morphologies.
+
+A second available discrete family, ``randomized\_steps'', generates
+contiguous step-width platforms whose integer height levels follow a seeded
+bounded random walk over levels 0--4. It was not included in the completed
+short-budget pilot. That pilot used two-second episodes, three fixed training
+seeds, and a 0.5-second speed-scoring window. This terrain and speed protocol
+is an engineering pilot, not a biological calibration.
+
+\section{Training, epochs, and fair comparison}
+
+The existing trainer does not use gradient descent through MuJoCo. For
+parameters \(\theta\), an antithetic evolution-strategy iteration samples
+\begin{equation}
+  \theta_i^\pm=\clip(c\pm\sigma D\epsilon_i,\ell,u),\qquad
+  \epsilon_i\sim\mathcal{N}(0,I),
+  \label{eq:es}
+\end{equation}
+where \(c\) is the search center, \(D\) is a diagonal controller-specific
+parameter scale, and \([\ell,u]\) are parameter bounds. The trainer scores
+both members of each antithetic pair on the same terrain seed set. If
+\(\mathcal E\) is the top quarter of the \(2P\) candidates (at least two),
+the update is
+\begin{align}
+  c&\leftarrow\clip\!\left(
+       \tfrac12c+\tfrac12
+       \frac{1}{|\mathcal E|}\sum_{\theta\in\mathcal E}\theta,\ell,u
+       \right),\\
+  \sigma&\leftarrow\max(0.25,0.9\sigma).
+\end{align}
+The best-scoring candidate seen so far is retained as the checkpoint. An
+iteration is not a supervised-learning epoch: it contains candidate
+rollouts. With population \(P\) and \(I\)
+iterations, the present implementation uses
+\begin{equation}
+  N_{\mathrm{parameter\ evaluations}}=1+2PI.
+  \label{eq:episodes}
+\end{equation}
+The current parameter dimensions and perturbation scales are
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.16\linewidth}p{0.11\linewidth}p{0.31\linewidth}p{0.33\linewidth}@{}}
+\toprule
+Controller & Dimension & Diagonal scale \(D_{jj}\) & Parameter bounds \\
+\midrule
+CPG--RBFN & 60 & \(0.08\) for all weights & \([-2,2]\) for all weights \\
+CTRNN & 43 & \(0.5\) for 36 recurrent weights; \(0.18\) for 6 readout
+parameters; \(0.2\) for \(\log\tau_n\) & recurrent \([-8,8]\); readout
+\([-2.5,2.5]\); \(\log\tau_n\in[-3,1]\) \\
+CTRNN+CPG & 46 & \(0.35\) for 36 recurrent weights; \(0.16\) for 6 readout
+parameters; \((0.2,0.2,0.25,0.03)\) for
+\((\log\tau_n,\kappa,\log\omega,g_s)\) & recurrent \([-8,8]\); readout
+\([-2.5,2.5]\); \(\log\tau_n\in[-3,1]\), \(\kappa\in[-4,4]\),
+\(\log\omega\in[\log(0.2),\log(20)]\), \(g_s\in[-0.5,0.5]\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+The fall-focused rerun uses \(P=4,I=8\) on three training terrain
+seeds, so each morphology/controller run has
+\(N_{\mathrm{episodes}}=3(1+2PI)=195\) simulator episodes. The same iteration
+count, population, rollout duration, and terrain seeds are used for all nine
+runs, for 1,755 total training episodes. This budget was chosen to keep the
+algorithmically generated terrain experiment tractable; it is not evidence
+that any controller has converged. The biped's sagittal hip-flexion joint is
+at the hip, with knee-flexion at the knee; the earlier model incorrectly
+placed those joints at the knee and ankle. The starting root height is set for
+initial foot-ground contact without shin penetration. This changes the biped
+model tag, so earlier biped checkpoints cannot be reused. Equation
+\eqref{eq:biped-reflex} is shared across the biped controllers. The equal rollout count is not equal
+optimization difficulty: parameter dimension, initialization, parameter
+scales, controller dynamics, and prior policy quality differ. CPG--RBFN has
+a saved walking-policy initialization; CTRNNs start from hand-designed
+initial networks.
+
+This optimizer uses episode-level scalar scores and black-box parameter
+search. It does not learn from a transition replay buffer, estimate a value
+function, compute temporal-difference errors, or apply a policy-gradient
+update. In reinforcement learning, a policy is likewise optimized using
+rewards from interaction, but algorithms may update a policy from sampled
+state--action transitions, returns, value estimates, or policy gradients.
+Sharing a reward objective does not make this evolution strategy the paper's
+reinforcement-learning algorithm; the RBFN is the controller readout, not
+the learning algorithm.
+
+Report compute/episode counts rather than calling iteration counts epochs.
+Equal search budgets address the earlier budget imbalance, but do not by
+themselves isolate architecture or remove differences in initialization.
+
+\section{Why an explicit CPG does not make CTRNN+CPG equal CPG--RBFN}
+
+The CPG--RBFN directly maps oscillator phase through periodic basis functions
+to joint targets (equations \eqref{eq:rbf}--\eqref{eq:rbfn-output}). In
+CTRNN+CPG, the oscillator is only an additive drive to a recurrent network
+(equations \eqref{eq:coupled-ctrnn}--\eqref{eq:ctrnn-readout}). Its effect
+depends on coupling \(\kappa\), neural time constant \(\tau_n\), recurrent
+matrix \(W\), readout gains \(g_r\), and the actuator mapping. The neural
+network can attenuate or distort the phase signal; the readout can yield
+small joint excursions; and the chosen limb phase offsets need not be
+appropriate for every morphology. The current CTRNN+CPG also has a scalar
+fixed sensory wiring pattern and uses a six-state network for up to six legs.
+Consequently, an explicit oscillator supplies rhythmic input but does not
+guarantee useful phase-to-joint coordination, sufficient amplitude, balance,
+or forward speed.
+
+The strongest differences from CPG--RBFN in the current implementation are:
+\begin{enumerate}[label=(\arabic*)]
+  \item CPG--RBFN starts with a saved walking policy; CTRNNs do not.
+  \item CPG--RBFN maps phase bases directly to joint targets; CTRNN+CPG uses
+  a recurrent filtering/readout stage.
+  \item The CPG--RBFN ignores sensory input; CTRNN variants include fixed
+  sensory weights.
+  \item The CTRNN+CPG has a common phase with fixed offsets, not a separately
+  learned oscillator network or adaptive phase-coupling system.
+  \item Equal rollout count is not equal parameter-space search coverage.
+\end{enumerate}
+
+\section{Biological interpretation and testable hypotheses}
+
+\paragraph{Central pattern generation.}
+Rhythmic activity can be modeled as an autonomous oscillator whose phase or
+amplitude is modulated by sensory feedback. A possible phase equation is
+\begin{equation}
+  \dot\theta=\omega+G(s_p,\theta).
+\end{equation}
+The current CPG--RBFN does not implement sensory modulation or phase
+resetting. CPG-like rhythm generation is an architectural analogy, not
+evidence of biological realism.
+
+\paragraph{Coupled oscillators.}
+Inter-limb phase relations can be represented as
+\begin{equation}
+  \dot\theta_i=\omega_i+
+  \sum_j K_{ij}\sin(\theta_j-\theta_i-\delta_{ij}).
+\end{equation}
+The current CTRNN+CPG instead uses one global phase and fixed offsets.
+Learned or morphology-dependent coupling is a future hypothesis.
+
+\paragraph{CTRNN activity and plasticity.}
+Neural activity \(z\) evolves within an episode. Trainable synapses/weights
+\(\theta\) are optimized between episodes. If online plasticity is proposed,
+it requires a separate rule, for example
+\begin{equation}
+  \dot W=\epsilon\Psi(z,s_p,r),
+\end{equation}
+where \(r\) is an explicitly defined teaching or reward signal. No such
+within-episode plasticity is implemented.
+
+\paragraph{Motor neurons and muscle force.}
+A biologically motivated alternative to joint position servos would model
+excitation \(e_m\), muscle activation \(a_m\), muscle force \(F_m\), and joint
+torque separately:
+\begin{align}
+  \tau_{a,m}\dot a_m&=\sigm(e_m)-a_m,\\
+  F_m&=F_{\max,m}a_m f_\ell(\ell_m)f_v(\dot\ell_m)
+       +F_{\mathrm{passive}}(\ell_m),\\
+  \tau_j&=\sum_m r_{mj}(q)F_m.
+\end{align}
+These equations are a candidate extension and require muscle geometry,
+moment arms, activation dynamics, and parameter calibration. They are a
+simplified phenomenological sketch, not a validated muscle model: they omit
+explicit tendon compliance, pennation, activation/deactivation asymmetry,
+and appropriate force and activation bounds. The current MuJoCo position
+actuator does not implement them.
+
+\paragraph{Modularity and primitives.}
+Modularity can be represented as a connectivity mask \(A\):
+\begin{equation}
+  \tau_i\dot z_i=-z_i+
+  \phi\!\left(\sum_j A_{ij}W_{ij}z_j+
+  \sum_kB_{ik}s_k+b_i\right).
+\end{equation}
+Spatial, temporal, or spatiotemporal motor primitives are alternative
+factorizations of controller output; they are not presumed biological
+modules. Test modularity by varying \(A\) while matching neuron count,
+parameter count, initialization, sensory access, training budget, terrain,
+and morphology. The existing three-controller comparison does not isolate
+modularity.
+
+\section{Optional visual feedback and diagonal gait experiment}
+
+The \texttt{diagonal-vision-v1} protocol uses three terrain-only
+forward/downward rays fixed in the torso frame. If ray \(r\) hits terrain at
+distance \(d_r\leq 2.5L_M\), define
+\[
+ v_{\mathrm{visual}}=\max_r\left(1-\frac{d_r}{2.5L_M}\right),
+\]
+with zero for rays with no hit in range. This dimensionless proximity replaces
+the previous terrain-ahead scalar. It is a ray-cast approximation, not an
+ocular anatomy or validated retinal observation. Foot sensors measure
+contacts with static ground and the associated normal force. The
+unchanged sensory vector also includes joint positions and velocities and
+base orientation, velocity, and angular velocity.
+
+All three controllers receive the same additional output feedback, before
+physical joint mapping:
+\[
+ \tilde q_{i,3}\leftarrow\tilde q_{i,3}
+ +0.08\,v_{\mathrm{visual}}(1-c_i)
+ -0.03\min\!\left(\frac{F_i}{m_Mg/n_{\mathrm{legs}}},2\right).
+\]
+Here \(c_i\) is foot-ground contact and \(F_i\) is its normal force. This
+feedback and the prior postural reflexes are fixed engineering assumptions;
+the CPG--RBFN itself remains an open-loop oscillator and readout. Existing
+checkpoints retain their previous sensory protocol.
+
+Foot-ground contact is binned in 50 ms windows. For quadrupeds, the opposing
+groups are front-left/rear-right and front-right/rear-left; hexapods use
+physical legs 0/2/4 and 1/3/5; bipeds use one foot per group. Let
+\(f_{\mathrm{diag}}\) be the fraction of bins in which each group is
+internally synchronous and the groups have opposite contact states. The
+operational gait pass requires \(f_{\mathrm{diag}}\geq0.60\) and at least one
+touchdown and liftoff for each foot. This rejects static diagonal support
+but does not by itself establish an animal's natural gait.
+
+Progress requires \(\bar v_x/L_M\geq0.4\,\mathrm{s}^{-1}\), corresponding to
+at least \(0.8L_M\) net forward travel in a 2 s episode. An overall pass
+also requires raised-terrain foot contact when applicable, no operational
+fall, and non-foot ground contact in at most 1\% of samples. The evolutionary
+fitness retains posture, effort and window-speed terms, adds rewards for
+\(f_{\mathrm{diag}}\) and stepping feet, and penalizes failed gait, progress,
+terrain-foot-contact and non-foot-contact criteria. These criteria are
+measured pass/fail outcomes with shaped penalties; the search is not
+guaranteed to find a feasible controller.
+
+The newer \texttt{diagonal-vision-v2} objective additionally samples the
+distance between each spherical foot's lower surface and the terrain every
+\(50\) ms. For each foot its maximum sampled clearance while airborne and
+without non-foot ground contact must reach \(0.02L_M\). The fitness adds a
+clipped, per-foot clearance reward and penalizes failure. This maximum is not
+a stride-by-stride measurement, and does not by itself distinguish walking
+from jumping or falling.
+
+The opt-in \texttt{supported-walking-v3} objective avoids rewarding
+locomotion after collapse. A sample is supported when the body satisfies the
+operational height and orientation bounds and no non-foot body part contacts
+the ground. Its forward speed uses only displacement during supported samples,
+divided by the whole episode or window duration. A 50 ms gait bin is valid
+only if every sample in it is supported; transitions are counted only
+between consecutive valid bins, and coordination is normalized by all bins.
+Raised-foot contact and sampled swing clearance also require supported
+samples. The objective uses these quantities in place of their unrestricted
+counterparts and adds a penalty of \(100\) times the non-foot contact
+fraction. Earlier objective versions retain their original semantics. These
+restrictions improve the training signal but do not guarantee stable walking.
+
+For the optional \texttt{biped-support-gate-v2} protocol, exact simulator
+center-of-mass state gives the approximate capture point
+\(p_{\rm cap}=p_{\rm COM}+v_{\rm COM}\sqrt{h/g}\). A proposed planted-foot
+lift is reduced when the other foot is not contacting terrain or the
+projected capture point falls outside a conservative projected region of its
+box sole. During double support a bounded hip-roll target adjustment biases
+the body toward the prospective support foot. This is a geometric heuristic
+with idealized state information, not a guarantee of dynamic stability or a
+validated biological sensory mechanism. It modifies joint targets rather
+than applying external support forces.
+
+The optional \texttt{reference-60hz} CPG timing holds output between discrete
+oscillator updates at \(60\) Hz, motivated by the approximately \(16.7\) ms
+sampling in the reference repository's recorded behavior data. Legacy
+checkpoints retain one oscillator update per controller step. Retiming changes
+physical dynamics and requires retraining; it is not a species-specific
+biological calibration.
+
+\section{Biological plausibility audit}
+
+Comparison with the implementation and the sources below supports the
+following conclusions; it does not constitute validation against animal data.
+\begin{itemize}
+  \item \textbf{Rhythm generation:} the oscillators and CTRNNs are abstract
+  dynamical analogies, not identified neural circuits. Insect walking
+  integrates central pattern generation, peripheral feedback and descending
+  control \href{https://doi.org/10.1152/jn.00658.2017}{(Bidaye et al., 2018)};
+  vertebrate locomotion similarly involves interacting spinal, sensory and
+  higher-level circuits
+  \href{https://doi.org/10.1152/physrev.00015.2019}{(Grillner and El Manira, 2020)}.
+  The RBFN rhythm itself is open-loop, while the biped and quadruped use
+  separate engineered posture feedback. Neither implementation identifies
+  species-specific circuitry or establishes biological rhythmicity.
+  \item \textbf{Actuation:} joint position servos do not represent activation
+  delays, antagonistic muscles, muscle force--length and force--velocity
+  relations, or compliant tendons. For concrete examples, see
+  \href{https://opensimconfluence.atlassian.net/wiki/spaces/OpenSim/pages/53090590/First-Order+Activation+Dynamics}{OpenSim activation dynamics}
+  and
+  \href{https://opensimconfluence.atlassian.net/wiki/spaces/OpenSim/pages/53090555/Millard+2012+Muscle+Models}{Millard muscle--tendon models}.
+  Such models also require measurements and validation; adding them alone
+  would not prove biological accuracy.
+  \item \textbf{Sensing and reflexes:} direct access to perfect simulated
+  joint states, orientation, contacts and terrain geometry omits biological
+  transduction, noise, delays, and species-specific sensor placement. Fixed
+  posture gains are not measured reflex responses, and the RBFN oscillator
+  does not receive sensory phase reset. Feedforward--feedback interactions
+  vary across species and tasks
+  \href{https://doi.org/10.1242/jeb.245784}{(Ijspeert and Daley, 2023)}.
+  \item \textbf{Anatomy and data:} three generic models do not distinguish or
+  calibrate ladybug and hornbug, cat/dog/horse/hyena, or human/ostrich/sandpiper.
+  In particular, the biped has no actuated ankle, and the current generic
+  dimensions, masses, inertias, joints and feet are not validated for any of
+  those animals. A common absolute speed, a fixed fall threshold and a scalar
+  search objective are experimental choices, not biological laws.
+\end{itemize}
+To make a species-level biological claim, specify the species and measured
+anatomy and muscle properties, fit sensor and actuator dynamics, and compare
+held-out measured gait kinematics, stance/swing timing, ground reaction forces
+and perturbation recovery with uncertainty and preregistered tolerances.
+The existing simulations and smoke tests do not provide that validation.
+
+\section{Numerical and reporting checks}
+
+The integration ratio must be explicit:
+\[
+  \Delta t_{\mathrm{controller}}=n\Delta t_{\mathrm{physics}},
+  \qquad n\in\mathbb{N}.
+\]
+For explicit Euler CTRNN integration, monitor
+\(\Delta t/\tau_n\), state boundedness, and timestep convergence. The
+discrete CPG--RBFN parameter \(\varphi\) must be rescaled if controller
+timestep changes. Terrain contacts, force saturation, joint-limit clipping,
+and sensory timing should be logged. Report forward velocity traces,
+dimensionless speed, posture and contact outcomes, actuator effort, and
+fall components; do not report only distance or a binary fall flag.
+
+\section{Current implementation versus proposed extensions}
+
+\begin{center}
+\begin{tabular}{p{0.47\linewidth}p{0.43\linewidth}}
+\toprule
+Current implementation & Proposed or unverified \\
+\midrule
+Three custom MuJoCo morphologies, each with joint position servos &
+Calibrated animal mechanics and muscle/motor-unit force model \\
+Discrete CPG--RBFN; two CTRNN variants with Euler updates &
+Adaptive phase-resetting CPG and converged continuous-time integration \\
+57-channel normalized observation adapter &
+Biologically validated sensory transduction and delay models \\
+Target-speed tracking on randomized tile terrain; antithetic elitist
+parameter search &
+Shared cross-morphology policy with validated sensor/action mappings \\
+Three fixed training seeds; 6 s evaluation on disjoint randomized-grid seeds
+404, 505, 606 &
+Multi-seed uncertainty, terrain-distribution holdouts, invariance tests \\
+Different initial policy quality across architectures &
+Matched initialization across controller architectures \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}

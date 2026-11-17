@@ -1,0 +1,4787 @@
+{
+  "format": "neuromechanics-controller-v1",
+  "controller": "ctrnn-cpg",
+  "morphology": "biped",
+  "morphology_model": "experimental-flat-foot-articulated-ankle-biped-v1",
+  "parameters": [
+    0.27742127708546127,
+    0.20366335494659138,
+    -0.4059118679210879,
+    -0.3778213484606592,
+    -0.17743534360643642,
+    0.19017386816291476,
+    -0.0742808079763499,
+    -0.20681743048861612,
+    0.49548642237188495,
+    -0.09826879149080531,
+    -0.09351114700865967,
+    0.32608226377749083,
+    -0.1482136995331865,
+    0.5801610826034769,
+    0.11057528445637307,
+    0.48012420931539473,
+    -0.37196155707076445,
+    0.19722844795145317,
+    -0.16339206337795775,
+    0.24489683379733007,
+    -0.13220617086068748,
+    0.3272792947606174,
+    0.23029162986869112,
+    0.024446176200067102,
+    -0.16571565460400542,
+    0.14809744788507218,
+    0.11143737884345992,
+    0.12418067389607493,
+    0.6299161235777,
+    0.7123936232495907,
+    -0.19019321288763177,
+    0.34339510046133503,
+    -0.11766714623882665,
+    -0.18375769954549448,
+    -0.16203628434367165,
+    -0.10208419995406265,
+    0.17994529426863656,
+    0.15456384036814538,
+    -0.33067450887687755,
+    0.14447670993037548,
+    1.237405736181325,
+    -0.6855591493102313,
+    -0.8175352793179397,
+    1.6505997521456592,
+    0.3780055479052736,
+    0.02487598351706881
+  ],
+  "training": {
+    "objective_version": "supported-walking-v3",
+    "sensory_protocol": "vision-contact-v1",
+    "cpg_timing_protocol": null,
+    "biped_pitch_reflex": {
+      "applied_to": "both hip-flexion targets for all biped controllers",
+      "proportional_gain": 1.0,
+      "derivative_gain": 0.1
+    },
+    "ankle_balance_protocol": "contact-gated-trunk-angle-rate-v1",
+    "quadruped_postural_reflex": {
+      "applied_to": "front/rear hip-flexion and left/right abduction targets",
+      "pitch_gains": [
+        1.0,
+        0.1
+      ],
+      "roll_gains": [
+        -1.0,
+        -0.1
+      ]
+    },
+    "optimizer": "antithetic elitist evolution strategy",
+    "initial_policy_evaluations": 2,
+    "candidate_evaluations_per_iteration": 4,
+    "total_rollout_evaluations": 66,
+    "total_parameter_evaluations": 33,
+    "perturbation_distribution": "standard normal",
+    "initial_sigma": 1.0,
+    "sigma_decay": 0.9,
+    "minimum_sigma": 0.25,
+    "elite_fraction": 0.25,
+    "center_update": "0.5 * center + 0.5 * elite_mean",
+    "objective": "negative mean squared 0.5s-window forward speed error normalized by 0.1 * characteristic length per second - RMS lateral path deviation / characteristic length - 20*max(0, RMS lateral path deviation / characteristic length - 0.25) - 0.5*heading_error_rms - 100*fall - 100*posture_failure_fraction - 5*normalized_minimum_height_deficit - 0.25*(roll_rms+pitch_rms) - 0.025*dimensionless_torque_rms - 0.5*actuator_force_saturation_fraction + 15*gait_coordination + 6*fraction_feet_with_touchdown_and_liftoff + 10*mean_clipped_swing_clearance - 40*max(0,0.4-speed_leg_lengths_s) - 100*failed_gait - 100*failed_progress - 100*missing_raised_terrain_foot_contact - 100*excess_nonfoot_ground_contact - 100*insufficient_foot_clearance; speed, gait events and raised-foot contact count only during supported upright samples; -100*nonfoot_contact_fraction",
+    "target_speed_m_s": 0.2,
+    "speed_tolerance_m_s": 0.05,
+    "minimum_forward_speed_leg_lengths_s": 0.4,
+    "speed_window_duration_s": 0.5,
+    "terrain_scenarios_per_candidate": 2,
+    "training_terrain_types": [
+      "randomized"
+    ],
+    "training_terrain_scenarios": [
+      {
+        "terrain": "randomized",
+        "seed": 11
+      },
+      {
+        "terrain": "randomized",
+        "seed": 23
+      }
+    ],
+    "training_terrain_seeds": [
+      11,
+      23
+    ],
+    "iterations": 8,
+    "population": 2,
+    "rollout_duration_s": 3.0,
+    "controller_timestep_s": 0.002,
+    "seed": 49,
+    "initial_score": -729.3545735914896,
+    "trained_score": -514.5024258419926,
+    "baseline_metrics": {
+      "duration_s": 3.0,
+      "distance_x_m": 0.1686932953392115,
+      "distance_y_m": -0.8313646913958482,
+      "lateral_displacement_per_leg_length": 1.6627293827916965,
+      "lateral_deviation_rms_per_leg_length": 1.1415095117368104,
+      "straightness_limit_per_leg_length": 0.25,
+      "straightness_constraint_satisfied": false,
+      "displacement_xy_m": 0.8853078929458246,
+      "mean_forward_speed_m_s": 0.05623109844640385,
+      "mean_forward_speed_leg_lengths_s": 0.1124621968928077,
+      "minimum_forward_speed_leg_lengths_s": 0.4,
+      "progress_constraint_satisfied": 0.0,
+      "window_forward_speed_m_s": [
+        0.03831465252994555,
+        0.15022247425361301,
+        0.5065870908591972,
+        -0.03268934164029813,
+        -0.18543903686619265,
+        -0.13960924845784187
+      ],
+      "speed_window_duration_s": 0.5,
+      "dimensionless_distance_per_leg_length": 1.7706157858916491,
+      "dimensionless_mean_forward_speed": 0.02538967030714734,
+      "froude_number_forward": 0.0025470340306135,
+      "dimensionless_duration": 13.288340754210061,
+      "mean_absolute_forward_speed_m_s": 0.22266573480095553,
+      "minimum_base_height_m": 0.10668319822993252,
+      "normalized_minimum_height_deficit": 0.0,
+      "maximum_abs_roll_rad": 2.5306127341610374,
+      "maximum_abs_pitch_rad": 0.7791794074670108,
+      "heading_error_rms_rad": 0.833750279390178,
+      "maximum_abs_heading_error_rad": 1.93062030648391,
+      "upright_fraction": 0.5613333333333334,
+      "posture_failure_fraction": 0.43866666666666665,
+      "fell": true,
+      "contact_fraction_per_foot": [
+        1.0,
+        1.0
+      ],
+      "mean_number_of_contacts": 2.0,
+      "terrain_interaction_fraction": 0.12000000000000001,
+      "ground_contact_fraction_per_foot": [
+        0.5456666666666666,
+        0.513
+      ],
+      "raised_terrain_foot_contact_fraction": 0.0,
+      "raised_terrain_foot_contact_per_foot": [
+        0.0,
+        0.0
+      ],
+      "raised_terrain_foot_contact_satisfied": 0.0,
+      "nonfoot_ground_contact_fraction": 0.5066666666666667,
+      "nonfoot_support_failure": 1.0,
+      "maximum_swing_foot_clearance_m": [
+        0.05800576858455326,
+        0.0
+      ],
+      "minimum_swing_foot_clearance_m": 0.01,
+      "foot_clearance_constraint_satisfied": 0.0,
+      "gait_coordination_fraction": 0.25,
+      "ground_touchdowns_per_foot": [
+        1.5,
+        1.5
+      ],
+      "ground_liftoffs_per_foot": [
+        2.0,
+        2.5
+      ],
+      "gait_constraint_satisfied": 0.0,
+      "locomotion_constraints_satisfied": 0.0,
+      "sensory_protocol": "vision-contact-v1",
+      "actuator_command_saturation_fraction": 0.0077,
+      "actuator_force_saturation_fraction": 0.0034000000000000002,
+      "dimensionless_actuator_torque_rms": 0.03424634656665498,
+      "mean_normal_foot_force_fraction_body_weight": 16.361409822379755,
+      "roll_rms_rad": 1.2311839311884354,
+      "pitch_rms_rad": 0.39159863191352773,
+      "terrain": "randomized",
+      "physics_timestep_s": 0.001,
+      "controller_timestep_s": 0.002,
+      "characteristic_leg_length_m": 0.5,
+      "body_mass_kg": 5.619999999999999,
+      "morphology": "biped",
+      "ankle_balance_protocol": "contact-gated-trunk-angle-rate-v1",
+      "ankle_balance_reflex_gains": {
+        "roll": [
+          0.35,
+          0.08
+        ],
+        "pitch": [
+          0.65,
+          0.12
+        ]
+      },
+      "supported_fraction": 0.48733333333333334,
+      "supported_mean_forward_speed_leg_lengths_s": 0.21550327325576318,
+      "supported_window_forward_speed_m_s": [
+        0.03831465252994555,
+        0.15022247425361301,
+        0.4605597630406854,
+        0.0,
+        -0.0025870700569543548,
+        0.0
+      ],
+      "supported_gait_coordination_fraction": 0.1,
+      "supported_ground_touchdowns_per_foot": [
+        0.0,
+        0.0
+      ],
+      "supported_ground_liftoffs_per_foot": [
+        1.0,
+        0.0
+      ],
+      "supported_gait_constraint_satisfied": 0.0,
+      "supported_progress_constraint_satisfied": 0.0,
+      "supported_raised_terrain_foot_contact_satisfied": 0.0,
+      "supported_maximum_swing_foot_clearance_m": [
+        0.05800576858455326,
+        0.0
+      ],
+      "supported_foot_clearance_constraint_satisfied": 0.0,
+      "terrain_seed": 17.0,
+      "fall_fraction_across_training_terrains": 1.0,
+      "scenario_metrics": [
+        {
+          "duration_s": 3.0,
+          "distance_x_m": 0.4584887221303024,
+          "distance_y_m": -1.0454318871614632,
+          "lateral_displacement_per_leg_length": 2.0908637743229264,
+          "lateral_deviation_rms_per_leg_length": 1.341817818934026,
+          "straightness_limit_per_leg_length": 0.25,
+          "straightness_constraint_satisfied": false,
+          "displacement_xy_m": 1.141551461395699,
+          "mean_forward_speed_m_s": 0.15282957404343414,
+          "mean_forward_speed_leg_lengths_s": 0.3056591480868683,
+          "minimum_forward_speed_leg_lengths_s": 0.4,
+          "progress_constraint_satisfied": false,
+          "window_forward_speed_m_s": [
+            0.03831465252994555,
+            0.15022247668647795,
+            0.5057661117665081,
+            0.10344344379401926,
+            0.09440052593254232,
+            0.024830233551111577
+          ],
+          "speed_window_duration_s": 0.5,
+          "dimensionless_distance_per_leg_length": 2.283102922791398,
+          "dimensionless_mean_forward_speed": 0.06900616572238973,
+          "froude_number_forward": 0.004761850907705916,
+          "dimensionless_duration": 13.288340754210061,
+          "mean_absolute_forward_speed_m_s": 0.15783277272083857,
+          "minimum_base_height_m": 0.10912574409877614,
+          "normalized_minimum_height_deficit": 0.0,
+          "maximum_abs_roll_rad": 3.1398417722056133,
+          "maximum_abs_pitch_rad": 0.6958559006507848,
+          "heading_error_rms_rad": 0.35572358233719786,
+          "maximum_abs_heading_error_rad": 0.7202563044391327,
+          "upright_fraction": 0.4886666666666667,
+          "posture_failure_fraction": 0.5113333333333333,
+          "fell": true,
+          "contact_fraction_per_foot": [
+            1.0,
+            1.0
+          ],
+          "mean_number_of_contacts": 2.0,
+          "terrain_interaction_fraction": 0.019333333333333334,
+          "ground_contact_fraction_per_foot": [
+            0.574,
+            0.5106666666666667
+          ],
+          "raised_terrain_foot_contact_fraction": 0.0,
+          "raised_terrain_foot_contact_per_foot": [
+            0.0,
+            0.0
+          ],
+          "raised_terrain_foot_contact_satisfied": false,
+          "nonfoot_ground_contact_fraction": 0.5026666666666667,
+          "nonfoot_support_failure": true,
+          "maximum_swing_foot_clearance_m": [
+            0.058006045774627535,
+            0.0
+          ],
+          "minimum_swing_foot_clearance_m": 0.01,
+          "foot_clearance_constraint_satisfied": false,
+          "gait_coordination_fraction": 0.2833333333333333,
+          "ground_touchdowns_per_foot": [
+            2,
+            1
+          ],
+          "ground_liftoffs_per_foot": [
+            2,
+            2
+          ],
+          "gait_constraint_satisfied": false,
+          "locomotion_constraints_satisfied": false,
+          "sensory_protocol": "vision-contact-v1",
+          "actuator_command_saturation_fraction": 0.005933333333333333,
+          "actuator_force_saturation_fraction": 0.0036666666666666666,
+          "dimensionless_actuator_torque_rms": 0.03370367175108594,
+          "mean_normal_foot_force_fraction_body_weight": 16.36953013165684,
+          "roll_rms_rad": 1.4484889643700058,
+          "pitch_rms_rad": 0.3777882865068383,
+          "terrain": "randomized",
+          "physics_timestep_s": 0.001,
+          "controller_timestep_s": 0.002,
+          "characteristic_leg_length_m": 0.5,
+          "body_mass_kg": 5.619999999999999,
+          "morphology": "biped",
+          "ankle_balance_protocol": "contact-gated-trunk-angle-rate-v1",
+          "ankle_balance_reflex_gains": {
+            "roll": [
+              0.35,
+              0.08
+            ],
+            "pitch": [
+              0.65,
+              0.12
+            ]
+          },
+          "supported_fraction": 0.4866666666666667,
+          "supported_mean_forward_speed_leg_lengths_s": 0.21636568086758326,
+          "supported_window_forward_speed_m_s": [
+            0.03831465252994555,
+            0.15022247668647795,
+            0.4605599133863263,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "supported_gait_coordination_fraction": 0.1,
+          "supported_ground_touchdowns_per_foot": [
+            0,
+            0
+          ],
+          "supported_ground_liftoffs_per_foot": [
+            1,
+            0
+          ],
+          "supported_gait_constraint_satisfied": false,
+          "supported_progress_constraint_satisfied": false,
+          "supported_raised_terrain_foot_contact_satisfied": false,
+          "supported_maximum_swing_foot_clearance_m": [
+            0.058006045774627535,
+            0.0
+          ],
+          "supported_foot_clearance_constraint_satisfied": false,
+          "terrain_seed": 11
+        },
+        {
+          "duration_s": 3.0,
+          "distance_x_m": -0.12110213145187934,
+          "distance_y_m": -0.6172974956302333,
+          "lateral_displacement_per_leg_length": 1.2345949912604666,
+          "lateral_deviation_rms_per_leg_length": 0.941201204539595,
+          "straightness_limit_per_leg_length": 0.25,
+          "straightness_constraint_satisfied": false,
+          "displacement_xy_m": 0.6290643244959502,
+          "mean_forward_speed_m_s": -0.040367377150626445,
+          "mean_forward_speed_leg_lengths_s": -0.08073475430125289,
+          "minimum_forward_speed_leg_lengths_s": 0.4,
+          "progress_constraint_satisfied": false,
+          "window_forward_speed_m_s": [
+            0.03831465252994555,
+            0.15022247182074805,
+            0.5074080699518863,
+            -0.16882212707461552,
+            -0.46527859966492763,
+            -0.3040487304667953
+          ],
+          "speed_window_duration_s": 0.5,
+          "dimensionless_distance_per_leg_length": 1.2581286489919004,
+          "dimensionless_mean_forward_speed": -0.018226825108095052,
+          "froude_number_forward": 0.0003322171535210842,
+          "dimensionless_duration": 13.288340754210061,
+          "mean_absolute_forward_speed_m_s": 0.2874986968810725,
+          "minimum_base_height_m": 0.10424065236108891,
+          "normalized_minimum_height_deficit": 0.0,
+          "maximum_abs_roll_rad": 1.921383696116461,
+          "maximum_abs_pitch_rad": 0.8625029142832367,
+          "heading_error_rms_rad": 1.3117769764431582,
+          "maximum_abs_heading_error_rad": 3.1409843085286875,
+          "upright_fraction": 0.634,
+          "posture_failure_fraction": 0.366,
+          "fell": true,
+          "contact_fraction_per_foot": [
+            1.0,
+            1.0
+          ],
+          "mean_number_of_contacts": 2.0,
+          "terrain_interaction_fraction": 0.22066666666666668,
+          "ground_contact_fraction_per_foot": [
+            0.5173333333333333,
+            0.5153333333333333
+          ],
+          "raised_terrain_foot_contact_fraction": 0.0,
+          "raised_terrain_foot_contact_per_foot": [
+            0.0,
+            0.0
+          ],
+          "raised_terrain_foot_contact_satisfied": false,
+          "nonfoot_ground_contact_fraction": 0.5106666666666667,
+          "nonfoot_support_failure": true,
+          "maximum_swing_foot_clearance_m": [
+            0.058005491394478984,
+            0.0
+          ],
+          "minimum_swing_foot_clearance_m": 0.01,
+          "foot_clearance_constraint_satisfied": false,
+          "gait_coordination_fraction": 0.21666666666666667,
+          "ground_touchdowns_per_foot": [
+            1,
+            2
+          ],
+          "ground_liftoffs_per_foot": [
+            2,
+            3
+          ],
+          "gait_constraint_satisfied": false,
+          "locomotion_constraints_satisfied": false,
+          "sensory_protocol": "vision-contact-v1",
+          "actuator_command_saturation_fraction": 0.009466666666666667,
+          "actuator_force_saturation_fraction": 0.0031333333333333335,
+          "dimensionless_actuator_torque_rms": 0.03478902138222401,
+          "mean_normal_foot_force_fraction_body_weight": 16.353289513102666,
+          "roll_rms_rad": 1.0138788980068651,
+          "pitch_rms_rad": 0.4054089773202172,
+          "terrain": "randomized",
+          "physics_timestep_s": 0.001,
+          "controller_timestep_s": 0.002,
+          "characteristic_leg_length_m": 0.5,
+          "body_mass_kg": 5.619999999999999,
+          "morphology": "biped",
+          "ankle_balance_protocol": "contact-gated-trunk-angle-rate-v1",
+          "ankle_balance_reflex_gains": {
+            "roll": [
+              0.35,
+              0.08
+            ],
+            "pitch": [
+              0.65,
+              0.12
+            ]
+          },
+          "supported_fraction": 0.488,
+          "supported_mean_forward_speed_leg_lengths_s": 0.21464086564394314,
+          "supported_window_forward_speed_m_s": [
+            0.03831465252994555,
+            0.15022247182074805,
+            0.46055961269504453,
+            0.0,
+            -0.0051741401139087095,
+            0.0
+          ],
+          "supported_gait_coordination_fraction": 0.1,
+          "supported_ground_touchdowns_per_foot": [
+            0,
+            0
+          ],
+          "supported_ground_liftoffs_per_foot": [
+            1,
+            0
+          ],
+          "supported_gait_constraint_satisfied": false,
+          "supported_progress_constraint_satisfied": false,
+          "supported_raised_terrain_foot_contact_satisfied": false,
+          "supported_maximum_swing_foot_clearance_m": [
+            0.058005491394478984,
+            0.0
+          ],
+          "supported_foot_clearance_constraint_satisfied": false,
+          "terrain_seed": 23
+        }
+      ]
+    },
+    "trained_metrics": {
+      "duration_s": 3.0,
+      "distance_x_m": 0.694231440185134,
+      "distance_y_m": 0.18182533259443834,
+      "lateral_displacement_per_leg_length": 0.3636506651888767,
+      "lateral_deviation_rms_per_leg_length": 0.26221817178719303,
+      "straightness_limit_per_leg_length": 0.25,
+      "straightness_constraint_satisfied": false,
+      "displacement_xy_m": 0.7256662943696135,
+      "mean_forward_speed_m_s": 0.23141048006171133,
+      "mean_forward_speed_leg_lengths_s": 0.46282096012342266,
+      "minimum_forward_speed_leg_lengths_s": 0.4,
+      "progress_constraint_satisfied": 1.0,
+      "window_forward_speed_m_s": [
+        0.2456720350173779,
+        1.066805130991952,
+        0.11429518284381479,
+        -0.04297104787970419,
+        0.020730337189632242,
+        -0.016068757792804585
+      ],
+      "speed_window_duration_s": 0.5,
+      "dimensionless_distance_per_leg_length": 1.451332588739227,
+      "dimensionless_mean_forward_speed": 0.10448730251971979,
+      "froude_number_forward": 0.010928155668913614,
+      "dimensionless_duration": 13.288340754210061,
+      "mean_absolute_forward_speed_m_s": 0.2559051891411608,
+      "minimum_base_height_m": 0.13950439043709817,
+      "normalized_minimum_height_deficit": 0.0,
+      "maximum_abs_roll_rad": 1.5737648400652844,
+      "maximum_abs_pitch_rad": 1.052151502704667,
+      "heading_error_rms_rad": 1.6654620567018101,
+      "maximum_abs_heading_error_rad": 2.4590383686693187,
+      "upright_fraction": 0.599,
+      "posture_failure_fraction": 0.40099999999999997,
+      "fell": true,
+      "contact_fraction_per_foot": [
+        1.0,
+        1.0
+      ],
+      "mean_number_of_contacts": 2.0,
+      "terrain_interaction_fraction": 0.6686666666666666,
+      "ground_contact_fraction_per_foot": [
+        0.781,
+        0.487
+      ],
+      "raised_terrain_foot_contact_fraction": 0.17666666666666667,
+      "raised_terrain_foot_contact_per_foot": [
+        0.0,
+        0.17666666666666667
+      ],
+      "raised_terrain_foot_contact_satisfied": 0.5,
+      "nonfoot_ground_contact_fraction": 0.6686666666666666,
+      "nonfoot_support_failure": 1.0,
+      "maximum_swing_foot_clearance_m": [
+        0.05278120473303775,
+        0.057878188019882565
+      ],
+      "minimum_swing_foot_clearance_m": 0.01,
+      "foot_clearance_constraint_satisfied": 1.0,
+      "gait_coordination_fraction": 0.3833333333333333,
+      "ground_touchdowns_per_foot": [
+        1.5,
+        0.5
+      ],
+      "ground_liftoffs_per_foot": [
+        1.5,
+        1.0
+      ],
+      "gait_constraint_satisfied": 0.0,
+      "locomotion_constraints_satisfied": 0.0,
+      "sensory_protocol": "vision-contact-v1",
+      "actuator_command_saturation_fraction": 0.0139,
+      "actuator_force_saturation_fraction": 0.008566666666666667,
+      "dimensionless_actuator_torque_rms": 0.04704173689386777,
+      "mean_normal_foot_force_fraction_body_weight": 16.247318037017322,
+      "roll_rms_rad": 0.8731555738008683,
+      "pitch_rms_rad": 0.5664954667790825,
+      "terrain": "randomized",
+      "physics_timestep_s": 0.001,
+      "controller_timestep_s": 0.002,
+      "characteristic_leg_length_m": 0.5,
+      "body_mass_kg": 5.619999999999999,
+      "morphology": "biped",
+      "ankle_balance_protocol": "contact-gated-trunk-angle-rate-v1",
+      "ankle_balance_reflex_gains": {
+        "roll": [
+          0.35,
+          0.08
+        ],
+        "pitch": [
+          0.65,
+          0.12
+        ]
+      },
+      "supported_fraction": 0.31833333333333336,
+      "supported_mean_forward_speed_leg_lengths_s": 0.4142217266049468,
+      "supported_window_forward_speed_m_s": [
+        0.2456720350173779,
+        0.9954228453013139,
+        0.0015702994961487304,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "supported_gait_coordination_fraction": 0.04166666666666667,
+      "supported_ground_touchdowns_per_foot": [
+        0.0,
+        0.0
+      ],
+      "supported_ground_liftoffs_per_foot": [
+        1.0,
+        0.0
+      ],
+      "supported_gait_constraint_satisfied": 0.0,
+      "supported_progress_constraint_satisfied": 1.0,
+      "supported_raised_terrain_foot_contact_satisfied": 0.0,
+      "supported_maximum_swing_foot_clearance_m": [
+        0.05278120473303775,
+        0.057878188019882565
+      ],
+      "supported_foot_clearance_constraint_satisfied": 1.0,
+      "terrain_seed": 17.0,
+      "fall_fraction_across_training_terrains": 1.0,
+      "scenario_metrics": [
+        {
+          "duration_s": 3.0,
+          "distance_x_m": 0.6726411770402317,
+          "distance_y_m": 0.06522911653573787,
+          "lateral_displacement_per_leg_length": 0.13045823307147575,
+          "lateral_deviation_rms_per_leg_length": 0.09747680648360783,
+          "straightness_limit_per_leg_length": 0.25,
+          "straightness_constraint_satisfied": true,
+          "displacement_xy_m": 0.6757965601378134,
+          "mean_forward_speed_m_s": 0.22421372568007725,
+          "mean_forward_speed_leg_lengths_s": 0.4484274513601545,
+          "minimum_forward_speed_leg_lengths_s": 0.4,
+          "progress_constraint_satisfied": true,
+          "window_forward_speed_m_s": [
+            0.24567204563179376,
+            1.0730778105926393,
+            0.017173932373492958,
+            -0.0034604215225302326,
+            0.007797449918442112,
+            0.0050215370866257825
+          ],
+          "speed_window_duration_s": 0.5,
+          "dimensionless_distance_per_leg_length": 1.3515931202756268,
+          "dimensionless_mean_forward_speed": 0.10123779777804434,
+          "froude_number_forward": 0.010249091698948202,
+          "dimensionless_duration": 13.288340754210061,
+          "mean_absolute_forward_speed_m_s": 0.2293698638013536,
+          "minimum_base_height_m": 0.14513037544564217,
+          "normalized_minimum_height_deficit": 0.0,
+          "maximum_abs_roll_rad": 1.3590132179913257,
+          "maximum_abs_pitch_rad": 1.0414197216076626,
+          "heading_error_rms_rad": 1.2484984314749759,
+          "maximum_abs_heading_error_rad": 1.7765641747104994,
+          "upright_fraction": 0.404,
+          "posture_failure_fraction": 0.596,
+          "fell": true,
+          "contact_fraction_per_foot": [
+            1.0,
+            1.0
+          ],
+          "mean_number_of_contacts": 2.0,
+          "terrain_interaction_fraction": 0.6566666666666666,
+          "ground_contact_fraction_per_foot": [
+            0.878,
+            0.31933333333333336
+          ],
+          "raised_terrain_foot_contact_fraction": 0.0,
+          "raised_terrain_foot_contact_per_foot": [
+            0.0,
+            0.0
+          ],
+          "raised_terrain_foot_contact_satisfied": false,
+          "nonfoot_ground_contact_fraction": 0.6566666666666666,
+          "nonfoot_support_failure": true,
+          "maximum_swing_foot_clearance_m": [
+            0.012634134870128641,
+            0.030327096502206427
+          ],
+          "minimum_swing_foot_clearance_m": 0.01,
+          "foot_clearance_constraint_satisfied": true,
+          "gait_coordination_fraction": 0.6666666666666666,
+          "ground_touchdowns_per_foot": [
+            1,
+            0
+          ],
+          "ground_liftoffs_per_foot": [
+            1,
+            1
+          ],
+          "gait_constraint_satisfied": false,
+          "locomotion_constraints_satisfied": false,
+          "sensory_protocol": "vision-contact-v1",
+          "actuator_command_saturation_fraction": 0.015333333333333332,
+          "actuator_force_saturation_fraction": 0.0074,
+          "dimensionless_actuator_torque_rms": 0.05366381904333498,
+          "mean_normal_foot_force_fraction_body_weight": 16.277051784937644,
+          "roll_rms_rad": 1.0365738381470695,
+          "pitch_rms_rad": 0.6018290623366521,
+          "terrain": "randomized",
+          "physics_timestep_s": 0.001,
+          "controller_timestep_s": 0.002,
+          "characteristic_leg_length_m": 0.5,
+          "body_mass_kg": 5.619999999999999,
+          "morphology": "biped",
+          "ankle_balance_protocol": "contact-gated-trunk-angle-rate-v1",
+          "ankle_balance_reflex_gains": {
+            "roll": [
+              0.35,
+              0.08
+            ],
+            "pitch": [
+              0.65,
+              0.12
+            ]
+          },
+          "supported_fraction": 0.32,
+          "supported_mean_forward_speed_leg_lengths_s": 0.41903764663140675,
+          "supported_window_forward_speed_m_s": [
+            0.24567204563179376,
+            1.0114055820672205,
+            3.531219520591655e-05,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "supported_gait_coordination_fraction": 0.05,
+          "supported_ground_touchdowns_per_foot": [
+            0,
+            0
+          ],
+          "supported_ground_liftoffs_per_foot": [
+            1,
+            0
+          ],
+          "supported_gait_constraint_satisfied": false,
+          "supported_progress_constraint_satisfied": true,
+          "supported_raised_terrain_foot_contact_satisfied": false,
+          "supported_maximum_swing_foot_clearance_m": [
+            0.012634134870128641,
+            0.030327096502206427
+          ],
+          "supported_foot_clearance_constraint_satisfied": true,
+          "terrain_seed": 11
+        },
+        {
+          "duration_s": 3.0,
+          "distance_x_m": 0.7158217033300364,
+          "distance_y_m": 0.2984215486531388,
+          "lateral_displacement_per_leg_length": 0.5968430973062776,
+          "lateral_deviation_rms_per_leg_length": 0.4269595370907783,
+          "straightness_limit_per_leg_length": 0.25,
+          "straightness_constraint_satisfied": false,
+          "displacement_xy_m": 0.7755360286014135,
+          "mean_forward_speed_m_s": 0.23860723444334545,
+          "mean_forward_speed_leg_lengths_s": 0.4772144688866909,
+          "minimum_forward_speed_leg_lengths_s": 0.4,
+          "progress_constraint_satisfied": true,
+          "window_forward_speed_m_s": [
+            0.24567202440296204,
+            1.0605324513912646,
+            0.21141643331413662,
+            -0.08248167423687815,
+            0.03366322446082237,
+            -0.03715905267223495
+          ],
+          "speed_window_duration_s": 0.5,
+          "dimensionless_distance_per_leg_length": 1.551072057202827,
+          "dimensionless_mean_forward_speed": 0.10773680726139523,
+          "froude_number_forward": 0.011607219638879025,
+          "dimensionless_duration": 13.288340754210061,
+          "mean_absolute_forward_speed_m_s": 0.28244051448096796,
+          "minimum_base_height_m": 0.13387840542855417,
+          "normalized_minimum_height_deficit": 0.0,
+          "maximum_abs_roll_rad": 1.788516462139243,
+          "maximum_abs_pitch_rad": 1.0628832838016713,
+          "heading_error_rms_rad": 2.0824256819286444,
+          "maximum_abs_heading_error_rad": 3.1415125626281375,
+          "upright_fraction": 0.794,
+          "posture_failure_fraction": 0.206,
+          "fell": true,
+          "contact_fraction_per_foot": [
+            1.0,
+            1.0
+          ],
+          "mean_number_of_contacts": 2.0,
+          "terrain_interaction_fraction": 0.6806666666666666,
+          "ground_contact_fraction_per_foot": [
+            0.684,
+            0.6546666666666666
+          ],
+          "raised_terrain_foot_contact_fraction": 0.35333333333333333,
+          "raised_terrain_foot_contact_per_foot": [
+            0.0,
+            0.35333333333333333
+          ],
+          "raised_terrain_foot_contact_satisfied": true,
+          "nonfoot_ground_contact_fraction": 0.6806666666666666,
+          "nonfoot_support_failure": true,
+          "maximum_swing_foot_clearance_m": [
+            0.09292827459594685,
+            0.0854292795375587
+          ],
+          "minimum_swing_foot_clearance_m": 0.01,
+          "foot_clearance_constraint_satisfied": true,
+          "gait_coordination_fraction": 0.1,
+          "ground_touchdowns_per_foot": [
+            2,
+            1
+          ],
+          "ground_liftoffs_per_foot": [
+            2,
+            1
+          ],
+          "gait_constraint_satisfied": false,
+          "locomotion_constraints_satisfied": false,
+          "sensory_protocol": "vision-contact-v1",
+          "actuator_command_saturation_fraction": 0.012466666666666666,
+          "actuator_force_saturation_fraction": 0.009733333333333333,
+          "dimensionless_actuator_torque_rms": 0.04041965474440057,
+          "mean_normal_foot_force_fraction_body_weight": 16.217584289097,
+          "roll_rms_rad": 0.7097373094546671,
+          "pitch_rms_rad": 0.5311618712215128,
+          "terrain": "randomized",
+          "physics_timestep_s": 0.001,
+          "controller_timestep_s": 0.002,
+          "characteristic_leg_length_m": 0.5,
+          "body_mass_kg": 5.619999999999999,
+          "morphology": "biped",
+          "ankle_balance_protocol": "contact-gated-trunk-angle-rate-v1",
+          "ankle_balance_reflex_gains": {
+            "roll": [
+              0.35,
+              0.08
+            ],
+            "pitch": [
+              0.65,
+              0.12
+            ]
+          },
+          "supported_fraction": 0.31666666666666665,
+          "supported_mean_forward_speed_leg_lengths_s": 0.4094058065784869,
+          "supported_window_forward_speed_m_s": [
+            0.24567202440296204,
+            0.9794401085354073,
+            0.0031052867970915443,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "supported_gait_coordination_fraction": 0.03333333333333333,
+          "supported_ground_touchdowns_per_foot": [
+            0,
+            0
+          ],
+          "supported_ground_liftoffs_per_foot": [
+            1,
+            0
+          ],
+          "supported_gait_constraint_satisfied": false,
+          "supported_progress_constraint_satisfied": true,
+          "supported_raised_terrain_foot_contact_satisfied": false,
+          "supported_maximum_swing_foot_clearance_m": [
+            0.09292827459594685,
+            0.0854292795375587
+          ],
+          "supported_foot_clearance_constraint_satisfied": true,
+          "terrain_seed": 23
+        }
+      ]
+    },
+    "history": [
+      {
+        "iteration": 0,
+        "best_score": -729.3545735914896,
+        "mean_score": -729.3545735914896,
+        "best_distance_x_m": 0.1686932953392115,
+        "candidate_scores": [],
+        "best_parameters": [
+          0.0,
+          0.15,
+          0.0,
+          0.0,
+          0.0,
+          0.15,
+          0.15,
+          0.0,
+          0.15,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.15,
+          0.0,
+          0.15,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.15,
+          0.0,
+          0.15,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.15,
+          0.0,
+          0.15,
+          0.15,
+          0.0,
+          0.0,
+          0.0,
+          0.15,
+          0.0,
+          0.35,
+          0.25,
+          -0.25,
+          0.0,
+          1.65,
+          -0.45,
+          -0.916290731874155,
+          1.5,
+          0.22843915397524506,
+          0.03
+        ],
+        "best_metrics": {
+          "duration_s": 3.0,
+          "distance_x_m": 0.1686932953392115,
+          "distance_y_m": -0.8313646913958482,
+          "lateral_displacement_per_leg_length": 1.6627293827916965,
+          "lateral_deviation_rms_per_leg_length": 1.1415095117368104,
+          "straightness_limit_per_leg_length": 0.25,
+          "straightness_constraint_satisfied": false,
+          "displacement_xy_m": 0.8853078929458246,
+          "mean_forward_speed_m_s": 0.05623109844640385,
+          "mean_forward_speed_leg_lengths_s": 0.1124621968928077,
+          "minimum_forward_speed_leg_lengths_s": 0.4,
+          "progress_constraint_satisfied": 0.0,
+          "window_forward_speed_m_s": [
+            0.03831465252994555,
+            0.15022247425361301,
+            0.5065870908591972,
+            -0.03268934164029813,
+            -0.18543903686619265,
+            -0.13960924845784187
+          ],
+          "speed_window_duration_s": 0.5,
+          "dimensionless_distance_per_leg_length": 1.7706157858916491,
+          "dimensionless_mean_forward_speed": 0.02538967030714734,
+          "froude_number_forward": 0.0025470340306135,
+          "dimensionless_duration": 13.288340754210061,
+          "mean_absolute_forward_speed_m_s": 0.22266573480095553,
+          "minimum_base_height_m": 0.10668319822993252,
+          "normalized_minimum_height_deficit": 0.0,
+          "maximum_abs_roll_rad": 2.5306127341610374,
+          "maximum_abs_pitch_rad": 0.7791794074670108,
+          "heading_error_rms_rad": 0.833750279390178,
+          "maximum_abs_heading_error_rad": 1.93062030648391,
+          "upright_fraction": 0.5613333333333334,
+          "posture_failure_fraction": 0.43866666666666665,
+          "fell": true,
+          "contact_fraction_per_foot": [
+            1.0,
+            1.0
+          ],
+          "mean_number_of_contacts": 2.0,
+          "terrain_interaction_fraction": 0.12000000000000001,
+          "ground_contact_fraction_per_foot": [
+            0.5456666666666666,
+            0.513
+          ],
+          "raised_terrain_foot_contact_fraction": 0.0,
+          "raised_terrain_foot_contact_per_foot": [
+            0.0,
+            0.0
+          ],
+          "raised_terrain_foot_contact_satisfied": 0.0,
+          "nonfoot_ground_contact_fraction": 0.5066666666666667,
+          "nonfoot_support_failure": 1.0,
+          "maximum_swing_foot_clearance_m": [
+            0.05800576858455326,
+            0.0
+          ],
+          "minimum_swing_foot_clearance_m": 0.01,
+          "foot_clearance_constraint_satisfied": 0.0,
+          "gait_coordination_fraction": 0.25,
+          "ground_touchdowns_per_foot": [
+            1.5,
+            1.5
+          ],
+          "ground_liftoffs_per_foot": [
+            2.0,
+            2.5
+          ],
+          "gait_constraint_satisfied": 0.0,
+          "locomotion_constraints_satisfied": 0.0,
+          "sensory_protocol": "vision-contact-v1",
+          "actuator_command_saturation_fraction": 0.0077,
+          "actuator_force_saturation_fraction": 0.0034000000000000002,
+          "dimensionless_actuator_torque_rms": 0.03424634656665498,
+          "mean_normal_foot_force_fraction_body_weight": 16.361409822379755,
+          "roll_rms_rad": 1.2311839311884354,
+          "pitch_rms_rad": 0.39159863191352773,
+          "terrain": "randomized",
+          "physics_timestep_s": 0.001,
+          "controller_timestep_s": 0.002,
+          "characteristic_leg_length_m": 0.5,
+          "body_mass_kg": 5.619999999999999,
+          "morphology": "biped",
+          "ankle_balance_protocol": "contact-gated-trunk-angle-rate-v1",
+          "ankle_balance_reflex_gains": {
+            "roll": [
+              0.35,
+              0.08
+            ],
+            "pitch": [
+              0.65,
+              0.12
+            ]
+          },
+          "supported_fraction": 0.48733333333333334,
+          "supported_mean_forward_speed_leg_lengths_s": 0.21550327325576318,
+          "supported_window_forward_speed_m_s": [
+            0.03831465252994555,
+            0.15022247425361301,
+            0.4605597630406854,
+            0.0,
+            -0.0025870700569543548,
+            0.0
+          ],
+          "supported_gait_coordination_fraction": 0.1,
+          "supported_ground_touchdowns_per_foot": [
+            0.0,
+            0.0
+          ],
+          "supported_ground_liftoffs_per_foot": [
+            1.0,
+            0.0
+          ],
+          "supported_gait_constraint_satisfied": 0.0,
+          "supported_progress_constraint_satisfied": 0.0,
+          "supported_raised_terrain_foot_contact_satisfied": 0.0,
+          "supported_maximum_swing_foot_clearance_m": [
+            0.05800576858455326,
+            0.0
+          ],
+          "supported_foot_clearance_constraint_satisfied": 0.0,
+          "terrain_seed": 17.0,
+          "fall_fraction_across_training_terrains": 1.0,
+          "scenario_metrics": [
+            {
+              "duration_s": 3.0,
+              "distance_x_m": 0.4584887221303024,
+              "distance_y_m": -1.0454318871614632,
+              "lateral_displacement_per_leg_length": 2.0908637743229264,
+              "lateral_deviation_rms_per_leg_length": 1.341817818934026,
+              "straightness_limit_per_leg_length": 0.25,
+              "straightness_constraint_satisfied": false,
+              "displacement_xy_m": 1.141551461395699,
+              "mean_forward_speed_m_s": 0.15282957404343414,
+              "mean_forward_speed_leg_lengths_s": 0.3056591480868683,
+              "minimum_forward_speed_leg_lengths_s": 0.4,
+              "progress_constraint_satisfied": false,
+              "window_forward_speed_m_s": [
+                0.03831465252994555,
+                0.15022247668647795,
+                0.5057661117665081,
+                0.10344344379401926,
+                0.09440052593254232,
+                0.024830233551111577
+              ],
+              "speed_window_duration_s": 0.5,
+              "dimensionless_distance_per_leg_length": 2.283102922791398,
+              "dimensionless_mean_forward_speed": 0.06900616572238973,
+              "froude_number_forward": 0.004761850907705916,
+              "dimensionless_duration": 13.288340754210061,
+              "mean_absolute_forward_speed_m_s": 0.15783277272083857,
+              "minimum_base_height_m": 0.10912574409877614,
+              "normalized_minimum_height_deficit": 0.0,
+              "maximum_abs_roll_rad": 3.1398417722056133,
+              "maximum_abs_pitch_rad": 0.6958559006507848,
+              "heading_error_rms_rad": 0.35572358233719786,
+              "maximum_abs_heading_error_rad": 0.7202563044391327,
+              "upright_fraction": 0.4886666666666667,
+              "posture_failure_fraction": 0.5113333333333333,
+              "fell": true,
+              "contact_fraction_per_foot": [
+                1.0,
+                1.0
+              ],
+              "mean_number_of_contacts": 2.0,
+              "terrain_interaction_fraction": 0.019333333333333334,
+              "ground_contact_fraction_per_foot": [
+                0.574,
+                0.5106666666666667
+              ],
+              "raised_terrain_foot_contact_fraction": 0.0,
+              "raised_terrain_foot_contact_per_foot": [
+                0.0,
+                0.0
+              ],
+              "raised_terrain_foot_contact_satisfied": false,
+              "nonfoot_ground_contact_fraction": 0.5026666666666667,
+              "nonfoot_support_failure": true,
+              "maximum_swing_foot_clearance_m": [
+                0.058006045774627535,
+                0.0
+              ],
+              "minimum_swing_foot_clearance_m": 0.01,
+              "foot_clearance_constraint_satisfied": false,
+              "gait_coordination_fraction": 0.2833333333333333,
+              "ground_touchdowns_per_foot": [
+                2,
+                1
+              ],
+              "ground_liftoffs_per_foot": [
+                2,
+                2
+              ],
+              "gait_constraint_satisfied": false,
+              "locomotion_constraints_satisfied": false,
+              "sensory_protocol": "vision-contact-v1",
+              "actuator_command_saturation_fraction": 0.005933333333333333,
+              "actuator_force_saturation_fraction": 0.0036666666666666666,
+              "dimensionless_actuator_torque_rms": 0.03370367175108594,
+              "mean_normal_foot_force_fraction_body_weight": 16.36953013165684,
+              "roll_rms_rad": 1.4484889643700058,
+              "pitch_rms_rad": 0.3777882865068383,
+              "terrain": "randomized",
+              "physics_timestep_s": 0.001,
+              "controller_timestep_s": 0.002,
+              "characteristic_leg_length_m": 0.5,
+              "body_mass_kg": 5.619999999999999,
+              "morphology": "biped",
+              "ankle_balance_protocol": "contact-gated-trunk-angle-rate-v1",
+              "ankle_balance_reflex_gains": {
+                "roll": [
+                  0.35,
+                  0.08
+                ],
+                "pitch": [
+                  0.65,
+                  0.12
+                ]
+              },
+              "supported_fraction": 0.4866666666666667,
+              "supported_mean_forward_speed_leg_lengths_s": 0.21636568086758326,
+              "supported_window_forward_speed_m_s": [
+                0.03831465252994555,
+                0.15022247668647795,
+                0.4605599133863263,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "supported_gait_coordination_fraction": 0.1,
+              "supported_ground_touchdowns_per_foot": [
+                0,
+                0
+              ],
+              "supported_ground_liftoffs_per_foot": [
+                1,
+                0
+              ],
+              "supported_gait_constraint_satisfied": false,
+              "supported_progress_constraint_satisfied": false,
+              "supported_raised_terrain_foot_contact_satisfied": false,
+              "supported_maximum_swing_foot_clearance_m": [
+                0.058006045774627535,
+                0.0
+              ],
+              "supported_foot_clearance_constraint_satisfied": false,
+              "terrain_seed": 11
+            },
+            {
+              "duration_s": 3.0,
+              "distance_x_m": -0.12110213145187934,
+              "distance_y_m": -0.6172974956302333,
+              "lateral_displacement_per_leg_length": 1.2345949912604666,
+              "lateral_deviation_rms_per_leg_length": 0.941201204539595,
+              "straightness_limit_per_leg_length": 0.25,
+              "straightness_constraint_satisfied": false,
+              "displacement_xy_m": 0.6290643244959502,
+              "mean_forward_speed_m_s": -0.040367377150626445,
+              "mean_forward_speed_leg_lengths_s": -0.08073475430125289,
+              "minimum_forward_speed_leg_lengths_s": 0.4,
+              "progress_constraint_satisfied": false,
+              "window_forward_speed_m_s": [
+                0.03831465252994555,
+                0.15022247182074805,
+                0.5074080699518863,
+                -0.16882212707461552,
+                -0.46527859966492763,
+                -0.3040487304667953
+              ],
+              "speed_window_duration_s": 0.5,
+              "dimensionless_distance_per_leg_length": 1.2581286489919004,
+              "dimensionless_mean_forward_speed": -0.018226825108095052,
+              "froude_number_forward": 0.0003322171535210842,
+              "dimensionless_duration": 13.288340754210061,
+              "mean_absolute_forward_speed_m_s": 0.2874986968810725,
+              "minimum_base_height_m": 0.10424065236108891,
+              "normalized_minimum_height_deficit": 0.0,
+              "maximum_abs_roll_rad": 1.921383696116461,
+              "maximum_abs_pitch_rad": 0.8625029142832367,
+              "heading_error_rms_rad": 1.3117769764431582,
+              "maximum_abs_heading_error_rad": 3.1409843085286875,
+              "upright_fraction": 0.634,
+              "posture_failure_fraction": 0.366,
+              "fell": true,
+              "contact_fraction_per_foot": [
+                1.0,
+                1.0
+              ],
+              "mean_number_of_contacts": 2.0,
+              "terrain_interaction_fraction": 0.22066666666666668,
+              "ground_contact_fraction_per_foot": [
+                0.5173333333333333,
+                0.5153333333333333
+              ],
+              "raised_terrain_foot_contact_fraction": 0.0,
+              "raised_terrain_foot_contact_per_foot": [
+                0.0,
+                0.0
+              ],
+              "raised_terrain_foot_contact_satisfied": false,
+              "nonfoot_ground_contact_fraction": 0.5106666666666667,
+              "nonfoot_support_failure": true,
+              "maximum_swing_foot_clearance_m": [
+                0.058005491394478984,
+                0.0
+              ],
+              "minimum_swing_foot_clearance_m": 0.01,
+              "foot_clearance_constraint_satisfied": false,
+              "gait_coordination_fraction": 0.21666666666666667,
+              "ground_touchdowns_per_foot": [
+                1,
+                2
+              ],
+              "ground_liftoffs_per_foot": [
+                2,
+                3
+              ],
+              "gait_constraint_satisfied": false,
+              "locomotion_constraints_satisfied": false,
+              "sensory_protocol": "vision-contact-v1",
+              "actuator_command_saturation_fraction": 0.009466666666666667,
+              "actuator_force_saturation_fraction": 0.0031333333333333335,
+              "dimensionless_actuator_torque_rms": 0.03478902138222401,
+              "mean_normal_foot_force_fraction_body_weight": 16.353289513102666,
+              "roll_rms_rad": 1.0138788980068651,
+              "pitch_rms_rad": 0.4054089773202172,
+              "terrain": "randomized",
+              "physics_timestep_s": 0.001,
+              "controller_timestep_s": 0.002,
+              "characteristic_leg_length_m": 0.5,
+              "body_mass_kg": 5.619999999999999,
+              "morphology": "biped",
+              "ankle_balance_protocol": "contact-gated-trunk-angle-rate-v1",
+              "ankle_balance_reflex_gains": {
+                "roll": [
+                  0.35,
+                  0.08
+                ],
+                "pitch": [
+                  0.65,
+                  0.12
+                ]
+              },
+              "supported_fraction": 0.488,
+              "supported_mean_forward_speed_leg_lengths_s": 0.21464086564394314,
+              "supported_window_forward_speed_m_s": [
+                0.03831465252994555,
+                0.15022247182074805,
+                0.46055961269504453,
+                0.0,
+                -0.0051741401139087095,
+                0.0
+              ],
+              "supported_gait_coordination_fraction": 0.1,
+              "supported_ground_touchdowns_per_foot": [
+                0,
+                0
+              ],
+              "supported_ground_liftoffs_per_foot": [
+                1,
+                0
+              ],
+              "supported_gait_constraint_satisfied": false,
+              "supported_progress_constraint_satisfied": false,
+              "supported_raised_terrain_foot_contact_satisfied": false,
+              "supported_maximum_swing_foot_clearance_m": [
+                0.058005491394478984,
+                0.0
+              ],
+              "supported_foot_clearance_constraint_satisfied": false,
+              "terrain_seed": 23
+            }
+          ]
+        }
+      },
+      {
+        "iteration": 1,
+        "best_score": -609.6419108040101,
+        "mean_score": -700.5685417297836,
+        "best_distance_x_m": 0.6835044262870638,
+        "sigma": 0.9,
+        "candidate_scores": [
+          -735.6538853965303,
+          -609.6419108040101,
+          -776.8335905880982,
+          -680.1447801304962
+        ],
+        "best_parameters": [
+          0.19972960475305584,
+          0.6339128496992952,
+          0.08359881531003158,
+          -0.5317781821973886,
+          0.042057198155202265,
+          0.18816429813236119,
+          -0.05580165567073653,
+          -0.5732467353863205,
+          0.12542288251004413,
+          -0.6706807538899898,
+          -0.058791241340140264,
+          -0.005638878982048135,
+          0.8535470409443693,
+          0.5332143660112566,
+          0.31165354994713956,
+          0.3258652584493564,
+          -0.08170234108049335,
+          -0.09909795103581748,
+          -0.1910450421214342,
+          0.28563046430616923,
+          0.6394100339600639,
+          -0.1106934796780326,
+          0.11926921335986684,
+          0.25452810258649683,
+          0.5098398355743563,
+          0.5350217385988214,
+          0.7706395744666746,
+          0.4041313060550418,
+          0.2749877762511573,
+          0.5952650383839815,
+          -0.09958255336748356,
+          0.2951066389990549,
+          0.050249483603236805,
+          0.3276192659971609,
+          0.14050989119922827,
+          0.029047879606268534,
+          0.25545368417563075,
+          0.4464879606806865,
+          -0.13232759302250457,
+          0.11522716682595681,
+          1.5268700517185478,
+          -0.4454878582166454,
+          -0.6620275739899194,
+          1.8260913805972314,
+          0.461330437975903,
+          0.017418712398668663
+        ],
+        "best_metrics": {
+          "duration_s": 3.0,
+          "distance_x_m": 0.6835044262870638,
+          "distance_y_m": 0.07165653720888035,
+          "lateral_displacement_per_leg_length": 0.2184139786279723,
+          "lateral_deviation_rms_per_leg_length": 0.1813401503546571,
+          "straightness_limit_per_leg_length": 0.25,
+          "straightness_constraint_satisfied": true,
+          "displacement_xy_m": 0.6954509241970759,
+          "mean_forward_speed_m_s": 0.22783480876235457,
+          "mean_forward_speed_leg_lengths_s": 0.45566961752470914,
+          "minimum_forward_speed_leg_lengths_s": 0.4,
+          "progress_constraint_satisfied": 1.0,
+          "window_forward_speed_m_s": [
+            0.10392724172919714,
+            0.5279028399515822,
+            0.7337965037305375,
+            0.0072993671038759055,
+            -0.008117733501084691,
+            0.002200633560019538
+          ],
+          "speed_window_duration_s": 0.5,
+          "dimensionless_distance_per_leg_length": 1.3909018483941518,
+          "dimensionless_mean_forward_speed": 0.10287280239566604,
+          "froude_number_forward": 0.010593319311969381,
+          "dimensionless_duration": 13.288340754210061,
+          "mean_absolute_forward_speed_m_s": 0.2481257856329097,
+          "minimum_base_height_m": 0.14225472362359703,
+          "normalized_minimum_height_deficit": 0.0,
+          "maximum_abs_roll_rad": 1.5843672086665428,
+          "maximum_abs_pitch_rad": 1.0086310431861019,
+          "heading_error_rms_rad": 1.6036716255433354,
+          "maximum_abs_heading_error_rad": 2.4647262349381722,
+          "upright_fraction": 0.6013333333333333,
+          "posture_failure_fraction": 0.39866666666666667,
+          "fell": true,
+          "contact_fraction_per_foot": [
+            1.0,
+            1.0
+          ],
+          "mean_number_of_contacts": 2.0,
+          "terrain_interaction_fraction": 0.5826666666666667,
+          "ground_contact_fraction_per_foot": [
+            0.7656666666666667,
+            0.44366666666666665
+          ],
+          "raised_terrain_foot_contact_fraction": 0.29533333333333334,
+          "raised_terrain_foot_contact_per_foot": [
+            0.2623333333333333,
+            0.033
+          ],
+          "raised_terrain_foot_contact_satisfied": 1.0,
+          "nonfoot_ground_contact_fraction": 0.5773333333333333,
+          "nonfoot_support_failure": 1.0,
+          "maximum_swing_foot_clearance_m": [
+            0.15744165597517398,
+            0.11497193370617223
+          ],
+          "minimum_swing_foot_clearance_m": 0.01,
+          "foot_clearance_constraint_satisfied": 0.5,
+          "gait_coordination_fraction": 0.4833333333333334,
+          "ground_touchdowns_per_foot": [
+            2.0,
+            2.5
+          ],
+          "ground_liftoffs_per_foot": [
+            2.0,
+            3.0
+          ],
+          "gait_constraint_satisfied": 0.0,
+          "locomotion_constraints_satisfied": 0.0,
+          "sensory_protocol": "vision-contact-v1",
+          "actuator_command_saturation_fraction": 0.008166666666666666,
+          "actuator_force_saturation_fraction": 0.0063999999999999994,
+          "dimensionless_actuator_torque_rms": 0.045270176184586605,
+          "mean_normal_foot_force_fraction_body_weight": 16.308405036904613,
+          "roll_rms_rad": 0.9243853454582625,
+          "pitch_rms_rad": 0.5032188458048252,
+          "terrain": "randomized",
+          "physics_timestep_s": 0.001,
+          "controller_timestep_s": 0.002,
+          "characteristic_leg_length_m": 0.5,
+          "body_mass_kg": 5.619999999999999,
+          "morphology": "biped",
+          "ankle_balance_protocol": "contact-gated-trunk-angle-rate-v1",
+          "ankle_balance_reflex_gains": {
+            "roll": [
+              0.35,
+              0.08
+            ],
+            "pitch": [
+              0.65,
+              0.12
+            ]
+          },
+          "supported_fraction": 0.4136666666666666,
+          "supported_mean_forward_speed_leg_lengths_s": 0.4065583427922944,
+          "supported_window_forward_speed_m_s": [
+            0.10392724172919714,
+            0.5279028399515822,
+            0.5878449466961039,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "supported_gait_coordination_fraction": 0.08333333333333333,
+          "supported_ground_touchdowns_per_foot": [
+            0.0,
+            0.0
+          ],
+          "supported_ground_liftoffs_per_foot": [
+            1.0,
+            0.0
+          ],
+          "supported_gait_constraint_satisfied": 0.0,
+          "supported_progress_constraint_satisfied": 1.0,
+          "supported_raised_terrain_foot_contact_satisfied": 0.0,
+          "supported_maximum_swing_foot_clearance_m": [
+            0.15744165597517398,
+            2.3259069085561357e-06
+          ],
+          "supported_foot_clearance_constraint_satisfied": 0.0,
+          "terrain_seed": 17.0,
+          "fall_fraction_across_training_terrains": 1.0,
+          "scenario_metrics": [
+            {
+              "duration_s": 3.0,
+              "distance_x_m": 0.6619688679502063,
+              "distance_y_m": -0.0375504521051058,
+              "lateral_displacement_per_leg_length": 0.0751009042102116,
+              "lateral_deviation_rms_per_leg_length": 0.12092439569463419,
+              "straightness_limit_per_leg_length": 0.25,
+              "straightness_constraint_satisfied": true,
+              "displacement_xy_m": 0.6630330448692399,
+              "mean_forward_speed_m_s": 0.22065628931673542,
+              "mean_forward_speed_leg_lengths_s": 0.44131257863347084,
+              "minimum_forward_speed_leg_lengths_s": 0.4,
+              "progress_constraint_satisfied": true,
+              "window_forward_speed_m_s": [
+                0.10392717414059774,
+                0.5279005287902325,
+                0.7115073275741944,
+                -0.031164602653579454,
+                0.0008280002624247995,
+                0.010939307786542507
+              ],
+              "speed_window_duration_s": 0.5,
+              "dimensionless_distance_per_leg_length": 1.3260660897384797,
+              "dimensionless_mean_forward_speed": 0.0996315311586932,
+              "froude_number_forward": 0.009926442001025656,
+              "dimensionless_duration": 13.288340754210061,
+              "mean_absolute_forward_speed_m_s": 0.23449504803136215,
+              "minimum_base_height_m": 0.14558436514057455,
+              "normalized_minimum_height_deficit": 0.0,
+              "maximum_abs_roll_rad": 1.375051843123312,
+              "maximum_abs_pitch_rad": 1.025752951803775,
+              "heading_error_rms_rad": 1.1524262763817505,
+              "maximum_abs_heading_error_rad": 1.787937463659746,
+              "upright_fraction": 0.472,
+              "posture_failure_fraction": 0.528,
+              "fell": true,
+              "contact_fraction_per_foot": [
+                1.0,
+                1.0
+              ],
+              "mean_number_of_contacts": 2.0,
+              "terrain_interaction_fraction": 0.5833333333333334,
+              "ground_contact_fraction_per_foot": [
+                0.796,
+                0.424
+              ],
+              "raised_terrain_foot_contact_fraction": 0.37866666666666665,
+              "raised_terrain_foot_contact_per_foot": [
+                0.37866666666666665,
+                0.0
+              ],
+              "raised_terrain_foot_contact_satisfied": true,
+              "nonfoot_ground_contact_fraction": 0.5726666666666667,
+              "nonfoot_support_failure": true,
+              "maximum_swing_foot_clearance_m": [
+                0.1573234203462036,
+                4.651813817112271e-06
+              ],
+              "minimum_swing_foot_clearance_m": 0.01,
+              "foot_clearance_constraint_satisfied": false,
+              "gait_coordination_fraction": 0.55,
+              "ground_touchdowns_per_foot": [
+                1,
+                2
+              ],
+              "ground_liftoffs_per_foot": [
+                1,
+                3
+              ],
+              "gait_constraint_satisfied": false,
+              "locomotion_constraints_satisfied": false,
+              "sensory_protocol": "vision-contact-v1",
+              "actuator_command_saturation_fraction": 0.0071333333333333335,
+              "actuator_force_saturation_fraction": 0.0076,
+              "dimensionless_actuator_torque_rms": 0.046641405657672386,
+              "mean_normal_foot_force_fraction_body_weight": 16.322285481360716,
+              "roll_rms_rad": 0.934128795785651,
+              "pitch_rms_rad": 0.519493964087399,
+              "terrain": "randomized",
+              "physics_timestep_s": 0.001,
+              "controller_timestep_s": 0.002,
+              "characteristic_leg_length_m": 0.5,
+              "body_mass_kg": 5.619999999999999,
+              "morphology": "biped",
+              "ankle_balance_protocol": "contact-gated-trunk-angle-rate-v1",
+              "ankle_balance_reflex_gains": {
+                "roll": [
+                  0.35,
+                  0.08
+                ],
+                "pitch": [
+                  0.65,
+                  0.12
+                ]
+              },
+              "supported_fraction": 0.416,
+              "supported_mean_forward_speed_leg_lengths_s": 0.41258666132739646,
+              "supported_window_forward_speed_m_s": [
+                0.10392717414059774,
+                0.5279005287902325,
+                0.605932281051359,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "supported_gait_coordination_fraction": 0.08333333333333333,
+              "supported_ground_touchdowns_per_foot": [
+                0,
+                0
+              ],
+              "supported_ground_liftoffs_per_foot": [
+                1,
+                0
+              ],
+              "supported_gait_constraint_satisfied": false,
+              "supported_progress_constraint_satisfied": true,
+              "supported_raised_terrain_foot_contact_satisfied": false,
+              "supported_maximum_swing_foot_clearance_m": [
+                0.1573234203462036,
+                4.651813817112271e-06
+              ],
+              "supported_foot_clearance_constraint_satisfied": false,
+              "terrain_seed": 11
+            },
+            {
+              "duration_s": 3.0,
+              "distance_x_m": 0.7050399846239213,
+              "distance_y_m": 0.1808635265228665,
+              "lateral_displacement_per_leg_length": 0.361727053045733,
+              "lateral_deviation_rms_per_leg_length": 0.24175590501468,
+              "straightness_limit_per_leg_length": 0.25,
+              "straightness_constraint_satisfied": true,
+              "displacement_xy_m": 0.7278688035249119,
+              "mean_forward_speed_m_s": 0.23501332820797374,
+              "mean_forward_speed_leg_lengths_s": 0.4700266564159475,
+              "minimum_forward_speed_leg_lengths_s": 0.4,
+              "progress_constraint_satisfied": true,
+              "window_forward_speed_m_s": [
+                0.10392730931779653,
+                0.5279051511129317,
+                0.7560856798868806,
+                0.045763336861331265,
+                -0.017063467264594182,
+                -0.006538040666503431
+              ],
+              "speed_window_duration_s": 0.5,
+              "dimensionless_distance_per_leg_length": 1.4557376070498238,
+              "dimensionless_mean_forward_speed": 0.10611407363263888,
+              "froude_number_forward": 0.011260196622913107,
+              "dimensionless_duration": 13.288340754210061,
+              "mean_absolute_forward_speed_m_s": 0.26175652323445725,
+              "minimum_base_height_m": 0.1389250821066195,
+              "normalized_minimum_height_deficit": 0.0,
+              "maximum_abs_roll_rad": 1.7936825742097735,
+              "maximum_abs_pitch_rad": 0.9915091345684289,
+              "heading_error_rms_rad": 2.0549169747049203,
+              "maximum_abs_heading_error_rad": 3.1415150062165984,
+              "upright_fraction": 0.7306666666666667,
+              "posture_failure_fraction": 0.2693333333333333,
+              "fell": true,
+              "contact_fraction_per_foot": [
+                1.0,
+                1.0
+              ],
+              "mean_number_of_contacts": 2.0,
+              "terrain_interaction_fraction": 0.582,
+              "ground_contact_fraction_per_foot": [
+                0.7353333333333333,
+                0.4633333333333333
+              ],
+              "raised_terrain_foot_contact_fraction": 0.212,
+              "raised_terrain_foot_contact_per_foot": [
+                0.146,
+                0.066
+              ],
+              "raised_terrain_foot_contact_satisfied": true,
+              "nonfoot_ground_contact_fraction": 0.582,
+              "nonfoot_support_failure": true,
+              "maximum_swing_foot_clearance_m": [
+                0.15755989160414435,
+                0.22993921559852734
+              ],
+              "minimum_swing_foot_clearance_m": 0.01,
+              "foot_clearance_constraint_satisfied": true,
+              "gait_coordination_fraction": 0.4166666666666667,
+              "ground_touchdowns_per_foot": [
+                3,
+                3
+              ],
+              "ground_liftoffs_per_foot": [
+                3,
+                3
+              ],
+              "gait_constraint_satisfied": false,
+              "locomotion_constraints_satisfied": false,
+              "sensory_protocol": "vision-contact-v1",
+              "actuator_command_saturation_fraction": 0.0092,
+              "actuator_force_saturation_fraction": 0.0052,
+              "dimensionless_actuator_torque_rms": 0.043898946711500825,
+              "mean_normal_foot_force_fraction_body_weight": 16.29452459244851,
+              "roll_rms_rad": 0.9146418951308739,
+              "pitch_rms_rad": 0.48694372752225146,
+              "terrain": "randomized",
+              "physics_timestep_s": 0.001,
+              "controller_timestep_s": 0.002,
+              "characteristic_leg_length_m": 0.5,
+              "body_mass_kg": 5.619999999999999,
+              "morphology": "biped",
+              "ankle_balance_protocol": "contact-gated-trunk-angle-rate-v1",
+              "ankle_balance_reflex_gains": {
+                "roll": [
+                  0.35,
+                  0.08
+                ],
+                "pitch": [
+                  0.65,
+                  0.12
+                ]
+              },
+              "supported_fraction": 0.41133333333333333,
+              "supported_mean_forward_speed_leg_lengths_s": 0.4005300242571923,
+              "supported_window_forward_speed_m_s": [
+                0.10392730931779653,
+                0.5279051511129317,
+                0.5697576123408488,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "supported_gait_coordination_fraction": 0.08333333333333333,
+              "supported_ground_touchdowns_per_foot": [
+                0,
+                0
+              ],
+              "supported_ground_liftoffs_per_foot": [
+                1,
+                0
+              ],
+              "supported_gait_constraint_satisfied": false,
+              "supported_progress_constraint_satisfied": true,
+              "supported_raised_terrain_foot_contact_satisfied": false,
+              "supported_maximum_swing_foot_clearance_m": [
+                0.15755989160414435,
+                0.0
+              ],
+              "supported_foot_clearance_constraint_satisfied": false,
+              "terrain_seed": 23
+            }
+          ]
+        }
+      },
+      {
+        "iteration": 2,
+        "best_score": -609.6419108040101,
+        "mean_score": -697.4266585919983,
+        "best_distance_x_m": 0.6835044262870638,
+        "sigma": 0.81,
+        "candidate_scores": [
+          -615.0048936640603,
+          -782.3648425693623,
+          -618.0039514264836,
+          -774.3329467080869
+        ],
+        "best_parameters": [
+          0.19972960475305584,
+          0.6339128496992952,
+          0.08359881531003158,
+          -0.5317781821973886,
+          0.042057198155202265,
+          0.18816429813236119,
+          -0.05580165567073653,
+          -0.5732467353863205,
+          0.12542288251004413,
+          -0.6706807538899898,
+          -0.058791241340140264,
+          -0.005638878982048135,
+          0.8535470409443693,
+          0.5332143660112566,
+          0.31165354994713956,
+          0.3258652584493564,
+          -0.08170234108049335,
+          -0.09909795103581748,
+          -0.1910450421214342,
+          0.28563046430616923,
+          0.6394100339600639,
+          -0.1106934796780326,
+          0.11926921335986684,
+          0.25452810258649683,
+          0.5098398355743563,
+          0.5350217385988214,
+          0.7706395744666746,
+          0.4041313060550418,
+          0.2749877762511573,
+          0.5952650383839815,
+          -0.09958255336748356,
+          0.2951066389990549,
+          0.050249483603236805,
+          0.3276192659971609,
+          0.14050989119922827,
+          0.029047879606268534,
+          0.25545368417563075,
+          0.4464879606806865,
+          -0.13232759302250457,
+          0.11522716682595681,
+          1.5268700517185478,
+          -0.4454878582166454,
+          -0.6620275739899194,
+          1.8260913805972314,
+          0.461330437975903,
+          0.017418712398668663
+        ],
+        "best_metrics": {
+          "duration_s": 3.0,
+          "distance_x_m": 0.6835044262870638,
+          "distance_y_m": 0.07165653720888035,
+          "lateral_displacement_per_leg_length": 0.2184139786279723,
+          "lateral_deviation_rms_per_leg_length": 0.1813401503546571,
+          "straightness_limit_per_leg_length": 0.25,
+          "straightness_constraint_satisfied": true,
+          "displacement_xy_m": 0.6954509241970759,
+          "mean_forward_speed_m_s": 0.22783480876235457,
+          "mean_forward_speed_leg_lengths_s": 0.45566961752470914,
+          "minimum_forward_speed_leg_lengths_s": 0.4,
+          "progress_constraint_satisfied": 1.0,
+          "window_forward_speed_m_s": [
+            0.10392724172919714,
+            0.5279028399515822,
+            0.7337965037305375,
+            0.0072993671038759055,
+            -0.008117733501084691,
+            0.002200633560019538
+          ],
+          "speed_window_duration_s": 0.5,
+          "dimensionless_distance_per_leg_length": 1.3909018483941518,
+          "dimensionless_mean_forward_speed": 0.10287280239566604,
+          "froude_number_forward": 0.010593319311969381,
+          "dimensionless_duration": 13.288340754210061,
+          "mean_absolute_forward_speed_m_s": 0.2481257856329097,
+          "minimum_base_height_m": 0.14225472362359703,
+          "normalized_minimum_height_deficit": 0.0,
+          "maximum_abs_roll_rad": 1.5843672086665428,
+          "maximum_abs_pitch_rad": 1.0086310431861019,
+          "heading_error_rms_rad": 1.6036716255433354,
+          "maximum_abs_heading_error_rad": 2.4647262349381722,
+          "upright_fraction": 0.6013333333333333,
+          "posture_failure_fraction": 0.39866666666666667,
+          "fell": true,
+          "contact_fraction_per_foot": [
+            1.0,
+            1.0
+          ],
+          "mean_number_of_contacts": 2.0,
+          "terrain_interaction_fraction": 0.5826666666666667,
+          "ground_contact_fraction_per_foot": [
+            0.7656666666666667,
+            0.44366666666666665
+          ],
+          "raised_terrain_foot_contact_fraction": 0.29533333333333334,
+          "raised_terrain_foot_contact_per_foot": [
+            0.2623333333333333,
+            0.033
+          ],
+          "raised_terrain_foot_contact_satisfied": 1.0,
+          "nonfoot_ground_contact_fraction": 0.5773333333333333,
+          "nonfoot_support_failure": 1.0,
+          "maximum_swing_foot_clearance_m": [
+            0.15744165597517398,
+            0.11497193370617223
+          ],
+          "minimum_swing_foot_clearance_m": 0.01,
+          "foot_clearance_constraint_satisfied": 0.5,
+          "gait_coordination_fraction": 0.4833333333333334,
+          "ground_touchdowns_per_foot": [
+            2.0,
+            2.5
+          ],
+          "ground_liftoffs_per_foot": [
+            2.0,
+            3.0
+          ],
+          "gait_constraint_satisfied": 0.0,
+          "locomotion_constraints_satisfied": 0.0,
+          "sensory_protocol": "vision-contact-v1",
+          "actuator_command_saturation_fraction": 0.008166666666666666,
+          "actuator_force_saturation_fraction": 0.0063999999999999994,
+          "dimensionless_actuator_torque_rms": 0.045270176184586605,
+          "mean_normal_foot_force_fraction_body_weight": 16.308405036904613,
+          "roll_rms_rad": 0.9243853454582625,
+          "pitch_rms_rad": 0.5032188458048252,
+          "terrain": "randomized",
+          "physics_timestep_s": 0.001,
+          "controller_timestep_s": 0.002,
+          "characteristic_leg_length_m": 0.5,
+          "body_mass_kg": 5.619999999999999,
+          "morphology": "biped",
+          "ankle_balance_protocol": "contact-gated-trunk-angle-rate-v1",
+          "ankle_balance_reflex_gains": {
+            "roll": [
+              0.35,
+              0.08
+            ],
+            "pitch": [
+              0.65,
+              0.12
+            ]
+          },
+          "supported_fraction": 0.4136666666666666,
+          "supported_mean_forward_speed_leg_lengths_s": 0.4065583427922944,
+          "supported_window_forward_speed_m_s": [
+            0.10392724172919714,
+            0.5279028399515822,
+            0.5878449466961039,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "supported_gait_coordination_fraction": 0.08333333333333333,
+          "supported_ground_touchdowns_per_foot": [
+            0.0,
+            0.0
+          ],
+          "supported_ground_liftoffs_per_foot": [
+            1.0,
+            0.0
+          ],
+          "supported_gait_constraint_satisfied": 0.0,
+          "supported_progress_constraint_satisfied": 1.0,
+          "supported_raised_terrain_foot_contact_satisfied": 0.0,
+          "supported_maximum_swing_foot_clearance_m": [
+            0.15744165597517398,
+            2.3259069085561357e-06
+          ],
+          "supported_foot_clearance_constraint_satisfied": 0.0,
+          "terrain_seed": 17.0,
+          "fall_fraction_across_training_terrains": 1.0,
+          "scenario_metrics": [
+            {
+              "duration_s": 3.0,
+              "distance_x_m": 0.6619688679502063,
+              "distance_y_m": -0.0375504521051058,
+              "lateral_displacement_per_leg_length": 0.0751009042102116,
+              "lateral_deviation_rms_per_leg_length": 0.12092439569463419,
+              "straightness_limit_per_leg_length": 0.25,
+              "straightness_constraint_satisfied": true,
+              "displacement_xy_m": 0.6630330448692399,
+              "mean_forward_speed_m_s": 0.22065628931673542,
+              "mean_forward_speed_leg_lengths_s": 0.44131257863347084,
+              "minimum_forward_speed_leg_lengths_s": 0.4,
+              "progress_constraint_satisfied": true,
+              "window_forward_speed_m_s": [
+                0.10392717414059774,
+                0.5279005287902325,
+                0.7115073275741944,
+                -0.031164602653579454,
+                0.0008280002624247995,
+                0.010939307786542507
+              ],
+              "speed_window_duration_s": 0.5,
+              "dimensionless_distance_per_leg_length": 1.3260660897384797,
+              "dimensionless_mean_forward_speed": 0.0996315311586932,
+              "froude_number_forward": 0.009926442001025656,
+              "dimensionless_duration": 13.288340754210061,
+              "mean_absolute_forward_speed_m_s": 0.23449504803136215,
+              "minimum_base_height_m": 0.14558436514057455,
+              "normalized_minimum_height_deficit": 0.0,
+              "maximum_abs_roll_rad": 1.375051843123312,
+              "maximum_abs_pitch_rad": 1.025752951803775,
+              "heading_error_rms_rad": 1.1524262763817505,
+              "maximum_abs_heading_error_rad": 1.787937463659746,
+              "upright_fraction": 0.472,
+              "posture_failure_fraction": 0.528,
+              "fell": true,
+              "contact_fraction_per_foot": [
+                1.0,
+                1.0
+              ],
+              "mean_number_of_contacts": 2.0,
+              "terrain_interaction_fraction": 0.5833333333333334,
+              "ground_contact_fraction_per_foot": [
+                0.796,
+                0.424
+              ],
+              "raised_terrain_foot_contact_fraction": 0.37866666666666665,
+              "raised_terrain_foot_contact_per_foot": [
+                0.37866666666666665,
+                0.0
+              ],
+              "raised_terrain_foot_contact_satisfied": true,
+              "nonfoot_ground_contact_fraction": 0.5726666666666667,
+              "nonfoot_support_failure": true,
+              "maximum_swing_foot_clearance_m": [
+                0.1573234203462036,
+                4.651813817112271e-06
+              ],
+              "minimum_swing_foot_clearance_m": 0.01,
+              "foot_clearance_constraint_satisfied": false,
+              "gait_coordination_fraction": 0.55,
+              "ground_touchdowns_per_foot": [
+                1,
+                2
+              ],
+              "ground_liftoffs_per_foot": [
+                1,
+                3
+              ],
+              "gait_constraint_satisfied": false,
+              "locomotion_constraints_satisfied": false,
+              "sensory_protocol": "vision-contact-v1",
+              "actuator_command_saturation_fraction": 0.0071333333333333335,
+              "actuator_force_saturation_fraction": 0.0076,
+              "dimensionless_actuator_torque_rms": 0.046641405657672386,
+              "mean_normal_foot_force_fraction_body_weight": 16.322285481360716,
+              "roll_rms_rad": 0.934128795785651,
+              "pitch_rms_rad": 0.519493964087399,
+              "terrain": "randomized",
+              "physics_timestep_s": 0.001,
+              "controller_timestep_s": 0.002,
+              "characteristic_leg_length_m": 0.5,
+              "body_mass_kg": 5.619999999999999,
+              "morphology": "biped",
+              "ankle_balance_protocol": "contact-gated-trunk-angle-rate-v1",
+              "ankle_balance_reflex_gains": {
+                "roll": [
+                  0.35,
+                  0.08
+                ],
+                "pitch": [
+                  0.65,
+                  0.12
+                ]
+              },
+              "supported_fraction": 0.416,
+              "supported_mean_forward_speed_leg_lengths_s": 0.41258666132739646,
+              "supported_window_forward_speed_m_s": [
+                0.10392717414059774,
+                0.5279005287902325,
+                0.605932281051359,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "supported_gait_coordination_fraction": 0.08333333333333333,
+              "supported_ground_touchdowns_per_foot": [
+                0,
+                0
+              ],
+              "supported_ground_liftoffs_per_foot": [
+                1,
+                0
+              ],
+              "supported_gait_constraint_satisfied": false,
+              "supported_progress_constraint_satisfied": true,
+              "supported_raised_terrain_foot_contact_satisfied": false,
+              "supported_maximum_swing_foot_clearance_m": [
+                0.1573234203462036,
+                4.651813817112271e-06
+              ],
+              "supported_foot_clearance_constraint_satisfied": false,
+              "terrain_seed": 11
+            },
+            {
+              "duration_s": 3.0,
+              "distance_x_m": 0.7050399846239213,
+              "distance_y_m": 0.1808635265228665,
+              "lateral_displacement_per_leg_length": 0.361727053045733,
+              "lateral_deviation_rms_per_leg_length": 0.24175590501468,
+              "straightness_limit_per_leg_length": 0.25,
+              "straightness_constraint_satisfied": true,
+              "displacement_xy_m": 0.7278688035249119,
+              "mean_forward_speed_m_s": 0.23501332820797374,
+              "mean_forward_speed_leg_lengths_s": 0.4700266564159475,
+              "minimum_forward_speed_leg_lengths_s": 0.4,
+              "progress_constraint_satisfied": true,
+              "window_forward_speed_m_s": [
+                0.10392730931779653,
+                0.5279051511129317,
+                0.7560856798868806,
+                0.045763336861331265,
+                -0.017063467264594182,
+                -0.006538040666503431
+              ],
+              "speed_window_duration_s": 0.5,
+              "dimensionless_distance_per_leg_length": 1.4557376070498238,
+              "dimensionless_mean_forward_speed": 0.10611407363263888,
+              "froude_number_forward": 0.011260196622913107,
+              "dimensionless_duration": 13.288340754210061,
+              "mean_absolute_forward_speed_m_s": 0.26175652323445725,
+              "minimum_base_height_m": 0.1389250821066195,
+              "normalized_minimum_height_deficit": 0.0,
+              "maximum_abs_roll_rad": 1.7936825742097735,
+              "maximum_abs_pitch_rad": 0.9915091345684289,
+              "heading_error_rms_rad": 2.0549169747049203,
+              "maximum_abs_heading_error_rad": 3.1415150062165984,
+              "upright_fraction": 0.7306666666666667,
+              "posture_failure_fraction": 0.2693333333333333,
+              "fell": true,
+              "contact_fraction_per_foot": [
+                1.0,
+                1.0
+              ],
+              "mean_number_of_contacts": 2.0,
+              "terrain_interaction_fraction": 0.582,
+              "ground_contact_fraction_per_foot": [
+                0.7353333333333333,
+                0.4633333333333333
+              ],
+              "raised_terrain_foot_contact_fraction": 0.212,
+              "raised_terrain_foot_contact_per_foot": [
+                0.146,
+                0.066
+              ],
+              "raised_terrain_foot_contact_satisfied": true,
+              "nonfoot_ground_contact_fraction": 0.582,
+              "nonfoot_support_failure": true,
+              "maximum_swing_foot_clearance_m": [
+                0.15755989160414435,
+                0.22993921559852734
+              ],
+              "minimum_swing_foot_clearance_m": 0.01,
+              "foot_clearance_constraint_satisfied": true,
+              "gait_coordination_fraction": 0.4166666666666667,
+              "ground_touchdowns_per_foot": [
+                3,
+                3
+              ],
+              "ground_liftoffs_per_foot": [
+                3,
+                3
+              ],
+              "gait_constraint_satisfied": false,
+              "locomotion_constraints_satisfied": false,
+              "sensory_protocol": "vision-contact-v1",
+              "actuator_command_saturation_fraction": 0.0092,
+              "actuator_force_saturation_fraction": 0.0052,
+              "dimensionless_actuator_torque_rms": 0.043898946711500825,
+              "mean_normal_foot_force_fraction_body_weight": 16.29452459244851,
+              "roll_rms_rad": 0.9146418951308739,
+              "pitch_rms_rad": 0.48694372752225146,
+              "terrain": "randomized",
+              "physics_timestep_s": 0.001,
+              "controller_timestep_s": 0.002,
+              "characteristic_leg_length_m": 0.5,
+              "body_mass_kg": 5.619999999999999,
+              "morphology": "biped",
+              "ankle_balance_protocol": "contact-gated-trunk-angle-rate-v1",
+              "ankle_balance_reflex_gains": {
+                "roll": [
+                  0.35,
+                  0.08
+                ],
+                "pitch": [
+                  0.65,
+                  0.12
+                ]
+              },
+              "supported_fraction": 0.41133333333333333,
+              "supported_mean_forward_speed_leg_lengths_s": 0.4005300242571923,
+              "supported_window_forward_speed_m_s": [
+                0.10392730931779653,
+                0.5279051511129317,
+                0.5697576123408488,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "supported_gait_coordination_fraction": 0.08333333333333333,
+              "supported_ground_touchdowns_per_foot": [
+                0,
+                0
+              ],
+              "supported_ground_liftoffs_per_foot": [
+                1,
+                0
+              ],
+              "supported_gait_constraint_satisfied": false,
+              "supported_progress_constraint_satisfied": true,
+              "supported_raised_terrain_foot_contact_satisfied": false,
+              "supported_maximum_swing_foot_clearance_m": [
+                0.15755989160414435,
+                0.0
+              ],
+              "supported_foot_clearance_constraint_satisfied": false,
+              "terrain_seed": 23
+            }
+          ]
+        }
+      },
+      {
+        "iteration": 3,
+        "best_score": -605.4189973543885,
+        "mean_score": -685.53876771747,
+        "best_distance_x_m": 0.5440964176075636,
+        "sigma": 0.7290000000000001,
+        "candidate_scores": [
+          -605.4189973543885,
+          -758.8423232300161,
+          -616.6937318197802,
+          -761.2000184656954
+        ],
+        "best_parameters": [
+          0.9386895844486246,
+          -0.09912138791693167,
+          -0.6258800126743089,
+          -0.08413882178485127,
+          -0.7259999037142152,
+          0.7319161768755789,
+          0.5378820387548451,
+          -0.004607918779455544,
+          0.1468528974156896,
+          -0.43884614394009913,
+          -0.4569520567263223,
+          0.16122090850793536,
+          -0.47471786619888373,
+          0.494010912466586,
+          -0.4301366071365564,
+          -0.08496505525693565,
+          -0.010674746264461216,
+          0.12689606960501515,
+          -0.0324055461450847,
+          0.2573407584762913,
+          0.3477625738389173,
+          -0.13609194031303484,
+          0.7421275279445018,
+          -0.3833067144714051,
+          0.4733491351618798,
+          0.3471256973181085,
+          0.09653352005896834,
+          0.3358181520611524,
+          -0.19171118367703327,
+          0.7676142392680428,
+          -0.1878044539392696,
+          -0.10276725634860896,
+          -0.360129816499912,
+          0.4421755572866775,
+          0.042403601621153204,
+          -0.2868960090664718,
+          -0.15088208465057917,
+          0.25051781096302145,
+          -0.5550475114889308,
+          0.09739638732021058,
+          1.3211273985513465,
+          -0.6447279307871027,
+          -0.6698153450892971,
+          1.6519033860872945,
+          0.24220702740731187,
+          0.04371972369322742
+        ],
+        "best_metrics": {
+          "duration_s": 3.0,
+          "distance_x_m": 0.5440964176075636,
+          "distance_y_m": 0.41936320655022163,
+          "lateral_displacement_per_leg_length": 0.8387264131004433,
+          "lateral_deviation_rms_per_leg_length": 0.6110738174473282,
+          "straightness_limit_per_leg_length": 0.25,
+          "straightness_constraint_satisfied": false,
+          "displacement_xy_m": 0.6900095446096948,
+          "mean_forward_speed_m_s": 0.18136547253585455,
+          "mean_forward_speed_leg_lengths_s": 0.3627309450717091,
+          "minimum_forward_speed_leg_lengths_s": 0.4,
+          "progress_constraint_satisfied": 0.5,
+          "window_forward_speed_m_s": [
+            0.23926564072312662,
+            1.050610349118402,
+            -0.024472932531174007,
+            -0.1645023992778199,
+            0.001652458415370317,
+            -0.014360281232777938
+          ],
+          "speed_window_duration_s": 0.5,
+          "dimensionless_distance_per_leg_length": 1.3800190892193895,
+          "dimensionless_mean_forward_speed": 0.08189079850848663,
+          "froude_number_forward": 0.00679739302051848,
+          "dimensionless_duration": 13.288340754210061,
+          "mean_absolute_forward_speed_m_s": 0.2791037382028252,
+          "minimum_base_height_m": 0.12802513099317,
+          "normalized_minimum_height_deficit": 0.0,
+          "maximum_abs_roll_rad": 1.7422932199777672,
+          "maximum_abs_pitch_rad": 0.9232264536870084,
+          "heading_error_rms_rad": 2.1873784197327755,
+          "maximum_abs_heading_error_rad": 3.140794024547913,
+          "upright_fraction": 0.8543333333333334,
+          "posture_failure_fraction": 0.14566666666666667,
+          "fell": true,
+          "contact_fraction_per_foot": [
+            1.0,
+            1.0
+          ],
+          "mean_number_of_contacts": 2.0,
+          "terrain_interaction_fraction": 0.4666666666666667,
+          "ground_contact_fraction_per_foot": [
+            0.549,
+            0.5263333333333333
+          ],
+          "raised_terrain_foot_contact_fraction": 0.0,
+          "raised_terrain_foot_contact_per_foot": [
+            0.0,
+            0.0
+          ],
+          "raised_terrain_foot_contact_satisfied": 0.0,
+          "nonfoot_ground_contact_fraction": 0.673,
+          "nonfoot_support_failure": 1.0,
+          "maximum_swing_foot_clearance_m": [
+            0.0001994016987763511,
+            0.0005479908826155691
+          ],
+          "minimum_swing_foot_clearance_m": 0.01,
+          "foot_clearance_constraint_satisfied": 0.0,
+          "gait_coordination_fraction": 0.31666666666666665,
+          "ground_touchdowns_per_foot": [
+            3.5,
+            0.5
+          ],
+          "ground_liftoffs_per_foot": [
+            4.0,
+            1.0
+          ],
+          "gait_constraint_satisfied": 0.0,
+          "locomotion_constraints_satisfied": 0.0,
+          "sensory_protocol": "vision-contact-v1",
+          "actuator_command_saturation_fraction": 0.007733333333333333,
+          "actuator_force_saturation_fraction": 0.0054,
+          "dimensionless_actuator_torque_rms": 0.0320761625673423,
+          "mean_normal_foot_force_fraction_body_weight": 16.193785119859832,
+          "roll_rms_rad": 0.692905978100743,
+          "pitch_rms_rad": 0.5477593365664148,
+          "terrain": "randomized",
+          "physics_timestep_s": 0.001,
+          "controller_timestep_s": 0.002,
+          "characteristic_leg_length_m": 0.5,
+          "body_mass_kg": 5.619999999999999,
+          "morphology": "biped",
+          "ankle_balance_protocol": "contact-gated-trunk-angle-rate-v1",
+          "ankle_balance_reflex_gains": {
+            "roll": [
+              0.35,
+              0.08
+            ],
+            "pitch": [
+              0.65,
+              0.12
+            ]
+          },
+          "supported_fraction": 0.32666666666666666,
+          "supported_mean_forward_speed_leg_lengths_s": 0.4173942931370347,
+          "supported_window_forward_speed_m_s": [
+            0.23926564072312662,
+            1.0129172386879772,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "supported_gait_coordination_fraction": 0.016666666666666666,
+          "supported_ground_touchdowns_per_foot": [
+            0.0,
+            0.0
+          ],
+          "supported_ground_liftoffs_per_foot": [
+            0.0,
+            1.0
+          ],
+          "supported_gait_constraint_satisfied": 0.0,
+          "supported_progress_constraint_satisfied": 1.0,
+          "supported_raised_terrain_foot_contact_satisfied": 0.0,
+          "supported_maximum_swing_foot_clearance_m": [
+            0.0001994016987763511,
+            0.0005479908826155691
+          ],
+          "supported_foot_clearance_constraint_satisfied": 0.0,
+          "terrain_seed": 17.0,
+          "fall_fraction_across_training_terrains": 1.0,
+          "scenario_metrics": [
+            {
+              "duration_s": 3.0,
+              "distance_x_m": 0.6075787240984598,
+              "distance_y_m": 0.3864817286234248,
+              "lateral_displacement_per_leg_length": 0.7729634572468496,
+              "lateral_deviation_rms_per_leg_length": 0.5754521971220391,
+              "straightness_limit_per_leg_length": 0.25,
+              "straightness_constraint_satisfied": false,
+              "displacement_xy_m": 0.7200833511037892,
+              "mean_forward_speed_m_s": 0.20252624136615327,
+              "mean_forward_speed_leg_lengths_s": 0.40505248273230654,
+              "minimum_forward_speed_leg_lengths_s": 0.4,
+              "progress_constraint_satisfied": true,
+              "window_forward_speed_m_s": [
+                0.23926565477621461,
+                1.0512313993977207,
+                0.029300517791025042,
+                -0.09451445548198169,
+                -0.00750913656416885,
+                -0.0026165317218902473
+              ],
+              "speed_window_duration_s": 0.5,
+              "dimensionless_distance_per_leg_length": 1.4401667022075784,
+              "dimensionless_mean_forward_speed": 0.09144538589680047,
+              "froude_number_forward": 0.008362258601814753,
+              "dimensionless_duration": 13.288340754210061,
+              "mean_absolute_forward_speed_m_s": 0.2523308159074575,
+              "minimum_base_height_m": 0.13203539898297742,
+              "normalized_minimum_height_deficit": 0.0,
+              "maximum_abs_roll_rad": 1.628696647717904,
+              "maximum_abs_pitch_rad": 0.8858734614430679,
+              "heading_error_rms_rad": 2.1864748779416043,
+              "maximum_abs_heading_error_rad": 3.1400023200322993,
+              "upright_fraction": 0.8513333333333334,
+              "posture_failure_fraction": 0.14866666666666667,
+              "fell": true,
+              "contact_fraction_per_foot": [
+                1.0,
+                1.0
+              ],
+              "mean_number_of_contacts": 2.0,
+              "terrain_interaction_fraction": 0.6066666666666667,
+              "ground_contact_fraction_per_foot": [
+                0.6406666666666667,
+                0.30533333333333335
+              ],
+              "raised_terrain_foot_contact_fraction": 0.0,
+              "raised_terrain_foot_contact_per_foot": [
+                0.0,
+                0.0
+              ],
+              "raised_terrain_foot_contact_satisfied": false,
+              "nonfoot_ground_contact_fraction": 0.6726666666666666,
+              "nonfoot_support_failure": true,
+              "maximum_swing_foot_clearance_m": [
+                0.00020188326165761217,
+                0.0005365242339595566
+              ],
+              "minimum_swing_foot_clearance_m": 0.01,
+              "foot_clearance_constraint_satisfied": false,
+              "gait_coordination_fraction": 0.35,
+              "ground_touchdowns_per_foot": [
+                2,
+                0
+              ],
+              "ground_liftoffs_per_foot": [
+                2,
+                1
+              ],
+              "gait_constraint_satisfied": false,
+              "locomotion_constraints_satisfied": false,
+              "sensory_protocol": "vision-contact-v1",
+              "actuator_command_saturation_fraction": 0.008266666666666667,
+              "actuator_force_saturation_fraction": 0.005666666666666667,
+              "dimensionless_actuator_torque_rms": 0.02997530697844007,
+              "mean_normal_foot_force_fraction_body_weight": 16.166781365259435,
+              "roll_rms_rad": 0.5969585152661703,
+              "pitch_rms_rad": 0.5546483809821824,
+              "terrain": "randomized",
+              "physics_timestep_s": 0.001,
+              "controller_timestep_s": 0.002,
+              "characteristic_leg_length_m": 0.5,
+              "body_mass_kg": 5.619999999999999,
+              "morphology": "biped",
+              "ankle_balance_protocol": "contact-gated-trunk-angle-rate-v1",
+              "ankle_balance_reflex_gains": {
+                "roll": [
+                  0.35,
+                  0.08
+                ],
+                "pitch": [
+                  0.65,
+                  0.12
+                ]
+              },
+              "supported_fraction": 0.32666666666666666,
+              "supported_mean_forward_speed_leg_lengths_s": 0.4173943572298064,
+              "supported_window_forward_speed_m_s": [
+                0.23926565477621461,
+                1.0129174169132045,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "supported_gait_coordination_fraction": 0.016666666666666666,
+              "supported_ground_touchdowns_per_foot": [
+                0,
+                0
+              ],
+              "supported_ground_liftoffs_per_foot": [
+                0,
+                1
+              ],
+              "supported_gait_constraint_satisfied": false,
+              "supported_progress_constraint_satisfied": true,
+              "supported_raised_terrain_foot_contact_satisfied": false,
+              "supported_maximum_swing_foot_clearance_m": [
+                0.00020188326165761217,
+                0.0005365242339595566
+              ],
+              "supported_foot_clearance_constraint_satisfied": false,
+              "terrain_seed": 11
+            },
+            {
+              "duration_s": 3.0,
+              "distance_x_m": 0.4806141111166674,
+              "distance_y_m": 0.45224468447701843,
+              "lateral_displacement_per_leg_length": 0.9044893689540369,
+              "lateral_deviation_rms_per_leg_length": 0.6466954377726174,
+              "straightness_limit_per_leg_length": 0.25,
+              "straightness_constraint_satisfied": false,
+              "displacement_xy_m": 0.6599357381156004,
+              "mean_forward_speed_m_s": 0.1602047037055558,
+              "mean_forward_speed_leg_lengths_s": 0.3204094074111116,
+              "minimum_forward_speed_leg_lengths_s": 0.4,
+              "progress_constraint_satisfied": false,
+              "window_forward_speed_m_s": [
+                0.23926562667003862,
+                1.0499892988390835,
+                -0.07824638285337306,
+                -0.23449034307365813,
+                0.010814053394909484,
+                -0.02610403074366563
+              ],
+              "speed_window_duration_s": 0.5,
+              "dimensionless_distance_per_leg_length": 1.3198714762312007,
+              "dimensionless_mean_forward_speed": 0.07233621112017277,
+              "froude_number_forward": 0.005232527439222207,
+              "dimensionless_duration": 13.288340754210061,
+              "mean_absolute_forward_speed_m_s": 0.30587666049819295,
+              "minimum_base_height_m": 0.12401486300336258,
+              "normalized_minimum_height_deficit": 0.0,
+              "maximum_abs_roll_rad": 1.8558897922376307,
+              "maximum_abs_pitch_rad": 0.9605794459309489,
+              "heading_error_rms_rad": 2.1882819615239466,
+              "maximum_abs_heading_error_rad": 3.141585729063527,
+              "upright_fraction": 0.8573333333333333,
+              "posture_failure_fraction": 0.14266666666666666,
+              "fell": true,
+              "contact_fraction_per_foot": [
+                1.0,
+                1.0
+              ],
+              "mean_number_of_contacts": 2.0,
+              "terrain_interaction_fraction": 0.32666666666666666,
+              "ground_contact_fraction_per_foot": [
+                0.4573333333333333,
+                0.7473333333333333
+              ],
+              "raised_terrain_foot_contact_fraction": 0.0,
+              "raised_terrain_foot_contact_per_foot": [
+                0.0,
+                0.0
+              ],
+              "raised_terrain_foot_contact_satisfied": false,
+              "nonfoot_ground_contact_fraction": 0.6733333333333333,
+              "nonfoot_support_failure": true,
+              "maximum_swing_foot_clearance_m": [
+                0.00019692013589509005,
+                0.0005594575312715816
+              ],
+              "minimum_swing_foot_clearance_m": 0.01,
+              "foot_clearance_constraint_satisfied": false,
+              "gait_coordination_fraction": 0.2833333333333333,
+              "ground_touchdowns_per_foot": [
+                5,
+                1
+              ],
+              "ground_liftoffs_per_foot": [
+                6,
+                1
+              ],
+              "gait_constraint_satisfied": false,
+              "locomotion_constraints_satisfied": false,
+              "sensory_protocol": "vision-contact-v1",
+              "actuator_command_saturation_fraction": 0.0072,
+              "actuator_force_saturation_fraction": 0.0051333333333333335,
+              "dimensionless_actuator_torque_rms": 0.03417701815624454,
+              "mean_normal_foot_force_fraction_body_weight": 16.220788874460226,
+              "roll_rms_rad": 0.7888534409353155,
+              "pitch_rms_rad": 0.5408702921506474,
+              "terrain": "randomized",
+              "physics_timestep_s": 0.001,
+              "controller_timestep_s": 0.002,
+              "characteristic_leg_length_m": 0.5,
+              "body_mass_kg": 5.619999999999999,
+              "morphology": "biped",
+              "ankle_balance_protocol": "contact-gated-trunk-angle-rate-v1",
+              "ankle_balance_reflex_gains": {
+                "roll": [
+                  0.35,
+                  0.08
+                ],
+                "pitch": [
+                  0.65,
+                  0.12
+                ]
+              },
+              "supported_fraction": 0.32666666666666666,
+              "supported_mean_forward_speed_leg_lengths_s": 0.41739422904426293,
+              "supported_window_forward_speed_m_s": [
+                0.23926562667003862,
+                1.0129170604627502,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "supported_gait_coordination_fraction": 0.016666666666666666,
+              "supported_ground_touchdowns_per_foot": [
+                0,
+                0
+              ],
+              "supported_ground_liftoffs_per_foot": [
+                0,
+                1
+              ],
+              "supported_gait_constraint_satisfied": false,
+              "supported_progress_constraint_satisfied": true,
+              "supported_raised_terrain_foot_contact_satisfied": false,
+              "supported_maximum_swing_foot_clearance_m": [
+                0.00019692013589509005,
+                0.0005594575312715816
+              ],
+              "supported_foot_clearance_constraint_satisfied": false,
+              "terrain_seed": 23
+            }
+          ]
+        }
+      },
+      {
+        "iteration": 4,
+        "best_score": -514.5024258419926,
+        "mean_score": -596.9871912879039,
+        "best_distance_x_m": 0.694231440185134,
+        "sigma": 0.6561000000000001,
+        "candidate_scores": [
+          -626.5094597109896,
+          -514.5024258419926,
+          -633.1768099371434,
+          -613.7600696614902
+        ],
+        "best_parameters": [
+          0.27742127708546127,
+          0.20366335494659138,
+          -0.4059118679210879,
+          -0.3778213484606592,
+          -0.17743534360643642,
+          0.19017386816291476,
+          -0.0742808079763499,
+          -0.20681743048861612,
+          0.49548642237188495,
+          -0.09826879149080531,
+          -0.09351114700865967,
+          0.32608226377749083,
+          -0.1482136995331865,
+          0.5801610826034769,
+          0.11057528445637307,
+          0.48012420931539473,
+          -0.37196155707076445,
+          0.19722844795145317,
+          -0.16339206337795775,
+          0.24489683379733007,
+          -0.13220617086068748,
+          0.3272792947606174,
+          0.23029162986869112,
+          0.024446176200067102,
+          -0.16571565460400542,
+          0.14809744788507218,
+          0.11143737884345992,
+          0.12418067389607493,
+          0.6299161235777,
+          0.7123936232495907,
+          -0.19019321288763177,
+          0.34339510046133503,
+          -0.11766714623882665,
+          -0.18375769954549448,
+          -0.16203628434367165,
+          -0.10208419995406265,
+          0.17994529426863656,
+          0.15456384036814538,
+          -0.33067450887687755,
+          0.14447670993037548,
+          1.237405736181325,
+          -0.6855591493102313,
+          -0.8175352793179397,
+          1.6505997521456592,
+          0.3780055479052736,
+          0.02487598351706881
+        ],
+        "best_metrics": {
+          "duration_s": 3.0,
+          "distance_x_m": 0.694231440185134,
+          "distance_y_m": 0.18182533259443834,
+          "lateral_displacement_per_leg_length": 0.3636506651888767,
+          "lateral_deviation_rms_per_leg_length": 0.26221817178719303,
+          "straightness_limit_per_leg_length": 0.25,
+          "straightness_constraint_satisfied": false,
+          "displacement_xy_m": 0.7256662943696135,
+          "mean_forward_speed_m_s": 0.23141048006171133,
+          "mean_forward_speed_leg_lengths_s": 0.46282096012342266,
+          "minimum_forward_speed_leg_lengths_s": 0.4,
+          "progress_constraint_satisfied": 1.0,
+          "window_forward_speed_m_s": [
+            0.2456720350173779,
+            1.066805130991952,
+            0.11429518284381479,
+            -0.04297104787970419,
+            0.020730337189632242,
+            -0.016068757792804585
+          ],
+          "speed_window_duration_s": 0.5,
+          "dimensionless_distance_per_leg_length": 1.451332588739227,
+          "dimensionless_mean_forward_speed": 0.10448730251971979,
+          "froude_number_forward": 0.010928155668913614,
+          "dimensionless_duration": 13.288340754210061,
+          "mean_absolute_forward_speed_m_s": 0.2559051891411608,
+          "minimum_base_height_m": 0.13950439043709817,
+          "normalized_minimum_height_deficit": 0.0,
+          "maximum_abs_roll_rad": 1.5737648400652844,
+          "maximum_abs_pitch_rad": 1.052151502704667,
+          "heading_error_rms_rad": 1.6654620567018101,
+          "maximum_abs_heading_error_rad": 2.4590383686693187,
+          "upright_fraction": 0.599,
+          "posture_failure_fraction": 0.40099999999999997,
+          "fell": true,
+          "contact_fraction_per_foot": [
+            1.0,
+            1.0
+          ],
+          "mean_number_of_contacts": 2.0,
+          "terrain_interaction_fraction": 0.6686666666666666,
+          "ground_contact_fraction_per_foot": [
+            0.781,
+            0.487
+          ],
+          "raised_terrain_foot_contact_fraction": 0.17666666666666667,
+          "raised_terrain_foot_contact_per_foot": [
+            0.0,
+            0.17666666666666667
+          ],
+          "raised_terrain_foot_contact_satisfied": 0.5,
+          "nonfoot_ground_contact_fraction": 0.6686666666666666,
+          "nonfoot_support_failure": 1.0,
+          "maximum_swing_foot_clearance_m": [
+            0.05278120473303775,
+            0.057878188019882565
+          ],
+          "minimum_swing_foot_clearance_m": 0.01,
+          "foot_clearance_constraint_satisfied": 1.0,
+          "gait_coordination_fraction": 0.3833333333333333,
+          "ground_touchdowns_per_foot": [
+            1.5,
+            0.5
+          ],
+          "ground_liftoffs_per_foot": [
+            1.5,
+            1.0
+          ],
+          "gait_constraint_satisfied": 0.0,
+          "locomotion_constraints_satisfied": 0.0,
+          "sensory_protocol": "vision-contact-v1",
+          "actuator_command_saturation_fraction": 0.0139,
+          "actuator_force_saturation_fraction": 0.008566666666666667,
+          "dimensionless_actuator_torque_rms": 0.04704173689386777,
+          "mean_normal_foot_force_fraction_body_weight": 16.247318037017322,
+          "roll_rms_rad": 0.8731555738008683,
+          "pitch_rms_rad": 0.5664954667790825,
+          "terrain": "randomized",
+          "physics_timestep_s": 0.001,
+          "controller_timestep_s": 0.002,
+          "characteristic_leg_length_m": 0.5,
+          "body_mass_kg": 5.619999999999999,
+          "morphology": "biped",
+          "ankle_balance_protocol": "contact-gated-trunk-angle-rate-v1",
+          "ankle_balance_reflex_gains": {
+            "roll": [
+              0.35,
+              0.08
+            ],
+            "pitch": [
+              0.65,
+              0.12
+            ]
+          },
+          "supported_fraction": 0.31833333333333336,
+          "supported_mean_forward_speed_leg_lengths_s": 0.4142217266049468,
+          "supported_window_forward_speed_m_s": [
+            0.2456720350173779,
+            0.9954228453013139,
+            0.0015702994961487304,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "supported_gait_coordination_fraction": 0.04166666666666667,
+          "supported_ground_touchdowns_per_foot": [
+            0.0,
+            0.0
+          ],
+          "supported_ground_liftoffs_per_foot": [
+            1.0,
+            0.0
+          ],
+          "supported_gait_constraint_satisfied": 0.0,
+          "supported_progress_constraint_satisfied": 1.0,
+          "supported_raised_terrain_foot_contact_satisfied": 0.0,
+          "supported_maximum_swing_foot_clearance_m": [
+            0.05278120473303775,
+            0.057878188019882565
+          ],
+          "supported_foot_clearance_constraint_satisfied": 1.0,
+          "terrain_seed": 17.0,
+          "fall_fraction_across_training_terrains": 1.0,
+          "scenario_metrics": [
+            {
+              "duration_s": 3.0,
+              "distance_x_m": 0.6726411770402317,
+              "distance_y_m": 0.06522911653573787,
+              "lateral_displacement_per_leg_length": 0.13045823307147575,
+              "lateral_deviation_rms_per_leg_length": 0.09747680648360783,
+              "straightness_limit_per_leg_length": 0.25,
+              "straightness_constraint_satisfied": true,
+              "displacement_xy_m": 0.6757965601378134,
+              "mean_forward_speed_m_s": 0.22421372568007725,
+              "mean_forward_speed_leg_lengths_s": 0.4484274513601545,
+              "minimum_forward_speed_leg_lengths_s": 0.4,
+              "progress_constraint_satisfied": true,
+              "window_forward_speed_m_s": [
+                0.24567204563179376,
+                1.0730778105926393,
+                0.017173932373492958,
+                -0.0034604215225302326,
+                0.007797449918442112,
+                0.0050215370866257825
+              ],
+              "speed_window_duration_s": 0.5,
+              "dimensionless_distance_per_leg_length": 1.3515931202756268,
+              "dimensionless_mean_forward_speed": 0.10123779777804434,
+              "froude_number_forward": 0.010249091698948202,
+              "dimensionless_duration": 13.288340754210061,
+              "mean_absolute_forward_speed_m_s": 0.2293698638013536,
+              "minimum_base_height_m": 0.14513037544564217,
+              "normalized_minimum_height_deficit": 0.0,
+              "maximum_abs_roll_rad": 1.3590132179913257,
+              "maximum_abs_pitch_rad": 1.0414197216076626,
+              "heading_error_rms_rad": 1.2484984314749759,
+              "maximum_abs_heading_error_rad": 1.7765641747104994,
+              "upright_fraction": 0.404,
+              "posture_failure_fraction": 0.596,
+              "fell": true,
+              "contact_fraction_per_foot": [
+                1.0,
+                1.0
+              ],
+              "mean_number_of_contacts": 2.0,
+              "terrain_interaction_fraction": 0.6566666666666666,
+              "ground_contact_fraction_per_foot": [
+                0.878,
+                0.31933333333333336
+              ],
+              "raised_terrain_foot_contact_fraction": 0.0,
+              "raised_terrain_foot_contact_per_foot": [
+                0.0,
+                0.0
+              ],
+              "raised_terrain_foot_contact_satisfied": false,
+              "nonfoot_ground_contact_fraction": 0.6566666666666666,
+              "nonfoot_support_failure": true,
+              "maximum_swing_foot_clearance_m": [
+                0.012634134870128641,
+                0.030327096502206427
+              ],
+              "minimum_swing_foot_clearance_m": 0.01,
+              "foot_clearance_constraint_satisfied": true,
+              "gait_coordination_fraction": 0.6666666666666666,
+              "ground_touchdowns_per_foot": [
+                1,
+                0
+              ],
+              "ground_liftoffs_per_foot": [
+                1,
+                1
+              ],
+              "gait_constraint_satisfied": false,
+              "locomotion_constraints_satisfied": false,
+              "sensory_protocol": "vision-contact-v1",
+              "actuator_command_saturation_fraction": 0.015333333333333332,
+              "actuator_force_saturation_fraction": 0.0074,
+              "dimensionless_actuator_torque_rms": 0.05366381904333498,
+              "mean_normal_foot_force_fraction_body_weight": 16.277051784937644,
+              "roll_rms_rad": 1.0365738381470695,
+              "pitch_rms_rad": 0.6018290623366521,
+              "terrain": "randomized",
+              "physics_timestep_s": 0.001,
+              "controller_timestep_s": 0.002,
+              "characteristic_leg_length_m": 0.5,
+              "body_mass_kg": 5.619999999999999,
+              "morphology": "biped",
+              "ankle_balance_protocol": "contact-gated-trunk-angle-rate-v1",
+              "ankle_balance_reflex_gains": {
+                "roll": [
+                  0.35,
+                  0.08
+                ],
+                "pitch": [
+                  0.65,
+                  0.12
+                ]
+              },
+              "supported_fraction": 0.32,
+              "supported_mean_forward_speed_leg_lengths_s": 0.41903764663140675,
+              "supported_window_forward_speed_m_s": [
+                0.24567204563179376,
+                1.0114055820672205,
+                3.531219520591655e-05,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "supported_gait_coordination_fraction": 0.05,
+              "supported_ground_touchdowns_per_foot": [
+                0,
+                0
+              ],
+              "supported_ground_liftoffs_per_foot": [
+                1,
+                0
+              ],
+              "supported_gait_constraint_satisfied": false,
+              "supported_progress_constraint_satisfied": true,
+              "supported_raised_terrain_foot_contact_satisfied": false,
+              "supported_maximum_swing_foot_clearance_m": [
+                0.012634134870128641,
+                0.030327096502206427
+              ],
+              "supported_foot_clearance_constraint_satisfied": true,
+              "terrain_seed": 11
+            },
+            {
+              "duration_s": 3.0,
+              "distance_x_m": 0.7158217033300364,
+              "distance_y_m": 0.2984215486531388,
+              "lateral_displacement_per_leg_length": 0.5968430973062776,
+              "lateral_deviation_rms_per_leg_length": 0.4269595370907783,
+              "straightness_limit_per_leg_length": 0.25,
+              "straightness_constraint_satisfied": false,
+              "displacement_xy_m": 0.7755360286014135,
+              "mean_forward_speed_m_s": 0.23860723444334545,
+              "mean_forward_speed_leg_lengths_s": 0.4772144688866909,
+              "minimum_forward_speed_leg_lengths_s": 0.4,
+              "progress_constraint_satisfied": true,
+              "window_forward_speed_m_s": [
+                0.24567202440296204,
+                1.0605324513912646,
+                0.21141643331413662,
+                -0.08248167423687815,
+                0.03366322446082237,
+                -0.03715905267223495
+              ],
+              "speed_window_duration_s": 0.5,
+              "dimensionless_distance_per_leg_length": 1.551072057202827,
+              "dimensionless_mean_forward_speed": 0.10773680726139523,
+              "froude_number_forward": 0.011607219638879025,
+              "dimensionless_duration": 13.288340754210061,
+              "mean_absolute_forward_speed_m_s": 0.28244051448096796,
+              "minimum_base_height_m": 0.13387840542855417,
+              "normalized_minimum_height_deficit": 0.0,
+              "maximum_abs_roll_rad": 1.788516462139243,
+              "maximum_abs_pitch_rad": 1.0628832838016713,
+              "heading_error_rms_rad": 2.0824256819286444,
+              "maximum_abs_heading_error_rad": 3.1415125626281375,
+              "upright_fraction": 0.794,
+              "posture_failure_fraction": 0.206,
+              "fell": true,
+              "contact_fraction_per_foot": [
+                1.0,
+                1.0
+              ],
+              "mean_number_of_contacts": 2.0,
+              "terrain_interaction_fraction": 0.6806666666666666,
+              "ground_contact_fraction_per_foot": [
+                0.684,
+                0.6546666666666666
+              ],
+              "raised_terrain_foot_contact_fraction": 0.35333333333333333,
+              "raised_terrain_foot_contact_per_foot": [
+                0.0,
+                0.35333333333333333
+              ],
+              "raised_terrain_foot_contact_satisfied": true,
+              "nonfoot_ground_contact_fraction": 0.6806666666666666,
+              "nonfoot_support_failure": true,
+              "maximum_swing_foot_clearance_m": [
+                0.09292827459594685,
+                0.0854292795375587
+              ],
+              "minimum_swing_foot_clearance_m": 0.01,
+              "foot_clearance_constraint_satisfied": true,
+              "gait_coordination_fraction": 0.1,
+              "ground_touchdowns_per_foot": [
+                2,
+                1
+              ],
+              "ground_liftoffs_per_foot": [
+                2,
+                1
+              ],
+              "gait_constraint_satisfied": false,
+              "locomotion_constraints_satisfied": false,
+              "sensory_protocol": "vision-contact-v1",
+              "actuator_command_saturation_fraction": 0.012466666666666666,
+              "actuator_force_saturation_fraction": 0.009733333333333333,
+              "dimensionless_actuator_torque_rms": 0.04041965474440057,
+              "mean_normal_foot_force_fraction_body_weight": 16.217584289097,
+              "roll_rms_rad": 0.7097373094546671,
+              "pitch_rms_rad": 0.5311618712215128,
+              "terrain": "randomized",
+              "physics_timestep_s": 0.001,
+              "controller_timestep_s": 0.002,
+              "characteristic_leg_length_m": 0.5,
+              "body_mass_kg": 5.619999999999999,
+              "morphology": "biped",
+              "ankle_balance_protocol": "contact-gated-trunk-angle-rate-v1",
+              "ankle_balance_reflex_gains": {
+                "roll": [
+                  0.35,
+                  0.08
+                ],
+                "pitch": [
+                  0.65,
+                  0.12
+                ]
+              },
+              "supported_fraction": 0.31666666666666665,
+              "supported_mean_forward_speed_leg_lengths_s": 0.4094058065784869,
+              "supported_window_forward_speed_m_s": [
+                0.24567202440296204,
+                0.9794401085354073,
+                0.0031052867970915443,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "supported_gait_coordination_fraction": 0.03333333333333333,
+              "supported_ground_touchdowns_per_foot": [
+                0,
+                0
+              ],
+              "supported_ground_liftoffs_per_foot": [
+                1,
+                0
+              ],
+              "supported_gait_constraint_satisfied": false,
+              "supported_progress_constraint_satisfied": true,
+              "supported_raised_terrain_foot_contact_satisfied": false,
+              "supported_maximum_swing_foot_clearance_m": [
+                0.09292827459594685,
+                0.0854292795375587
+              ],
+              "supported_foot_clearance_constraint_satisfied": true,
+              "terrain_seed": 23
+            }
+          ]
+        }
+      },
+      {
+        "iteration": 5,
+        "best_score": -514.5024258419926,
+        "mean_score": -626.3164135231455,
+        "best_distance_x_m": 0.694231440185134,
+        "sigma": 0.5904900000000002,
+        "candidate_scores": [
+          -606.0982050515288,
+          -660.3559484978534,
+          -621.7007614604115,
+          -617.1107390827881
+        ],
+        "best_parameters": [
+          0.27742127708546127,
+          0.20366335494659138,
+          -0.4059118679210879,
+          -0.3778213484606592,
+          -0.17743534360643642,
+          0.19017386816291476,
+          -0.0742808079763499,
+          -0.20681743048861612,
+          0.49548642237188495,
+          -0.09826879149080531,
+          -0.09351114700865967,
+          0.32608226377749083,
+          -0.1482136995331865,
+          0.5801610826034769,
+          0.11057528445637307,
+          0.48012420931539473,
+          -0.37196155707076445,
+          0.19722844795145317,
+          -0.16339206337795775,
+          0.24489683379733007,
+          -0.13220617086068748,
+          0.3272792947606174,
+          0.23029162986869112,
+          0.024446176200067102,
+          -0.16571565460400542,
+          0.14809744788507218,
+          0.11143737884345992,
+          0.12418067389607493,
+          0.6299161235777,
+          0.7123936232495907,
+          -0.19019321288763177,
+          0.34339510046133503,
+          -0.11766714623882665,
+          -0.18375769954549448,
+          -0.16203628434367165,
+          -0.10208419995406265,
+          0.17994529426863656,
+          0.15456384036814538,
+          -0.33067450887687755,
+          0.14447670993037548,
+          1.237405736181325,
+          -0.6855591493102313,
+          -0.8175352793179397,
+          1.6505997521456592,
+          0.3780055479052736,
+          0.02487598351706881
+        ],
+        "best_metrics": {
+          "duration_s": 3.0,
+          "distance_x_m": 0.694231440185134,
+          "distance_y_m": 0.18182533259443834,
+          "lateral_displacement_per_leg_length": 0.3636506651888767,
+          "lateral_deviation_rms_per_leg_length": 0.26221817178719303,
+          "straightness_limit_per_leg_length": 0.25,
+          "straightness_constraint_satisfied": false,
+          "displacement_xy_m": 0.7256662943696135,
+          "mean_forward_speed_m_s": 0.23141048006171133,
+          "mean_forward_speed_leg_lengths_s": 0.46282096012342266,
+          "minimum_forward_speed_leg_lengths_s": 0.4,
+          "progress_constraint_satisfied": 1.0,
+          "window_forward_speed_m_s": [
+            0.2456720350173779,
+            1.066805130991952,
+            0.11429518284381479,
+            -0.04297104787970419,
+            0.020730337189632242,
+            -0.016068757792804585
+          ],
+          "speed_window_duration_s": 0.5,
+          "dimensionless_distance_per_leg_length": 1.451332588739227,
+          "dimensionless_mean_forward_speed": 0.10448730251971979,
+          "froude_number_forward": 0.010928155668913614,
+          "dimensionless_duration": 13.288340754210061,
+          "mean_absolute_forward_speed_m_s": 0.2559051891411608,
+          "minimum_base_height_m": 0.13950439043709817,
+          "normalized_minimum_height_deficit": 0.0,
+          "maximum_abs_roll_rad": 1.5737648400652844,
+          "maximum_abs_pitch_rad": 1.052151502704667,
+          "heading_error_rms_rad": 1.6654620567018101,
+          "maximum_abs_heading_error_rad": 2.4590383686693187,
+          "upright_fraction": 0.599,
+          "posture_failure_fraction": 0.40099999999999997,
+          "fell": true,
+          "contact_fraction_per_foot": [
+            1.0,
+            1.0
+          ],
+          "mean_number_of_contacts": 2.0,
+          "terrain_interaction_fraction": 0.6686666666666666,
+          "ground_contact_fraction_per_foot": [
+            0.781,
+            0.487
+          ],
+          "raised_terrain_foot_contact_fraction": 0.17666666666666667,
+          "raised_terrain_foot_contact_per_foot": [
+            0.0,
+            0.17666666666666667
+          ],
+          "raised_terrain_foot_contact_satisfied": 0.5,
+          "nonfoot_ground_contact_fraction": 0.6686666666666666,
+          "nonfoot_support_failure": 1.0,
+          "maximum_swing_foot_clearance_m": [
+            0.05278120473303775,
+            0.057878188019882565
+          ],
+          "minimum_swing_foot_clearance_m": 0.01,
+          "foot_clearance_constraint_satisfied": 1.0,
+          "gait_coordination_fraction": 0.3833333333333333,
+          "ground_touchdowns_per_foot": [
+            1.5,
+            0.5
+          ],
+          "ground_liftoffs_per_foot": [
+            1.5,
+            1.0
+          ],
+          "gait_constraint_satisfied": 0.0,
+          "locomotion_constraints_satisfied": 0.0,
+          "sensory_protocol": "vision-contact-v1",
+          "actuator_command_saturation_fraction": 0.0139,
+          "actuator_force_saturation_fraction": 0.008566666666666667,
+          "dimensionless_actuator_torque_rms": 0.04704173689386777,
+          "mean_normal_foot_force_fraction_body_weight": 16.247318037017322,
+          "roll_rms_rad": 0.8731555738008683,
+          "pitch_rms_rad": 0.5664954667790825,
+          "terrain": "randomized",
+          "physics_timestep_s": 0.001,
+          "controller_timestep_s": 0.002,
+          "characteristic_leg_length_m": 0.5,
+          "body_mass_kg": 5.619999999999999,
+          "morphology": "biped",
+          "ankle_balance_protocol": "contact-gated-trunk-angle-rate-v1",
+          "ankle_balance_reflex_gains": {
+            "roll": [
+              0.35,
+              0.08
+            ],
+            "pitch": [
+              0.65,
+              0.12
+            ]
+          },
+          "supported_fraction": 0.31833333333333336,
+          "supported_mean_forward_speed_leg_lengths_s": 0.4142217266049468,
+          "supported_window_forward_speed_m_s": [
+            0.2456720350173779,
+            0.9954228453013139,
+            0.0015702994961487304,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "supported_gait_coordination_fraction": 0.04166666666666667,
+          "supported_ground_touchdowns_per_foot": [
+            0.0,
+            0.0
+          ],
+          "supported_ground_liftoffs_per_foot": [
+            1.0,
+            0.0
+          ],
+          "supported_gait_constraint_satisfied": 0.0,
+          "supported_progress_constraint_satisfied": 1.0,
+          "supported_raised_terrain_foot_contact_satisfied": 0.0,
+          "supported_maximum_swing_foot_clearance_m": [
+            0.05278120473303775,
+            0.057878188019882565
+          ],
+          "supported_foot_clearance_constraint_satisfied": 1.0,
+          "terrain_seed": 17.0,
+          "fall_fraction_across_training_terrains": 1.0,
+          "scenario_metrics": [
+            {
+              "duration_s": 3.0,
+              "distance_x_m": 0.6726411770402317,
+              "distance_y_m": 0.06522911653573787,
+              "lateral_displacement_per_leg_length": 0.13045823307147575,
+              "lateral_deviation_rms_per_leg_length": 0.09747680648360783,
+              "straightness_limit_per_leg_length": 0.25,
+              "straightness_constraint_satisfied": true,
+              "displacement_xy_m": 0.6757965601378134,
+              "mean_forward_speed_m_s": 0.22421372568007725,
+              "mean_forward_speed_leg_lengths_s": 0.4484274513601545,
+              "minimum_forward_speed_leg_lengths_s": 0.4,
+              "progress_constraint_satisfied": true,
+              "window_forward_speed_m_s": [
+                0.24567204563179376,
+                1.0730778105926393,
+                0.017173932373492958,
+                -0.0034604215225302326,
+                0.007797449918442112,
+                0.0050215370866257825
+              ],
+              "speed_window_duration_s": 0.5,
+              "dimensionless_distance_per_leg_length": 1.3515931202756268,
+              "dimensionless_mean_forward_speed": 0.10123779777804434,
+              "froude_number_forward": 0.010249091698948202,
+              "dimensionless_duration": 13.288340754210061,
+              "mean_absolute_forward_speed_m_s": 0.2293698638013536,
+              "minimum_base_height_m": 0.14513037544564217,
+              "normalized_minimum_height_deficit": 0.0,
+              "maximum_abs_roll_rad": 1.3590132179913257,
+              "maximum_abs_pitch_rad": 1.0414197216076626,
+              "heading_error_rms_rad": 1.2484984314749759,
+              "maximum_abs_heading_error_rad": 1.7765641747104994,
+              "upright_fraction": 0.404,
+              "posture_failure_fraction": 0.596,
+              "fell": true,
+              "contact_fraction_per_foot": [
+                1.0,
+                1.0
+              ],
+              "mean_number_of_contacts": 2.0,
+              "terrain_interaction_fraction": 0.6566666666666666,
+              "ground_contact_fraction_per_foot": [
+                0.878,
+                0.31933333333333336
+              ],
+              "raised_terrain_foot_contact_fraction": 0.0,
+              "raised_terrain_foot_contact_per_foot": [
+                0.0,
+                0.0
+              ],
+              "raised_terrain_foot_contact_satisfied": false,
+              "nonfoot_ground_contact_fraction": 0.6566666666666666,
+              "nonfoot_support_failure": true,
+              "maximum_swing_foot_clearance_m": [
+                0.012634134870128641,
+                0.030327096502206427
+              ],
+              "minimum_swing_foot_clearance_m": 0.01,
+              "foot_clearance_constraint_satisfied": true,
+              "gait_coordination_fraction": 0.6666666666666666,
+              "ground_touchdowns_per_foot": [
+                1,
+                0
+              ],
+              "ground_liftoffs_per_foot": [
+                1,
+                1
+              ],
+              "gait_constraint_satisfied": false,
+              "locomotion_constraints_satisfied": false,
+              "sensory_protocol": "vision-contact-v1",
+              "actuator_command_saturation_fraction": 0.015333333333333332,
+              "actuator_force_saturation_fraction": 0.0074,
+              "dimensionless_actuator_torque_rms": 0.05366381904333498,
+              "mean_normal_foot_force_fraction_body_weight": 16.277051784937644,
+              "roll_rms_rad": 1.0365738381470695,
+              "pitch_rms_rad": 0.6018290623366521,
+              "terrain": "randomized",
+              "physics_timestep_s": 0.001,
+              "controller_timestep_s": 0.002,
+              "characteristic_leg_length_m": 0.5,
+              "body_mass_kg": 5.619999999999999,
+              "morphology": "biped",
+              "ankle_balance_protocol": "contact-gated-trunk-angle-rate-v1",
+              "ankle_balance_reflex_gains": {
+                "roll": [
+                  0.35,
+                  0.08
+                ],
+                "pitch": [
+                  0.65,
+                  0.12
+                ]
+              },
+              "supported_fraction": 0.32,
+              "supported_mean_forward_speed_leg_lengths_s": 0.41903764663140675,
+              "supported_window_forward_speed_m_s": [
+                0.24567204563179376,
+                1.0114055820672205,
+                3.531219520591655e-05,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "supported_gait_coordination_fraction": 0.05,
+              "supported_ground_touchdowns_per_foot": [
+                0,
+                0
+              ],
+              "supported_ground_liftoffs_per_foot": [
+                1,
+                0
+              ],
+              "supported_gait_constraint_satisfied": false,
+              "supported_progress_constraint_satisfied": true,
+              "supported_raised_terrain_foot_contact_satisfied": false,
+              "supported_maximum_swing_foot_clearance_m": [
+                0.012634134870128641,
+                0.030327096502206427
+              ],
+              "supported_foot_clearance_constraint_satisfied": true,
+              "terrain_seed": 11
+            },
+            {
+              "duration_s": 3.0,
+              "distance_x_m": 0.7158217033300364,
+              "distance_y_m": 0.2984215486531388,
+              "lateral_displacement_per_leg_length": 0.5968430973062776,
+              "lateral_deviation_rms_per_leg_length": 0.4269595370907783,
+              "straightness_limit_per_leg_length": 0.25,
+              "straightness_constraint_satisfied": false,
+              "displacement_xy_m": 0.7755360286014135,
+              "mean_forward_speed_m_s": 0.23860723444334545,
+              "mean_forward_speed_leg_lengths_s": 0.4772144688866909,
+              "minimum_forward_speed_leg_lengths_s": 0.4,
+              "progress_constraint_satisfied": true,
+              "window_forward_speed_m_s": [
+                0.24567202440296204,
+                1.0605324513912646,
+                0.21141643331413662,
+                -0.08248167423687815,
+                0.03366322446082237,
+                -0.03715905267223495
+              ],
+              "speed_window_duration_s": 0.5,
+              "dimensionless_distance_per_leg_length": 1.551072057202827,
+              "dimensionless_mean_forward_speed": 0.10773680726139523,
+              "froude_number_forward": 0.011607219638879025,
+              "dimensionless_duration": 13.288340754210061,
+              "mean_absolute_forward_speed_m_s": 0.28244051448096796,
+              "minimum_base_height_m": 0.13387840542855417,
+              "normalized_minimum_height_deficit": 0.0,
+              "maximum_abs_roll_rad": 1.788516462139243,
+              "maximum_abs_pitch_rad": 1.0628832838016713,
+              "heading_error_rms_rad": 2.0824256819286444,
+              "maximum_abs_heading_error_rad": 3.1415125626281375,
+              "upright_fraction": 0.794,
+              "posture_failure_fraction": 0.206,
+              "fell": true,
+              "contact_fraction_per_foot": [
+                1.0,
+                1.0
+              ],
+              "mean_number_of_contacts": 2.0,
+              "terrain_interaction_fraction": 0.6806666666666666,
+              "ground_contact_fraction_per_foot": [
+                0.684,
+                0.6546666666666666
+              ],
+              "raised_terrain_foot_contact_fraction": 0.35333333333333333,
+              "raised_terrain_foot_contact_per_foot": [
+                0.0,
+                0.35333333333333333
+              ],
+              "raised_terrain_foot_contact_satisfied": true,
+              "nonfoot_ground_contact_fraction": 0.6806666666666666,
+              "nonfoot_support_failure": true,
+              "maximum_swing_foot_clearance_m": [
+                0.09292827459594685,
+                0.0854292795375587
+              ],
+              "minimum_swing_foot_clearance_m": 0.01,
+              "foot_clearance_constraint_satisfied": true,
+              "gait_coordination_fraction": 0.1,
+              "ground_touchdowns_per_foot": [
+                2,
+                1
+              ],
+              "ground_liftoffs_per_foot": [
+                2,
+                1
+              ],
+              "gait_constraint_satisfied": false,
+              "locomotion_constraints_satisfied": false,
+              "sensory_protocol": "vision-contact-v1",
+              "actuator_command_saturation_fraction": 0.012466666666666666,
+              "actuator_force_saturation_fraction": 0.009733333333333333,
+              "dimensionless_actuator_torque_rms": 0.04041965474440057,
+              "mean_normal_foot_force_fraction_body_weight": 16.217584289097,
+              "roll_rms_rad": 0.7097373094546671,
+              "pitch_rms_rad": 0.5311618712215128,
+              "terrain": "randomized",
+              "physics_timestep_s": 0.001,
+              "controller_timestep_s": 0.002,
+              "characteristic_leg_length_m": 0.5,
+              "body_mass_kg": 5.619999999999999,
+              "morphology": "biped",
+              "ankle_balance_protocol": "contact-gated-trunk-angle-rate-v1",
+              "ankle_balance_reflex_gains": {
+                "roll": [
+                  0.35,
+                  0.08
+                ],
+                "pitch": [
+                  0.65,
+                  0.12
+                ]
+              },
+              "supported_fraction": 0.31666666666666665,
+              "supported_mean_forward_speed_leg_lengths_s": 0.4094058065784869,
+              "supported_window_forward_speed_m_s": [
+                0.24567202440296204,
+                0.9794401085354073,
+                0.0031052867970915443,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "supported_gait_coordination_fraction": 0.03333333333333333,
+              "supported_ground_touchdowns_per_foot": [
+                0,
+                0
+              ],
+              "supported_ground_liftoffs_per_foot": [
+                1,
+                0
+              ],
+              "supported_gait_constraint_satisfied": false,
+              "supported_progress_constraint_satisfied": true,
+              "supported_raised_terrain_foot_contact_satisfied": false,
+              "supported_maximum_swing_foot_clearance_m": [
+                0.09292827459594685,
+                0.0854292795375587
+              ],
+              "supported_foot_clearance_constraint_satisfied": true,
+              "terrain_seed": 23
+            }
+          ]
+        }
+      },
+      {
+        "iteration": 6,
+        "best_score": -514.5024258419926,
+        "mean_score": -622.4974881424092,
+        "best_distance_x_m": 0.694231440185134,
+        "sigma": 0.5314410000000002,
+        "candidate_scores": [
+          -609.4290947298134,
+          -636.9439425371945,
+          -627.2577066139324,
+          -616.3592086886964
+        ],
+        "best_parameters": [
+          0.27742127708546127,
+          0.20366335494659138,
+          -0.4059118679210879,
+          -0.3778213484606592,
+          -0.17743534360643642,
+          0.19017386816291476,
+          -0.0742808079763499,
+          -0.20681743048861612,
+          0.49548642237188495,
+          -0.09826879149080531,
+          -0.09351114700865967,
+          0.32608226377749083,
+          -0.1482136995331865,
+          0.5801610826034769,
+          0.11057528445637307,
+          0.48012420931539473,
+          -0.37196155707076445,
+          0.19722844795145317,
+          -0.16339206337795775,
+          0.24489683379733007,
+          -0.13220617086068748,
+          0.3272792947606174,
+          0.23029162986869112,
+          0.024446176200067102,
+          -0.16571565460400542,
+          0.14809744788507218,
+          0.11143737884345992,
+          0.12418067389607493,
+          0.6299161235777,
+          0.7123936232495907,
+          -0.19019321288763177,
+          0.34339510046133503,
+          -0.11766714623882665,
+          -0.18375769954549448,
+          -0.16203628434367165,
+          -0.10208419995406265,
+          0.17994529426863656,
+          0.15456384036814538,
+          -0.33067450887687755,
+          0.14447670993037548,
+          1.237405736181325,
+          -0.6855591493102313,
+          -0.8175352793179397,
+          1.6505997521456592,
+          0.3780055479052736,
+          0.02487598351706881
+        ],
+        "best_metrics": {
+          "duration_s": 3.0,
+          "distance_x_m": 0.694231440185134,
+          "distance_y_m": 0.18182533259443834,
+          "lateral_displacement_per_leg_length": 0.3636506651888767,
+          "lateral_deviation_rms_per_leg_length": 0.26221817178719303,
+          "straightness_limit_per_leg_length": 0.25,
+          "straightness_constraint_satisfied": false,
+          "displacement_xy_m": 0.7256662943696135,
+          "mean_forward_speed_m_s": 0.23141048006171133,
+          "mean_forward_speed_leg_lengths_s": 0.46282096012342266,
+          "minimum_forward_speed_leg_lengths_s": 0.4,
+          "progress_constraint_satisfied": 1.0,
+          "window_forward_speed_m_s": [
+            0.2456720350173779,
+            1.066805130991952,
+            0.11429518284381479,
+            -0.04297104787970419,
+            0.020730337189632242,
+            -0.016068757792804585
+          ],
+          "speed_window_duration_s": 0.5,
+          "dimensionless_distance_per_leg_length": 1.451332588739227,
+          "dimensionless_mean_forward_speed": 0.10448730251971979,
+          "froude_number_forward": 0.010928155668913614,
+          "dimensionless_duration": 13.288340754210061,
+          "mean_absolute_forward_speed_m_s": 0.2559051891411608,
+          "minimum_base_height_m": 0.13950439043709817,
+          "normalized_minimum_height_deficit": 0.0,
+          "maximum_abs_roll_rad": 1.5737648400652844,
+          "maximum_abs_pitch_rad": 1.052151502704667,
+          "heading_error_rms_rad": 1.6654620567018101,
+          "maximum_abs_heading_error_rad": 2.4590383686693187,
+          "upright_fraction": 0.599,
+          "posture_failure_fraction": 0.40099999999999997,
+          "fell": true,
+          "contact_fraction_per_foot": [
+            1.0,
+            1.0
+          ],
+          "mean_number_of_contacts": 2.0,
+          "terrain_interaction_fraction": 0.6686666666666666,
+          "ground_contact_fraction_per_foot": [
+            0.781,
+            0.487
+          ],
+          "raised_terrain_foot_contact_fraction": 0.17666666666666667,
+          "raised_terrain_foot_contact_per_foot": [
+            0.0,
+            0.17666666666666667
+          ],
+          "raised_terrain_foot_contact_satisfied": 0.5,
+          "nonfoot_ground_contact_fraction": 0.6686666666666666,
+          "nonfoot_support_failure": 1.0,
+          "maximum_swing_foot_clearance_m": [
+            0.05278120473303775,
+            0.057878188019882565
+          ],
+          "minimum_swing_foot_clearance_m": 0.01,
+          "foot_clearance_constraint_satisfied": 1.0,
+          "gait_coordination_fraction": 0.3833333333333333,
+          "ground_touchdowns_per_foot": [
+            1.5,
+            0.5
+          ],
+          "ground_liftoffs_per_foot": [
+            1.5,
+            1.0
+          ],
+          "gait_constraint_satisfied": 0.0,
+          "locomotion_constraints_satisfied": 0.0,
+          "sensory_protocol": "vision-contact-v1",
+          "actuator_command_saturation_fraction": 0.0139,
+          "actuator_force_saturation_fraction": 0.008566666666666667,
+          "dimensionless_actuator_torque_rms": 0.04704173689386777,
+          "mean_normal_foot_force_fraction_body_weight": 16.247318037017322,
+          "roll_rms_rad": 0.8731555738008683,
+          "pitch_rms_rad": 0.5664954667790825,
+          "terrain": "randomized",
+          "physics_timestep_s": 0.001,
+          "controller_timestep_s": 0.002,
+          "characteristic_leg_length_m": 0.5,
+          "body_mass_kg": 5.619999999999999,
+          "morphology": "biped",
+          "ankle_balance_protocol": "contact-gated-trunk-angle-rate-v1",
+          "ankle_balance_reflex_gains": {
+            "roll": [
+              0.35,
+              0.08
+            ],
+            "pitch": [
+              0.65,
+              0.12
+            ]
+          },
+          "supported_fraction": 0.31833333333333336,
+          "supported_mean_forward_speed_leg_lengths_s": 0.4142217266049468,
+          "supported_window_forward_speed_m_s": [
+            0.2456720350173779,
+            0.9954228453013139,
+            0.0015702994961487304,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "supported_gait_coordination_fraction": 0.04166666666666667,
+          "supported_ground_touchdowns_per_foot": [
+            0.0,
+            0.0
+          ],
+          "supported_ground_liftoffs_per_foot": [
+            1.0,
+            0.0
+          ],
+          "supported_gait_constraint_satisfied": 0.0,
+          "supported_progress_constraint_satisfied": 1.0,
+          "supported_raised_terrain_foot_contact_satisfied": 0.0,
+          "supported_maximum_swing_foot_clearance_m": [
+            0.05278120473303775,
+            0.057878188019882565
+          ],
+          "supported_foot_clearance_constraint_satisfied": 1.0,
+          "terrain_seed": 17.0,
+          "fall_fraction_across_training_terrains": 1.0,
+          "scenario_metrics": [
+            {
+              "duration_s": 3.0,
+              "distance_x_m": 0.6726411770402317,
+              "distance_y_m": 0.06522911653573787,
+              "lateral_displacement_per_leg_length": 0.13045823307147575,
+              "lateral_deviation_rms_per_leg_length": 0.09747680648360783,
+              "straightness_limit_per_leg_length": 0.25,
+              "straightness_constraint_satisfied": true,
+              "displacement_xy_m": 0.6757965601378134,
+              "mean_forward_speed_m_s": 0.22421372568007725,
+              "mean_forward_speed_leg_lengths_s": 0.4484274513601545,
+              "minimum_forward_speed_leg_lengths_s": 0.4,
+              "progress_constraint_satisfied": true,
+              "window_forward_speed_m_s": [
+                0.24567204563179376,
+                1.0730778105926393,
+                0.017173932373492958,
+                -0.0034604215225302326,
+                0.007797449918442112,
+                0.0050215370866257825
+              ],
+              "speed_window_duration_s": 0.5,
+              "dimensionless_distance_per_leg_length": 1.3515931202756268,
+              "dimensionless_mean_forward_speed": 0.10123779777804434,
+              "froude_number_forward": 0.010249091698948202,
+              "dimensionless_duration": 13.288340754210061,
+              "mean_absolute_forward_speed_m_s": 0.2293698638013536,
+              "minimum_base_height_m": 0.14513037544564217,
+              "normalized_minimum_height_deficit": 0.0,
+              "maximum_abs_roll_rad": 1.3590132179913257,
+              "maximum_abs_pitch_rad": 1.0414197216076626,
+              "heading_error_rms_rad": 1.2484984314749759,
+              "maximum_abs_heading_error_rad": 1.7765641747104994,
+              "upright_fraction": 0.404,
+              "posture_failure_fraction": 0.596,
+              "fell": true,
+              "contact_fraction_per_foot": [
+                1.0,
+                1.0
+              ],
+              "mean_number_of_contacts": 2.0,
+              "terrain_interaction_fraction": 0.6566666666666666,
+              "ground_contact_fraction_per_foot": [
+                0.878,
+                0.31933333333333336
+              ],
+              "raised_terrain_foot_contact_fraction": 0.0,
+              "raised_terrain_foot_contact_per_foot": [
+                0.0,
+                0.0
+              ],
+              "raised_terrain_foot_contact_satisfied": false,
+              "nonfoot_ground_contact_fraction": 0.6566666666666666,
+              "nonfoot_support_failure": true,
+              "maximum_swing_foot_clearance_m": [
+                0.012634134870128641,
+                0.030327096502206427
+              ],
+              "minimum_swing_foot_clearance_m": 0.01,
+              "foot_clearance_constraint_satisfied": true,
+              "gait_coordination_fraction": 0.6666666666666666,
+              "ground_touchdowns_per_foot": [
+                1,
+                0
+              ],
+              "ground_liftoffs_per_foot": [
+                1,
+                1
+              ],
+              "gait_constraint_satisfied": false,
+              "locomotion_constraints_satisfied": false,
+              "sensory_protocol": "vision-contact-v1",
+              "actuator_command_saturation_fraction": 0.015333333333333332,
+              "actuator_force_saturation_fraction": 0.0074,
+              "dimensionless_actuator_torque_rms": 0.05366381904333498,
+              "mean_normal_foot_force_fraction_body_weight": 16.277051784937644,
+              "roll_rms_rad": 1.0365738381470695,
+              "pitch_rms_rad": 0.6018290623366521,
+              "terrain": "randomized",
+              "physics_timestep_s": 0.001,
+              "controller_timestep_s": 0.002,
+              "characteristic_leg_length_m": 0.5,
+              "body_mass_kg": 5.619999999999999,
+              "morphology": "biped",
+              "ankle_balance_protocol": "contact-gated-trunk-angle-rate-v1",
+              "ankle_balance_reflex_gains": {
+                "roll": [
+                  0.35,
+                  0.08
+                ],
+                "pitch": [
+                  0.65,
+                  0.12
+                ]
+              },
+              "supported_fraction": 0.32,
+              "supported_mean_forward_speed_leg_lengths_s": 0.41903764663140675,
+              "supported_window_forward_speed_m_s": [
+                0.24567204563179376,
+                1.0114055820672205,
+                3.531219520591655e-05,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "supported_gait_coordination_fraction": 0.05,
+              "supported_ground_touchdowns_per_foot": [
+                0,
+                0
+              ],
+              "supported_ground_liftoffs_per_foot": [
+                1,
+                0
+              ],
+              "supported_gait_constraint_satisfied": false,
+              "supported_progress_constraint_satisfied": true,
+              "supported_raised_terrain_foot_contact_satisfied": false,
+              "supported_maximum_swing_foot_clearance_m": [
+                0.012634134870128641,
+                0.030327096502206427
+              ],
+              "supported_foot_clearance_constraint_satisfied": true,
+              "terrain_seed": 11
+            },
+            {
+              "duration_s": 3.0,
+              "distance_x_m": 0.7158217033300364,
+              "distance_y_m": 0.2984215486531388,
+              "lateral_displacement_per_leg_length": 0.5968430973062776,
+              "lateral_deviation_rms_per_leg_length": 0.4269595370907783,
+              "straightness_limit_per_leg_length": 0.25,
+              "straightness_constraint_satisfied": false,
+              "displacement_xy_m": 0.7755360286014135,
+              "mean_forward_speed_m_s": 0.23860723444334545,
+              "mean_forward_speed_leg_lengths_s": 0.4772144688866909,
+              "minimum_forward_speed_leg_lengths_s": 0.4,
+              "progress_constraint_satisfied": true,
+              "window_forward_speed_m_s": [
+                0.24567202440296204,
+                1.0605324513912646,
+                0.21141643331413662,
+                -0.08248167423687815,
+                0.03366322446082237,
+                -0.03715905267223495
+              ],
+              "speed_window_duration_s": 0.5,
+              "dimensionless_distance_per_leg_length": 1.551072057202827,
+              "dimensionless_mean_forward_speed": 0.10773680726139523,
+              "froude_number_forward": 0.011607219638879025,
+              "dimensionless_duration": 13.288340754210061,
+              "mean_absolute_forward_speed_m_s": 0.28244051448096796,
+              "minimum_base_height_m": 0.13387840542855417,
+              "normalized_minimum_height_deficit": 0.0,
+              "maximum_abs_roll_rad": 1.788516462139243,
+              "maximum_abs_pitch_rad": 1.0628832838016713,
+              "heading_error_rms_rad": 2.0824256819286444,
+              "maximum_abs_heading_error_rad": 3.1415125626281375,
+              "upright_fraction": 0.794,
+              "posture_failure_fraction": 0.206,
+              "fell": true,
+              "contact_fraction_per_foot": [
+                1.0,
+                1.0
+              ],
+              "mean_number_of_contacts": 2.0,
+              "terrain_interaction_fraction": 0.6806666666666666,
+              "ground_contact_fraction_per_foot": [
+                0.684,
+                0.6546666666666666
+              ],
+              "raised_terrain_foot_contact_fraction": 0.35333333333333333,
+              "raised_terrain_foot_contact_per_foot": [
+                0.0,
+                0.35333333333333333
+              ],
+              "raised_terrain_foot_contact_satisfied": true,
+              "nonfoot_ground_contact_fraction": 0.6806666666666666,
+              "nonfoot_support_failure": true,
+              "maximum_swing_foot_clearance_m": [
+                0.09292827459594685,
+                0.0854292795375587
+              ],
+              "minimum_swing_foot_clearance_m": 0.01,
+              "foot_clearance_constraint_satisfied": true,
+              "gait_coordination_fraction": 0.1,
+              "ground_touchdowns_per_foot": [
+                2,
+                1
+              ],
+              "ground_liftoffs_per_foot": [
+                2,
+                1
+              ],
+              "gait_constraint_satisfied": false,
+              "locomotion_constraints_satisfied": false,
+              "sensory_protocol": "vision-contact-v1",
+              "actuator_command_saturation_fraction": 0.012466666666666666,
+              "actuator_force_saturation_fraction": 0.009733333333333333,
+              "dimensionless_actuator_torque_rms": 0.04041965474440057,
+              "mean_normal_foot_force_fraction_body_weight": 16.217584289097,
+              "roll_rms_rad": 0.7097373094546671,
+              "pitch_rms_rad": 0.5311618712215128,
+              "terrain": "randomized",
+              "physics_timestep_s": 0.001,
+              "controller_timestep_s": 0.002,
+              "characteristic_leg_length_m": 0.5,
+              "body_mass_kg": 5.619999999999999,
+              "morphology": "biped",
+              "ankle_balance_protocol": "contact-gated-trunk-angle-rate-v1",
+              "ankle_balance_reflex_gains": {
+                "roll": [
+                  0.35,
+                  0.08
+                ],
+                "pitch": [
+                  0.65,
+                  0.12
+                ]
+              },
+              "supported_fraction": 0.31666666666666665,
+              "supported_mean_forward_speed_leg_lengths_s": 0.4094058065784869,
+              "supported_window_forward_speed_m_s": [
+                0.24567202440296204,
+                0.9794401085354073,
+                0.0031052867970915443,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "supported_gait_coordination_fraction": 0.03333333333333333,
+              "supported_ground_touchdowns_per_foot": [
+                0,
+                0
+              ],
+              "supported_ground_liftoffs_per_foot": [
+                1,
+                0
+              ],
+              "supported_gait_constraint_satisfied": false,
+              "supported_progress_constraint_satisfied": true,
+              "supported_raised_terrain_foot_contact_satisfied": false,
+              "supported_maximum_swing_foot_clearance_m": [
+                0.09292827459594685,
+                0.0854292795375587
+              ],
+              "supported_foot_clearance_constraint_satisfied": true,
+              "terrain_seed": 23
+            }
+          ]
+        }
+      },
+      {
+        "iteration": 7,
+        "best_score": -514.5024258419926,
+        "mean_score": -597.2094805694067,
+        "best_distance_x_m": 0.694231440185134,
+        "sigma": 0.47829690000000014,
+        "candidate_scores": [
+          -625.1780815398079,
+          -587.9786896442163,
+          -611.3845990089239,
+          -564.2965520846784
+        ],
+        "best_parameters": [
+          0.27742127708546127,
+          0.20366335494659138,
+          -0.4059118679210879,
+          -0.3778213484606592,
+          -0.17743534360643642,
+          0.19017386816291476,
+          -0.0742808079763499,
+          -0.20681743048861612,
+          0.49548642237188495,
+          -0.09826879149080531,
+          -0.09351114700865967,
+          0.32608226377749083,
+          -0.1482136995331865,
+          0.5801610826034769,
+          0.11057528445637307,
+          0.48012420931539473,
+          -0.37196155707076445,
+          0.19722844795145317,
+          -0.16339206337795775,
+          0.24489683379733007,
+          -0.13220617086068748,
+          0.3272792947606174,
+          0.23029162986869112,
+          0.024446176200067102,
+          -0.16571565460400542,
+          0.14809744788507218,
+          0.11143737884345992,
+          0.12418067389607493,
+          0.6299161235777,
+          0.7123936232495907,
+          -0.19019321288763177,
+          0.34339510046133503,
+          -0.11766714623882665,
+          -0.18375769954549448,
+          -0.16203628434367165,
+          -0.10208419995406265,
+          0.17994529426863656,
+          0.15456384036814538,
+          -0.33067450887687755,
+          0.14447670993037548,
+          1.237405736181325,
+          -0.6855591493102313,
+          -0.8175352793179397,
+          1.6505997521456592,
+          0.3780055479052736,
+          0.02487598351706881
+        ],
+        "best_metrics": {
+          "duration_s": 3.0,
+          "distance_x_m": 0.694231440185134,
+          "distance_y_m": 0.18182533259443834,
+          "lateral_displacement_per_leg_length": 0.3636506651888767,
+          "lateral_deviation_rms_per_leg_length": 0.26221817178719303,
+          "straightness_limit_per_leg_length": 0.25,
+          "straightness_constraint_satisfied": false,
+          "displacement_xy_m": 0.7256662943696135,
+          "mean_forward_speed_m_s": 0.23141048006171133,
+          "mean_forward_speed_leg_lengths_s": 0.46282096012342266,
+          "minimum_forward_speed_leg_lengths_s": 0.4,
+          "progress_constraint_satisfied": 1.0,
+          "window_forward_speed_m_s": [
+            0.2456720350173779,
+            1.066805130991952,
+            0.11429518284381479,
+            -0.04297104787970419,
+            0.020730337189632242,
+            -0.016068757792804585
+          ],
+          "speed_window_duration_s": 0.5,
+          "dimensionless_distance_per_leg_length": 1.451332588739227,
+          "dimensionless_mean_forward_speed": 0.10448730251971979,
+          "froude_number_forward": 0.010928155668913614,
+          "dimensionless_duration": 13.288340754210061,
+          "mean_absolute_forward_speed_m_s": 0.2559051891411608,
+          "minimum_base_height_m": 0.13950439043709817,
+          "normalized_minimum_height_deficit": 0.0,
+          "maximum_abs_roll_rad": 1.5737648400652844,
+          "maximum_abs_pitch_rad": 1.052151502704667,
+          "heading_error_rms_rad": 1.6654620567018101,
+          "maximum_abs_heading_error_rad": 2.4590383686693187,
+          "upright_fraction": 0.599,
+          "posture_failure_fraction": 0.40099999999999997,
+          "fell": true,
+          "contact_fraction_per_foot": [
+            1.0,
+            1.0
+          ],
+          "mean_number_of_contacts": 2.0,
+          "terrain_interaction_fraction": 0.6686666666666666,
+          "ground_contact_fraction_per_foot": [
+            0.781,
+            0.487
+          ],
+          "raised_terrain_foot_contact_fraction": 0.17666666666666667,
+          "raised_terrain_foot_contact_per_foot": [
+            0.0,
+            0.17666666666666667
+          ],
+          "raised_terrain_foot_contact_satisfied": 0.5,
+          "nonfoot_ground_contact_fraction": 0.6686666666666666,
+          "nonfoot_support_failure": 1.0,
+          "maximum_swing_foot_clearance_m": [
+            0.05278120473303775,
+            0.057878188019882565
+          ],
+          "minimum_swing_foot_clearance_m": 0.01,
+          "foot_clearance_constraint_satisfied": 1.0,
+          "gait_coordination_fraction": 0.3833333333333333,
+          "ground_touchdowns_per_foot": [
+            1.5,
+            0.5
+          ],
+          "ground_liftoffs_per_foot": [
+            1.5,
+            1.0
+          ],
+          "gait_constraint_satisfied": 0.0,
+          "locomotion_constraints_satisfied": 0.0,
+          "sensory_protocol": "vision-contact-v1",
+          "actuator_command_saturation_fraction": 0.0139,
+          "actuator_force_saturation_fraction": 0.008566666666666667,
+          "dimensionless_actuator_torque_rms": 0.04704173689386777,
+          "mean_normal_foot_force_fraction_body_weight": 16.247318037017322,
+          "roll_rms_rad": 0.8731555738008683,
+          "pitch_rms_rad": 0.5664954667790825,
+          "terrain": "randomized",
+          "physics_timestep_s": 0.001,
+          "controller_timestep_s": 0.002,
+          "characteristic_leg_length_m": 0.5,
+          "body_mass_kg": 5.619999999999999,
+          "morphology": "biped",
+          "ankle_balance_protocol": "contact-gated-trunk-angle-rate-v1",
+          "ankle_balance_reflex_gains": {
+            "roll": [
+              0.35,
+              0.08
+            ],
+            "pitch": [
+              0.65,
+              0.12
+            ]
+          },
+          "supported_fraction": 0.31833333333333336,
+          "supported_mean_forward_speed_leg_lengths_s": 0.4142217266049468,
+          "supported_window_forward_speed_m_s": [
+            0.2456720350173779,
+            0.9954228453013139,
+            0.0015702994961487304,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "supported_gait_coordination_fraction": 0.04166666666666667,
+          "supported_ground_touchdowns_per_foot": [
+            0.0,
+            0.0
+          ],
+          "supported_ground_liftoffs_per_foot": [
+            1.0,
+            0.0
+          ],
+          "supported_gait_constraint_satisfied": 0.0,
+          "supported_progress_constraint_satisfied": 1.0,
+          "supported_raised_terrain_foot_contact_satisfied": 0.0,
+          "supported_maximum_swing_foot_clearance_m": [
+            0.05278120473303775,
+            0.057878188019882565
+          ],
+          "supported_foot_clearance_constraint_satisfied": 1.0,
+          "terrain_seed": 17.0,
+          "fall_fraction_across_training_terrains": 1.0,
+          "scenario_metrics": [
+            {
+              "duration_s": 3.0,
+              "distance_x_m": 0.6726411770402317,
+              "distance_y_m": 0.06522911653573787,
+              "lateral_displacement_per_leg_length": 0.13045823307147575,
+              "lateral_deviation_rms_per_leg_length": 0.09747680648360783,
+              "straightness_limit_per_leg_length": 0.25,
+              "straightness_constraint_satisfied": true,
+              "displacement_xy_m": 0.6757965601378134,
+              "mean_forward_speed_m_s": 0.22421372568007725,
+              "mean_forward_speed_leg_lengths_s": 0.4484274513601545,
+              "minimum_forward_speed_leg_lengths_s": 0.4,
+              "progress_constraint_satisfied": true,
+              "window_forward_speed_m_s": [
+                0.24567204563179376,
+                1.0730778105926393,
+                0.017173932373492958,
+                -0.0034604215225302326,
+                0.007797449918442112,
+                0.0050215370866257825
+              ],
+              "speed_window_duration_s": 0.5,
+              "dimensionless_distance_per_leg_length": 1.3515931202756268,
+              "dimensionless_mean_forward_speed": 0.10123779777804434,
+              "froude_number_forward": 0.010249091698948202,
+              "dimensionless_duration": 13.288340754210061,
+              "mean_absolute_forward_speed_m_s": 0.2293698638013536,
+              "minimum_base_height_m": 0.14513037544564217,
+              "normalized_minimum_height_deficit": 0.0,
+              "maximum_abs_roll_rad": 1.3590132179913257,
+              "maximum_abs_pitch_rad": 1.0414197216076626,
+              "heading_error_rms_rad": 1.2484984314749759,
+              "maximum_abs_heading_error_rad": 1.7765641747104994,
+              "upright_fraction": 0.404,
+              "posture_failure_fraction": 0.596,
+              "fell": true,
+              "contact_fraction_per_foot": [
+                1.0,
+                1.0
+              ],
+              "mean_number_of_contacts": 2.0,
+              "terrain_interaction_fraction": 0.6566666666666666,
+              "ground_contact_fraction_per_foot": [
+                0.878,
+                0.31933333333333336
+              ],
+              "raised_terrain_foot_contact_fraction": 0.0,
+              "raised_terrain_foot_contact_per_foot": [
+                0.0,
+                0.0
+              ],
+              "raised_terrain_foot_contact_satisfied": false,
+              "nonfoot_ground_contact_fraction": 0.6566666666666666,
+              "nonfoot_support_failure": true,
+              "maximum_swing_foot_clearance_m": [
+                0.012634134870128641,
+                0.030327096502206427
+              ],
+              "minimum_swing_foot_clearance_m": 0.01,
+              "foot_clearance_constraint_satisfied": true,
+              "gait_coordination_fraction": 0.6666666666666666,
+              "ground_touchdowns_per_foot": [
+                1,
+                0
+              ],
+              "ground_liftoffs_per_foot": [
+                1,
+                1
+              ],
+              "gait_constraint_satisfied": false,
+              "locomotion_constraints_satisfied": false,
+              "sensory_protocol": "vision-contact-v1",
+              "actuator_command_saturation_fraction": 0.015333333333333332,
+              "actuator_force_saturation_fraction": 0.0074,
+              "dimensionless_actuator_torque_rms": 0.05366381904333498,
+              "mean_normal_foot_force_fraction_body_weight": 16.277051784937644,
+              "roll_rms_rad": 1.0365738381470695,
+              "pitch_rms_rad": 0.6018290623366521,
+              "terrain": "randomized",
+              "physics_timestep_s": 0.001,
+              "controller_timestep_s": 0.002,
+              "characteristic_leg_length_m": 0.5,
+              "body_mass_kg": 5.619999999999999,
+              "morphology": "biped",
+              "ankle_balance_protocol": "contact-gated-trunk-angle-rate-v1",
+              "ankle_balance_reflex_gains": {
+                "roll": [
+                  0.35,
+                  0.08
+                ],
+                "pitch": [
+                  0.65,
+                  0.12
+                ]
+              },
+              "supported_fraction": 0.32,
+              "supported_mean_forward_speed_leg_lengths_s": 0.41903764663140675,
+              "supported_window_forward_speed_m_s": [
+                0.24567204563179376,
+                1.0114055820672205,
+                3.531219520591655e-05,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "supported_gait_coordination_fraction": 0.05,
+              "supported_ground_touchdowns_per_foot": [
+                0,
+                0
+              ],
+              "supported_ground_liftoffs_per_foot": [
+                1,
+                0
+              ],
+              "supported_gait_constraint_satisfied": false,
+              "supported_progress_constraint_satisfied": true,
+              "supported_raised_terrain_foot_contact_satisfied": false,
+              "supported_maximum_swing_foot_clearance_m": [
+                0.012634134870128641,
+                0.030327096502206427
+              ],
+              "supported_foot_clearance_constraint_satisfied": true,
+              "terrain_seed": 11
+            },
+            {
+              "duration_s": 3.0,
+              "distance_x_m": 0.7158217033300364,
+              "distance_y_m": 0.2984215486531388,
+              "lateral_displacement_per_leg_length": 0.5968430973062776,
+              "lateral_deviation_rms_per_leg_length": 0.4269595370907783,
+              "straightness_limit_per_leg_length": 0.25,
+              "straightness_constraint_satisfied": false,
+              "displacement_xy_m": 0.7755360286014135,
+              "mean_forward_speed_m_s": 0.23860723444334545,
+              "mean_forward_speed_leg_lengths_s": 0.4772144688866909,
+              "minimum_forward_speed_leg_lengths_s": 0.4,
+              "progress_constraint_satisfied": true,
+              "window_forward_speed_m_s": [
+                0.24567202440296204,
+                1.0605324513912646,
+                0.21141643331413662,
+                -0.08248167423687815,
+                0.03366322446082237,
+                -0.03715905267223495
+              ],
+              "speed_window_duration_s": 0.5,
+              "dimensionless_distance_per_leg_length": 1.551072057202827,
+              "dimensionless_mean_forward_speed": 0.10773680726139523,
+              "froude_number_forward": 0.011607219638879025,
+              "dimensionless_duration": 13.288340754210061,
+              "mean_absolute_forward_speed_m_s": 0.28244051448096796,
+              "minimum_base_height_m": 0.13387840542855417,
+              "normalized_minimum_height_deficit": 0.0,
+              "maximum_abs_roll_rad": 1.788516462139243,
+              "maximum_abs_pitch_rad": 1.0628832838016713,
+              "heading_error_rms_rad": 2.0824256819286444,
+              "maximum_abs_heading_error_rad": 3.1415125626281375,
+              "upright_fraction": 0.794,
+              "posture_failure_fraction": 0.206,
+              "fell": true,
+              "contact_fraction_per_foot": [
+                1.0,
+                1.0
+              ],
+              "mean_number_of_contacts": 2.0,
+              "terrain_interaction_fraction": 0.6806666666666666,
+              "ground_contact_fraction_per_foot": [
+                0.684,
+                0.6546666666666666
+              ],
+              "raised_terrain_foot_contact_fraction": 0.35333333333333333,
+              "raised_terrain_foot_contact_per_foot": [
+                0.0,
+                0.35333333333333333
+              ],
+              "raised_terrain_foot_contact_satisfied": true,
+              "nonfoot_ground_contact_fraction": 0.6806666666666666,
+              "nonfoot_support_failure": true,
+              "maximum_swing_foot_clearance_m": [
+                0.09292827459594685,
+                0.0854292795375587
+              ],
+              "minimum_swing_foot_clearance_m": 0.01,
+              "foot_clearance_constraint_satisfied": true,
+              "gait_coordination_fraction": 0.1,
+              "ground_touchdowns_per_foot": [
+                2,
+                1
+              ],
+              "ground_liftoffs_per_foot": [
+                2,
+                1
+              ],
+              "gait_constraint_satisfied": false,
+              "locomotion_constraints_satisfied": false,
+              "sensory_protocol": "vision-contact-v1",
+              "actuator_command_saturation_fraction": 0.012466666666666666,
+              "actuator_force_saturation_fraction": 0.009733333333333333,
+              "dimensionless_actuator_torque_rms": 0.04041965474440057,
+              "mean_normal_foot_force_fraction_body_weight": 16.217584289097,
+              "roll_rms_rad": 0.7097373094546671,
+              "pitch_rms_rad": 0.5311618712215128,
+              "terrain": "randomized",
+              "physics_timestep_s": 0.001,
+              "controller_timestep_s": 0.002,
+              "characteristic_leg_length_m": 0.5,
+              "body_mass_kg": 5.619999999999999,
+              "morphology": "biped",
+              "ankle_balance_protocol": "contact-gated-trunk-angle-rate-v1",
+              "ankle_balance_reflex_gains": {
+                "roll": [
+                  0.35,
+                  0.08
+                ],
+                "pitch": [
+                  0.65,
+                  0.12
+                ]
+              },
+              "supported_fraction": 0.31666666666666665,
+              "supported_mean_forward_speed_leg_lengths_s": 0.4094058065784869,
+              "supported_window_forward_speed_m_s": [
+                0.24567202440296204,
+                0.9794401085354073,
+                0.0031052867970915443,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "supported_gait_coordination_fraction": 0.03333333333333333,
+              "supported_ground_touchdowns_per_foot": [
+                0,
+                0
+              ],
+              "supported_ground_liftoffs_per_foot": [
+                1,
+                0
+              ],
+              "supported_gait_constraint_satisfied": false,
+              "supported_progress_constraint_satisfied": true,
+              "supported_raised_terrain_foot_contact_satisfied": false,
+              "supported_maximum_swing_foot_clearance_m": [
+                0.09292827459594685,
+                0.0854292795375587
+              ],
+              "supported_foot_clearance_constraint_satisfied": true,
+              "terrain_seed": 23
+            }
+          ]
+        }
+      },
+      {
+        "iteration": 8,
+        "best_score": -514.5024258419926,
+        "mean_score": -604.9776770151469,
+        "best_distance_x_m": 0.694231440185134,
+        "sigma": 0.43046721000000016,
+        "candidate_scores": [
+          -584.605483825044,
+          -629.6780639361136,
+          -620.4183949771539,
+          -585.2087653222765
+        ],
+        "best_parameters": [
+          0.27742127708546127,
+          0.20366335494659138,
+          -0.4059118679210879,
+          -0.3778213484606592,
+          -0.17743534360643642,
+          0.19017386816291476,
+          -0.0742808079763499,
+          -0.20681743048861612,
+          0.49548642237188495,
+          -0.09826879149080531,
+          -0.09351114700865967,
+          0.32608226377749083,
+          -0.1482136995331865,
+          0.5801610826034769,
+          0.11057528445637307,
+          0.48012420931539473,
+          -0.37196155707076445,
+          0.19722844795145317,
+          -0.16339206337795775,
+          0.24489683379733007,
+          -0.13220617086068748,
+          0.3272792947606174,
+          0.23029162986869112,
+          0.024446176200067102,
+          -0.16571565460400542,
+          0.14809744788507218,
+          0.11143737884345992,
+          0.12418067389607493,
+          0.6299161235777,
+          0.7123936232495907,
+          -0.19019321288763177,
+          0.34339510046133503,
+          -0.11766714623882665,
+          -0.18375769954549448,
+          -0.16203628434367165,
+          -0.10208419995406265,
+          0.17994529426863656,
+          0.15456384036814538,
+          -0.33067450887687755,
+          0.14447670993037548,
+          1.237405736181325,
+          -0.6855591493102313,
+          -0.8175352793179397,
+          1.6505997521456592,
+          0.3780055479052736,
+          0.02487598351706881
+        ],
+        "best_metrics": {
+          "duration_s": 3.0,
+          "distance_x_m": 0.694231440185134,
+          "distance_y_m": 0.18182533259443834,
+          "lateral_displacement_per_leg_length": 0.3636506651888767,
+          "lateral_deviation_rms_per_leg_length": 0.26221817178719303,
+          "straightness_limit_per_leg_length": 0.25,
+          "straightness_constraint_satisfied": false,
+          "displacement_xy_m": 0.7256662943696135,
+          "mean_forward_speed_m_s": 0.23141048006171133,
+          "mean_forward_speed_leg_lengths_s": 0.46282096012342266,
+          "minimum_forward_speed_leg_lengths_s": 0.4,
+          "progress_constraint_satisfied": 1.0,
+          "window_forward_speed_m_s": [
+            0.2456720350173779,
+            1.066805130991952,
+            0.11429518284381479,
+            -0.04297104787970419,
+            0.020730337189632242,
+            -0.016068757792804585
+          ],
+          "speed_window_duration_s": 0.5,
+          "dimensionless_distance_per_leg_length": 1.451332588739227,
+          "dimensionless_mean_forward_speed": 0.10448730251971979,
+          "froude_number_forward": 0.010928155668913614,
+          "dimensionless_duration": 13.288340754210061,
+          "mean_absolute_forward_speed_m_s": 0.2559051891411608,
+          "minimum_base_height_m": 0.13950439043709817,
+          "normalized_minimum_height_deficit": 0.0,
+          "maximum_abs_roll_rad": 1.5737648400652844,
+          "maximum_abs_pitch_rad": 1.052151502704667,
+          "heading_error_rms_rad": 1.6654620567018101,
+          "maximum_abs_heading_error_rad": 2.4590383686693187,
+          "upright_fraction": 0.599,
+          "posture_failure_fraction": 0.40099999999999997,
+          "fell": true,
+          "contact_fraction_per_foot": [
+            1.0,
+            1.0
+          ],
+          "mean_number_of_contacts": 2.0,
+          "terrain_interaction_fraction": 0.6686666666666666,
+          "ground_contact_fraction_per_foot": [
+            0.781,
+            0.487
+          ],
+          "raised_terrain_foot_contact_fraction": 0.17666666666666667,
+          "raised_terrain_foot_contact_per_foot": [
+            0.0,
+            0.17666666666666667
+          ],
+          "raised_terrain_foot_contact_satisfied": 0.5,
+          "nonfoot_ground_contact_fraction": 0.6686666666666666,
+          "nonfoot_support_failure": 1.0,
+          "maximum_swing_foot_clearance_m": [
+            0.05278120473303775,
+            0.057878188019882565
+          ],
+          "minimum_swing_foot_clearance_m": 0.01,
+          "foot_clearance_constraint_satisfied": 1.0,
+          "gait_coordination_fraction": 0.3833333333333333,
+          "ground_touchdowns_per_foot": [
+            1.5,
+            0.5
+          ],
+          "ground_liftoffs_per_foot": [
+            1.5,
+            1.0
+          ],
+          "gait_constraint_satisfied": 0.0,
+          "locomotion_constraints_satisfied": 0.0,
+          "sensory_protocol": "vision-contact-v1",
+          "actuator_command_saturation_fraction": 0.0139,
+          "actuator_force_saturation_fraction": 0.008566666666666667,
+          "dimensionless_actuator_torque_rms": 0.04704173689386777,
+          "mean_normal_foot_force_fraction_body_weight": 16.247318037017322,
+          "roll_rms_rad": 0.8731555738008683,
+          "pitch_rms_rad": 0.5664954667790825,
+          "terrain": "randomized",
+          "physics_timestep_s": 0.001,
+          "controller_timestep_s": 0.002,
+          "characteristic_leg_length_m": 0.5,
+          "body_mass_kg": 5.619999999999999,
+          "morphology": "biped",
+          "ankle_balance_protocol": "contact-gated-trunk-angle-rate-v1",
+          "ankle_balance_reflex_gains": {
+            "roll": [
+              0.35,
+              0.08
+            ],
+            "pitch": [
+              0.65,
+              0.12
+            ]
+          },
+          "supported_fraction": 0.31833333333333336,
+          "supported_mean_forward_speed_leg_lengths_s": 0.4142217266049468,
+          "supported_window_forward_speed_m_s": [
+            0.2456720350173779,
+            0.9954228453013139,
+            0.0015702994961487304,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "supported_gait_coordination_fraction": 0.04166666666666667,
+          "supported_ground_touchdowns_per_foot": [
+            0.0,
+            0.0
+          ],
+          "supported_ground_liftoffs_per_foot": [
+            1.0,
+            0.0
+          ],
+          "supported_gait_constraint_satisfied": 0.0,
+          "supported_progress_constraint_satisfied": 1.0,
+          "supported_raised_terrain_foot_contact_satisfied": 0.0,
+          "supported_maximum_swing_foot_clearance_m": [
+            0.05278120473303775,
+            0.057878188019882565
+          ],
+          "supported_foot_clearance_constraint_satisfied": 1.0,
+          "terrain_seed": 17.0,
+          "fall_fraction_across_training_terrains": 1.0,
+          "scenario_metrics": [
+            {
+              "duration_s": 3.0,
+              "distance_x_m": 0.6726411770402317,
+              "distance_y_m": 0.06522911653573787,
+              "lateral_displacement_per_leg_length": 0.13045823307147575,
+              "lateral_deviation_rms_per_leg_length": 0.09747680648360783,
+              "straightness_limit_per_leg_length": 0.25,
+              "straightness_constraint_satisfied": true,
+              "displacement_xy_m": 0.6757965601378134,
+              "mean_forward_speed_m_s": 0.22421372568007725,
+              "mean_forward_speed_leg_lengths_s": 0.4484274513601545,
+              "minimum_forward_speed_leg_lengths_s": 0.4,
+              "progress_constraint_satisfied": true,
+              "window_forward_speed_m_s": [
+                0.24567204563179376,
+                1.0730778105926393,
+                0.017173932373492958,
+                -0.0034604215225302326,
+                0.007797449918442112,
+                0.0050215370866257825
+              ],
+              "speed_window_duration_s": 0.5,
+              "dimensionless_distance_per_leg_length": 1.3515931202756268,
+              "dimensionless_mean_forward_speed": 0.10123779777804434,
+              "froude_number_forward": 0.010249091698948202,
+              "dimensionless_duration": 13.288340754210061,
+              "mean_absolute_forward_speed_m_s": 0.2293698638013536,
+              "minimum_base_height_m": 0.14513037544564217,
+              "normalized_minimum_height_deficit": 0.0,
+              "maximum_abs_roll_rad": 1.3590132179913257,
+              "maximum_abs_pitch_rad": 1.0414197216076626,
+              "heading_error_rms_rad": 1.2484984314749759,
+              "maximum_abs_heading_error_rad": 1.7765641747104994,
+              "upright_fraction": 0.404,
+              "posture_failure_fraction": 0.596,
+              "fell": true,
+              "contact_fraction_per_foot": [
+                1.0,
+                1.0
+              ],
+              "mean_number_of_contacts": 2.0,
+              "terrain_interaction_fraction": 0.6566666666666666,
+              "ground_contact_fraction_per_foot": [
+                0.878,
+                0.31933333333333336
+              ],
+              "raised_terrain_foot_contact_fraction": 0.0,
+              "raised_terrain_foot_contact_per_foot": [
+                0.0,
+                0.0
+              ],
+              "raised_terrain_foot_contact_satisfied": false,
+              "nonfoot_ground_contact_fraction": 0.6566666666666666,
+              "nonfoot_support_failure": true,
+              "maximum_swing_foot_clearance_m": [
+                0.012634134870128641,
+                0.030327096502206427
+              ],
+              "minimum_swing_foot_clearance_m": 0.01,
+              "foot_clearance_constraint_satisfied": true,
+              "gait_coordination_fraction": 0.6666666666666666,
+              "ground_touchdowns_per_foot": [
+                1,
+                0
+              ],
+              "ground_liftoffs_per_foot": [
+                1,
+                1
+              ],
+              "gait_constraint_satisfied": false,
+              "locomotion_constraints_satisfied": false,
+              "sensory_protocol": "vision-contact-v1",
+              "actuator_command_saturation_fraction": 0.015333333333333332,
+              "actuator_force_saturation_fraction": 0.0074,
+              "dimensionless_actuator_torque_rms": 0.05366381904333498,
+              "mean_normal_foot_force_fraction_body_weight": 16.277051784937644,
+              "roll_rms_rad": 1.0365738381470695,
+              "pitch_rms_rad": 0.6018290623366521,
+              "terrain": "randomized",
+              "physics_timestep_s": 0.001,
+              "controller_timestep_s": 0.002,
+              "characteristic_leg_length_m": 0.5,
+              "body_mass_kg": 5.619999999999999,
+              "morphology": "biped",
+              "ankle_balance_protocol": "contact-gated-trunk-angle-rate-v1",
+              "ankle_balance_reflex_gains": {
+                "roll": [
+                  0.35,
+                  0.08
+                ],
+                "pitch": [
+                  0.65,
+                  0.12
+                ]
+              },
+              "supported_fraction": 0.32,
+              "supported_mean_forward_speed_leg_lengths_s": 0.41903764663140675,
+              "supported_window_forward_speed_m_s": [
+                0.24567204563179376,
+                1.0114055820672205,
+                3.531219520591655e-05,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "supported_gait_coordination_fraction": 0.05,
+              "supported_ground_touchdowns_per_foot": [
+                0,
+                0
+              ],
+              "supported_ground_liftoffs_per_foot": [
+                1,
+                0
+              ],
+              "supported_gait_constraint_satisfied": false,
+              "supported_progress_constraint_satisfied": true,
+              "supported_raised_terrain_foot_contact_satisfied": false,
+              "supported_maximum_swing_foot_clearance_m": [
+                0.012634134870128641,
+                0.030327096502206427
+              ],
+              "supported_foot_clearance_constraint_satisfied": true,
+              "terrain_seed": 11
+            },
+            {
+              "duration_s": 3.0,
+              "distance_x_m": 0.7158217033300364,
+              "distance_y_m": 0.2984215486531388,
+              "lateral_displacement_per_leg_length": 0.5968430973062776,
+              "lateral_deviation_rms_per_leg_length": 0.4269595370907783,
+              "straightness_limit_per_leg_length": 0.25,
+              "straightness_constraint_satisfied": false,
+              "displacement_xy_m": 0.7755360286014135,
+              "mean_forward_speed_m_s": 0.23860723444334545,
+              "mean_forward_speed_leg_lengths_s": 0.4772144688866909,
+              "minimum_forward_speed_leg_lengths_s": 0.4,
+              "progress_constraint_satisfied": true,
+              "window_forward_speed_m_s": [
+                0.24567202440296204,
+                1.0605324513912646,
+                0.21141643331413662,
+                -0.08248167423687815,
+                0.03366322446082237,
+                -0.03715905267223495
+              ],
+              "speed_window_duration_s": 0.5,
+              "dimensionless_distance_per_leg_length": 1.551072057202827,
+              "dimensionless_mean_forward_speed": 0.10773680726139523,
+              "froude_number_forward": 0.011607219638879025,
+              "dimensionless_duration": 13.288340754210061,
+              "mean_absolute_forward_speed_m_s": 0.28244051448096796,
+              "minimum_base_height_m": 0.13387840542855417,
+              "normalized_minimum_height_deficit": 0.0,
+              "maximum_abs_roll_rad": 1.788516462139243,
+              "maximum_abs_pitch_rad": 1.0628832838016713,
+              "heading_error_rms_rad": 2.0824256819286444,
+              "maximum_abs_heading_error_rad": 3.1415125626281375,
+              "upright_fraction": 0.794,
+              "posture_failure_fraction": 0.206,
+              "fell": true,
+              "contact_fraction_per_foot": [
+                1.0,
+                1.0
+              ],
+              "mean_number_of_contacts": 2.0,
+              "terrain_interaction_fraction": 0.6806666666666666,
+              "ground_contact_fraction_per_foot": [
+                0.684,
+                0.6546666666666666
+              ],
+              "raised_terrain_foot_contact_fraction": 0.35333333333333333,
+              "raised_terrain_foot_contact_per_foot": [
+                0.0,
+                0.35333333333333333
+              ],
+              "raised_terrain_foot_contact_satisfied": true,
+              "nonfoot_ground_contact_fraction": 0.6806666666666666,
+              "nonfoot_support_failure": true,
+              "maximum_swing_foot_clearance_m": [
+                0.09292827459594685,
+                0.0854292795375587
+              ],
+              "minimum_swing_foot_clearance_m": 0.01,
+              "foot_clearance_constraint_satisfied": true,
+              "gait_coordination_fraction": 0.1,
+              "ground_touchdowns_per_foot": [
+                2,
+                1
+              ],
+              "ground_liftoffs_per_foot": [
+                2,
+                1
+              ],
+              "gait_constraint_satisfied": false,
+              "locomotion_constraints_satisfied": false,
+              "sensory_protocol": "vision-contact-v1",
+              "actuator_command_saturation_fraction": 0.012466666666666666,
+              "actuator_force_saturation_fraction": 0.009733333333333333,
+              "dimensionless_actuator_torque_rms": 0.04041965474440057,
+              "mean_normal_foot_force_fraction_body_weight": 16.217584289097,
+              "roll_rms_rad": 0.7097373094546671,
+              "pitch_rms_rad": 0.5311618712215128,
+              "terrain": "randomized",
+              "physics_timestep_s": 0.001,
+              "controller_timestep_s": 0.002,
+              "characteristic_leg_length_m": 0.5,
+              "body_mass_kg": 5.619999999999999,
+              "morphology": "biped",
+              "ankle_balance_protocol": "contact-gated-trunk-angle-rate-v1",
+              "ankle_balance_reflex_gains": {
+                "roll": [
+                  0.35,
+                  0.08
+                ],
+                "pitch": [
+                  0.65,
+                  0.12
+                ]
+              },
+              "supported_fraction": 0.31666666666666665,
+              "supported_mean_forward_speed_leg_lengths_s": 0.4094058065784869,
+              "supported_window_forward_speed_m_s": [
+                0.24567202440296204,
+                0.9794401085354073,
+                0.0031052867970915443,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "supported_gait_coordination_fraction": 0.03333333333333333,
+              "supported_ground_touchdowns_per_foot": [
+                0,
+                0
+              ],
+              "supported_ground_liftoffs_per_foot": [
+                1,
+                0
+              ],
+              "supported_gait_constraint_satisfied": false,
+              "supported_progress_constraint_satisfied": true,
+              "supported_raised_terrain_foot_contact_satisfied": false,
+              "supported_maximum_swing_foot_clearance_m": [
+                0.09292827459594685,
+                0.0854292795375587
+              ],
+              "supported_foot_clearance_constraint_satisfied": true,
+              "terrain_seed": 23
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
